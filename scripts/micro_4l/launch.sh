@@ -8,8 +8,8 @@ export SHIYAN_RUN_NAME=${SHIYAN_RUN_NAME:-shiyan-4L-random-4096-dense1-q32}
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export HOLDOUT="$base/configs/shiyan-micro-4l-reserve.json"
 case ${1:-} in
-  100B) budget=(--max_steps 101726) ;;
-  20epochs) budget=(--num_train_epochs 20) ;;
+  100B) budget=(--max_steps 101726 --eval_steps 500 --save_steps 500) ;;
+  20epochs) budget=(--num_train_epochs 20 --eval_steps 64 --save_steps 256) ;;
   *) echo 'Choose exactly one training budget: 100B or 20epochs' >&2; exit 2 ;;
 esac
 test -s init.ready
@@ -44,7 +44,7 @@ exec torchrun --standalone --nproc-per-node=4 --no-python bash -c '
  --per_device_train_batch_size 6 --per_device_eval_batch_size 1 --gradient_accumulation_steps 5 \
  "${budget[@]}" --warmup_steps 500 --learning_rate 0.0002 --lr_scheduler_type cosine_with_min_lr --lr_scheduler_kwargs '{"min_lr_rate":0.1}' --max_grad_norm 1.0 --adam_beta2 0.95 --weight_decay 0.1 \
  --dataloader_num_workers 2 --dataloader_persistent_workers true \
- --eval_strategy steps --eval_steps 64 --eval_on_start true \
- --save_strategy steps --save_steps 256 --save_total_limit 4 \
+ --eval_strategy steps --eval_on_start true \
+ --save_strategy steps --save_total_limit 4 \
  --logging_nan_inf_filter false --logging_first_step true --logging_steps 1 --include_num_input_tokens_seen true --disable_tqdm true \
  --seed 44 --report_to none --run_name "$SHIYAN_RUN_NAME"
