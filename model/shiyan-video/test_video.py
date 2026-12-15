@@ -36,6 +36,16 @@ class VideoTest(unittest.TestCase):
             changed, _ = self.model.backbone(torch.cat((prefix, history + 5), dim=1))
             torch.testing.assert_close(changed[:, :prefix.size(1)], prefill)
 
+    def test_learned_depth_reads_in_cached_language_backbone(self):
+        with torch.no_grad():
+            for read in self.model.depth_reads.reads:
+                read.query.normal_(std=0.1)
+        self.test_cached_backbone_matches_full_causal_sequence()
+        loss = self.model.text_loss(torch.tensor([[1, 2, 3, 4, 5]]))
+        loss.backward()
+        self.assertTrue(all(r.query.grad.norm() > 0 for r in self.model.depth_reads.reads))
+        self.assertFalse(Config.from_checkpoint({}).attention_residuals)
+
     def test_regional_visual_head_outputs_native_grids_and_decodes(self):
         model = ShiyanVideo(replace(Config.small(), visual_head="regional"))
         hidden = torch.randn(1, model.config.width, requires_grad=True)

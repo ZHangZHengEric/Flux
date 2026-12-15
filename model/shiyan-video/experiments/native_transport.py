@@ -12,6 +12,7 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
 from frame_anchor_readout import FrameAnchorReadout
+from motion_hypotheses import MotionHypotheses, blend, route_weights
 from prepare_train_grids import Segments
 from region_prior_grid import RegionalGrids
 from scale_local_projection import Corpus, on_gpu, projection_groups
@@ -29,6 +30,12 @@ class NativeHead(nn.Module):
         self.transport = mode != "direct"
         self.surface = mode in ("surface_soft_lpips", "surface_hard_lpips")
         self.hard_choice = mode == "surface_hard_lpips"
+        self.hypotheses = (
+            MotionHypotheses()
+            if mode in ("hypothesis_soft", "hypothesis_choice")
+            else None
+        )
+        self.hard_hypothesis = mode == "hypothesis_choice"
         self.stem = nn.Sequential(
             nn.Conv2d(24, 32, 5, 2, 2),
             nn.SiLU(),
@@ -81,7 +88,16 @@ class NativeHead(nn.Module):
             dim=1,
         )
 
-    def forward(self, earlier, coarse, packet, origin, stats, return_candidates=False):
+    def forward(
+        self,
+        earlier,
+        coarse,
+        packet,
+        origin,
+        stats,
+        return_candidates=False,
+        return_hypotheses=False,
+    ):
         batch, _, _, h, w = earlier.shape
         # Age order is explicit. Input channels preserve each of the four available times.
         base = earlier[:, -1:]
@@ -142,6 +158,11 @@ class NativeHead(nn.Module):
                 ).reshape_as(coarse)
                 # At initialization both flows are zero, so the inherited base is recovered.
                 delta = delta + weights[:, :, j : j + 1] * (warped - source)
+        if self.hypotheses is not None:
+            offsets, logits = self.hypotheses(earlier, coarse + delta, packet, stats)
+            if return_hypotheses:
+                return delta, offsets, logits
+            delta = delta + blend(offsets, route_weights(logits, self.hard_hypothesis))
         return delta
 
 
@@ -159,13 +180,17 @@ def apply_head(net, dc, hgrid, z, packet, origin, state, return_candidates=False
         delta, candidates = result
     else:
         delta = result
+    reconstructed = project_rgb_delta(dc, z, delta)
+    return (reconstructed, candidates) if return_candidates else reconstructed
+
+
+def project_rgb_delta(dc, z, delta):
     shape = delta.shape
     delta_grid = F.conv2d(delta.flatten(0, 1), dc.codec.basis, stride=16)
     delta_grid = delta_grid.reshape(shape[0], 1024, *delta_grid.shape[-2:]).permute(
         0, 2, 3, 1
     )
-    reconstructed = z + delta_grid.float()
-    return (reconstructed, candidates) if return_candidates else reconstructed
+    return z + delta_grid.float()
 
 
 def crop_origins(c, ids, rng):

@@ -392,7 +392,9 @@ def main():
     torch.manual_seed(args.seed)
     torch.set_float32_matmul_precision("high")
     rng = random.Random(args.seed)
-    config = Config()
+    checkpoint_path = args.output / "checkpoint.pt"
+    state = torch.load(checkpoint_path, map_location="cpu", weights_only=True, mmap=True) if args.resume else None
+    config = Config.from_checkpoint(state["config"]) if state is not None else Config()
     with torch.device("cuda"):
         model = ShiyanVideo(config)
     if args.codec_checkpoint and not args.resume:
@@ -411,6 +413,8 @@ def main():
     windows = epoch_windows(train, directory, args.blocks) if args.epochs else None
     steps = len(windows) * args.epochs if windows else args.steps
     model_signature = asdict(config)
+    if not config.attention_residuals:
+        model_signature.pop("attention_residuals")
     if not config.flow_previous_grid:
         model_signature.pop("flow_previous_grid")
     if not config.flow_spatial_attention:
@@ -423,10 +427,8 @@ def main():
     optimizer_updates = 0
     warmup_start = 0
     prior_elapsed = 0.0
-    checkpoint_path = args.output / "checkpoint.pt"
     records_path = args.output / "train.jsonl"
-    if args.resume:
-        state = torch.load(checkpoint_path, map_location="cpu", weights_only=True, mmap=True)
+    if state is not None:
         if state["signature"] != signature or state["step"] > steps:
             raise ValueError("checkpoint does not match this training schedule")
         model.load_state_dict(state["model"])

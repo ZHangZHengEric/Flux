@@ -94,6 +94,7 @@ class RegionalFC2048(nn.Module):
 class OverlapRepair(nn.Module):
     def __init__(self, channels):
         super().__init__()
+        self.channels_last_repair = False
         self.grid_detail = None
         self.neighbors = nn.Sequential(
             nn.Conv2d(channels, 24, 3, padding=1), nn.SiLU(), nn.Conv2d(24, 24, 3, padding=1), nn.SiLU()
@@ -110,13 +111,18 @@ class OverlapRepair(nn.Module):
         nn.init.zeros_(self.combine[-1].bias)
 
     def forward(self, latent, rgb):
-        detail = self.overlap(self.neighbors(latent.float()))
+        neighbor_input = latent.float()
+        if self.channels_last_repair:
+            neighbor_input = neighbor_input.contiguous(memory_format=torch.channels_last)
+        detail = self.overlap(self.neighbors(neighbor_input))
         height, width = rgb.shape[-2:]
         y = torch.arange(height, device=rgb.device)
         x = torch.arange(width, device=rgb.device)
         horizontal = ((y % 16 == 0) | (y % 16 == 15))[None, None, :, None].expand(len(rgb), 1, height, width)
         vertical = ((x % 16 == 0) | (x % 16 == 15))[None, None, None, :].expand(len(rgb), 1, height, width)
         features = torch.cat((rgb.float(), detail.float(), horizontal.float(), vertical.float()), dim=1)
+        if self.channels_last_repair:
+            features = features.contiguous(memory_format=torch.channels_last)
         result = rgb.float() + self.combine(features)
         if self.grid_detail is not None:
             result = result + self.grid_detail(latent)

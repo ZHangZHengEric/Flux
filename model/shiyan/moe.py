@@ -21,7 +21,7 @@ from transformers.utils.generic import OutputRecorder, can_return_tuple
 class ShiyanMoeConfig(Qwen3Config):
     model_type = "shiyan_moe"
 
-    def __init__(self, num_experts=10, num_expert_groups=1, router_bias_update_rate=0.001, **kwargs):
+    def __init__(self, num_experts=10, num_expert_groups=1, router_bias_update_rate=0.001, dense_prefix_layers=0, **kwargs):
         super().__init__(**kwargs)
         if type(num_experts) is not int or num_experts < 2:
             raise ValueError("num_experts must be an integer of at least two")
@@ -33,6 +33,9 @@ class ShiyanMoeConfig(Qwen3Config):
             raise ValueError("expert groups must each contain the same number of experts, at least two")
         if self.intermediate_size % num_expert_groups:
             raise ValueError("intermediate_size must be divisible by num_expert_groups")
+        if type(dense_prefix_layers) is not int or not 0 <= dense_prefix_layers < self.num_hidden_layers:
+            raise ValueError("dense_prefix_layers must leave at least one routed layer")
+        self.dense_prefix_layers = dense_prefix_layers
         self.num_experts = num_experts
         self.num_expert_groups = num_expert_groups
         self.router_bias_update_rate = router_bias_update_rate
@@ -99,14 +102,17 @@ class RoutedMLP(nn.Module):
 class ShiyanMoeDecoderLayer(Qwen3DecoderLayer):
     def __init__(self, config, layer_idx):
         super().__init__(config, layer_idx)
-        self.mlp = RoutedMLP(config)
+        if layer_idx >= config.dense_prefix_layers:
+            self.mlp = RoutedMLP(config)
 
     def forward(self, hidden_states, **attention_inputs):
         attention, _ = self.self_attn(
             hidden_states=self.input_layernorm(hidden_states), **attention_inputs,
         )
         residual = hidden_states + attention
-        update, _ = self.mlp(self.post_attention_layernorm(residual))
+        update = self.mlp(self.post_attention_layernorm(residual))
+        if isinstance(self.mlp, RoutedMLP):
+            update = update[0]
         return residual + update
 
 
@@ -161,10 +167,15 @@ class ShiyanMoeForCausalLM(Qwen3ForCausalLM):
         )
         selection = slice(-logits_to_keep, None) if isinstance(logits_to_keep, int) else logits_to_keep
         logits = self.lm_head(outputs.last_hidden_state[:, selection, :])
-        loss = self.loss_function(logits, labels, self.vocab_size, **kwargs) if labels is not None else None
+        if labels is not None and shiyan_packed_pretrain and getattr(self, "use_row_ce", False):
+            from shiyan.row_ce import row_ce
+
+            loss = row_ce(logits, labels, kwargs.get("num_items_in_batch"))
+        else:
+            loss = self.loss_function(logits, labels, self.vocab_size, **kwargs) if labels is not None else None
         routing = getattr(outputs, "routing", ())
         if track:
-            if len(routing) != self.config.num_hidden_layers:
+            if len(routing) != self.config.num_hidden_layers - self.config.dense_prefix_layers:
                 raise RuntimeError("Missing expert routing records")
             self._track_routing(routing, valid_mask, supervised_mask)
         return MoeCausalLMOutputWithPast(
@@ -192,7 +203,7 @@ class ShiyanMoeForCausalLM(Qwen3ForCausalLM):
         if self.config.router_bias_update_rate:
             experts = self.config.num_experts
             directions = (dispatched_counts.sum(dim=-1, keepdim=True) - experts * dispatched_counts).sign()
-            for layer, direction in zip(self.model.layers, directions, strict=True):
+            for layer, direction in zip(self.model.layers[self.config.dense_prefix_layers:], directions, strict=True):
                 layer.mlp.expert_bias_steps.add_(direction)
 
     def take_route_counts(self):
@@ -200,9 +211,13 @@ class ShiyanMoeForCausalLM(Qwen3ForCausalLM):
         return counts
 
     def parameter_counts(self):
-        total = self.num_parameters()
-        per_expert = sum(p.numel() for p in self.model.layers[0].mlp.experts[0].parameters())
-        inactive = per_expert * self.config.num_hidden_layers * (self.config.num_experts - self.config.num_expert_groups)
+        # ZeRO-3 leaves empty local placeholders for partitioned parameters.
+        def count(module):
+            return sum(getattr(p, "ds_numel", p.numel()) for p in module.parameters())
+
+        total = count(self)
+        per_expert = count(self.model.layers[-1].mlp.experts[0])
+        inactive = per_expert * (self.config.num_hidden_layers - self.config.dense_prefix_layers) * (self.config.num_experts - self.config.num_expert_groups)
         return total, total - inactive
 
 
@@ -228,7 +243,7 @@ def upcycle_dense(dense, *, num_experts=10, num_expert_groups=1, router_bias_upd
     model.to(dtype=dense.dtype)
     weights = dense.state_dict()
     routers = set()
-    for index in range(config.num_hidden_layers):
+    for index in range(config.dense_prefix_layers, config.num_hidden_layers):
         prefix = f"model.layers.{index}.mlp."
         for name in ("gate_proj.weight", "up_proj.weight", "down_proj.weight"):
             value = weights.pop(prefix + name)

@@ -154,12 +154,24 @@ def main():
         p.add_argument(key, type=Path)
     p.add_argument("policy", choices=("window", "full"))
     p.add_argument("--steps", type=int)
+    p.add_argument("--texture-objective", choices=("aligned", "distribution"))
+    p.add_argument("--texture-weight", type=float)
     p.add_argument(
         "--manifest",
         type=Path,
         help="Stream a full pass over the train split instead of repeating the three hand clips.",
     )
     a = p.parse_args()
+    if a.texture_weight is not None and (
+        not a.texture_objective
+        or not math.isfinite(a.texture_weight)
+        or a.texture_weight <= 0
+    ):
+        p.error(
+            "--texture-weight requires a texture objective and a positive finite value"
+        )
+    if a.texture_objective and a.manifest and a.texture_weight is None:
+        p.error("supply the pre-calibrated texture weight for the corpus experiment")
     a.out.mkdir(exist_ok=True)
     torch.set_num_threads(1)
     torch.manual_seed(931)
@@ -195,9 +207,19 @@ def main():
         .requires_grad_(False)
     )
     opt = torch.optim.AdamW(net.parameters(), lr=0.0003, fused=True)
+    texture_name = ""
+    if a.texture_objective:
+        from local_texture_distribution import calibrate_texture, local_feature_distance
+
+        if a.texture_weight is None:
+            a.texture_weight, ratios = calibrate_texture(
+                perceptual, net, dc, data, state, a.texture_objective
+            )
+            print("calibrated", a.texture_weight, ratios, flush=True)
+        texture_name = "-" + a.texture_objective
     swanlab.init(
         project="shiyan-video",
-        name=f"full-frame-coverage-{a.policy}-{count}",
+        name=f"full-frame-coverage-{a.policy}-{count}{texture_name}",
         mode="online",
         on_online_error="raise",
         config=dict(
@@ -208,6 +230,8 @@ def main():
             batch=2,
             height=576,
             width=1024,
+            texture_objective=a.texture_objective or "none",
+            texture_weight=a.texture_weight or 0,
         ),
     )
     for step in range(1, total_steps + 1):
@@ -231,6 +255,11 @@ def main():
             fidelity = (pred - gt).abs().mean(dim=(1, 2))
             feature = perceptual(pred[0], gt[0], normalize=True).mean(dim=0)
             objective = ((fidelity + 0.05 * feature) * weights[0]).sum()
+            if a.texture_objective:
+                extra = local_feature_distance(
+                    perceptual, pred, gt, weights, step, a.texture_objective
+                )
+                objective = objective + a.texture_weight * extra
             (objective / batch).backward()
             loss_sum += objective.detach().item() / batch
         norm = torch.nn.utils.clip_grad_norm_(

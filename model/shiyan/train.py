@@ -33,6 +33,7 @@ class InputArguments:
     tokenizer_dir: str
     model_config: str | None = None
     validation_file: str | None = None
+    mix_holdout_file: str | None = None
     stage: str = "pretrain"
     sft_format: str = "extraction"
     max_seq_length: int = 2048
@@ -86,6 +87,8 @@ class MoeBalanceCallback(TrainerCallback):
 
     def on_step_end(self, args, state, control, model=None, **kwargs):
         # Counts cover the entire accumulated optimizer step, including every rank.
+        if not hasattr(model, "take_route_counts"):
+            model = self.trainer.accelerator.unwrap_model(model)
         counts = model.take_route_counts()
         if counts is not None:
             counts = self.trainer.accelerator.reduce(counts, reduction="sum")
@@ -107,7 +110,9 @@ class MoeRoutingMetrics:
             logs["moe/natural_empty_slots"] = (natural == 0).sum().item()
             logs["moe/dispatched_empty_slots"] = (dispatched == 0).sum().item()
             logs["moe/supervised_empty_slots"] = (supervised == 0).sum().item()
-            for layer, (potential, actual, targets) in enumerate(zip(natural, dispatched, supervised, strict=True)):
+            for layer, (potential, actual, targets) in enumerate(
+                zip(natural, dispatched, supervised, strict=True), start=self.model.config.dense_prefix_layers
+            ):
                 share = actual / actual.sum().clamp_min(1)
                 logs[f"moe/layer_{layer}/natural_min_tokens"] = potential.min().item()
                 logs[f"moe/layer_{layer}/dispatched_min_tokens"] = actual.min().item()
@@ -122,6 +127,47 @@ class MoeTrainer(MoeRoutingMetrics, Trainer):
 
 class PackedMoeTrainer(MoeRoutingMetrics, PackedTokenTrainer):
     pass
+
+
+@torch.no_grad()
+def restore_router_buffers(model, source):
+    # ZeRO-3's HF loader skips buffer-only modules. RoutedMLP's parameters
+    # are all in children, so restore the persistent routing state on every rank.
+    from safetensors import safe_open
+
+    buffers = {k: v for k, v in model.named_buffers() if k.endswith(".expert_bias_steps")}
+    root = Path(source)
+    index = root / "model.safetensors.index.json"
+    shards = json.loads(index.read_text())["weight_map"] if index.exists() else {}
+    files = {}
+    for key in buffers:
+        files.setdefault(shards.get(key, "model.safetensors"), []).append(key)
+    for name, keys in files.items():
+        with safe_open(root / name, framework="pt", device="cpu") as reader:
+            for key in keys:
+                value = reader.get_tensor(key)
+                if value.shape != buffers[key].shape or value.dtype != buffers[key].dtype:
+                    raise ValueError(f"Invalid MoE buffer {key}")
+                buffers[key].copy_(value)
+
+
+def configure_moe_parallelism(training, expert_backend):
+    if training.fsdp:
+        raise ValueError("Shiyan MoE supports DDP or DeepSpeed ZeRO-2/3")
+    if training.deepspeed:
+        # The grouped implementation touches all experts, including empty groups.
+        if expert_backend != "grouped":
+            raise ValueError("Shiyan MoE ZeRO requires --moe_expert_backend grouped")
+        zero = training.hf_deepspeed_config.config.get("zero_optimization", {})
+        if zero.get("stage") not in (2, 3):
+            raise ValueError("Shiyan MoE needs ZeRO stage 2 or 3")
+        # Direct gate and grouped expert weight reads bypass child forward hooks.
+        if zero["stage"] == 3 and "shiyan.moe.RoutedMLP" not in zero.get("leaf_module", {}).get("classes", []):
+            raise ValueError("ZeRO-3 requires shiyan.moe.RoutedMLP as a leaf module")
+    else:
+        if training.ddp_find_unused_parameters is False:
+            raise ValueError("Shiyan MoE requires DDP unused-parameter detection")
+        training.ddp_find_unused_parameters = True
 
 
 def main() -> None:
@@ -206,13 +252,14 @@ def main() -> None:
     if source_config.model_type != config.model_type:
         parser.error("model and checkpoint types differ; convert the dense checkpoint with scripts/upcycle_moe.py")
     if use_moe:
-        if (source_config.num_experts, source_config.num_expert_groups) != (config.num_experts, config.num_expert_groups):
+        if any(getattr(source_config, k) != getattr(config, k) for k in (
+            "num_experts", "num_expert_groups", "dense_prefix_layers"
+        )):
             parser.error("the checkpoint and training configuration must use the same expert layout")
-        if training.deepspeed or training.fsdp:
-            parser.error("Shiyan MoE training currently uses DDP")
-        if training.ddp_find_unused_parameters is False:
-            parser.error("Shiyan MoE requires DDP unused-parameter detection")
-        training.ddp_find_unused_parameters = True
+        try:
+            configure_moe_parallelism(training, inputs.moe_expert_backend)
+        except ValueError as error:
+            parser.error(str(error))
         if training.gradient_checkpointing:
             options = training.gradient_checkpointing_kwargs or {}
             if options.get("use_reentrant"):
@@ -255,11 +302,21 @@ def main() -> None:
         model = AutoModelForCausalLM.from_pretrained(
             inputs.init_from, local_files_only=True, **model_options
         )
+    elif resume and training.deepspeed and training.hf_deepspeed_config.is_zero3():
+        # DeepSpeed restores the saved shards. Random initialization here would
+        # index the padding row of an already-partitioned embedding.
+        from transformers.modeling_utils import no_init_weights
+
+        with no_init_weights():
+            model = AutoModelForCausalLM.from_config(**model_options)
+        model.tie_weights()
     else:
-        # Trainer restores the model and optimizer from a full resume checkpoint.
         model = AutoModelForCausalLM.from_config(**model_options)
     if use_moe:
-        for layer in model.model.layers:
+        model.use_row_ce = os.environ.get("MICRO_ROW_CE") == "1"
+        if inputs.init_from and training.deepspeed and training.hf_deepspeed_config.is_zero3():
+            restore_router_buffers(model, inputs.init_from)
+        for layer in model.model.layers[config.dense_prefix_layers:]:
             layer.mlp.expert_backend = inputs.moe_expert_backend
     reserved_ids = {vocab[token] for token in RESERVED_TOKENS if token in vocab}
     if reserved_ids:
@@ -269,8 +326,10 @@ def main() -> None:
             model.generation_config.eos_token_id = [vocab["<|im_end|>"], tokenizer.eos_token_id]
         model.generation_config.suppress_tokens = sorted(suppressed)
     if training.process_index == 0:
-        print(f"Trainable parameters: {model.num_parameters(only_trainable=True):,}", flush=True)
+        trainable = sum(getattr(p, "ds_numel", p.numel()) for p in model.parameters() if p.requires_grad)
+        print(f"Trainable parameters: {trainable:,}", flush=True)
         if use_moe:
+            print(f"FFN layout: {[type(layer.mlp).__name__ for layer in model.model.layers]}", flush=True)
             _, active = model.parameter_counts()
             print(f"Active parameters per token: {active:,}", flush=True)
     training.prediction_loss_only = True
@@ -297,6 +356,16 @@ def main() -> None:
         # Disable Trainer's per-microbatch token gather; the update still counts each input on every rank.
         training.include_num_input_tokens_seen = "no"
         trainer_class = PackedMoeTrainer if use_moe else PackedTokenTrainer
+    eval_data = validation_data
+    if inputs.mix_holdout_file:
+        from shiyan.holdout import split_blocks
+
+        if inputs.stage != "pretrain" or validation_data is None:
+            parser.error("--mix_holdout_file requires packed pretraining and a validation split")
+        train_data, mix_data = split_blocks(train_data, inputs.mix_holdout_file)
+        eval_data = {"historical": validation_data, "mix": mix_data}
+        if training.process_index == 0:
+            print(f"Split sizes: train={len(train_data)} historical={len(validation_data)} mix={len(mix_data)}", flush=True)
     trainer = trainer_class(
         model=model,
         args=training,
@@ -304,11 +373,21 @@ def main() -> None:
         callbacks=callbacks,
         data_collator=data_collator,
         train_dataset=train_data,
-        eval_dataset=validation_data,
+        eval_dataset=eval_data,
     )
     trainer.train(resume_from_checkpoint=resume)
+    if use_moe and training.deepspeed and training.device.type == "cuda":
+        print(
+            f"rank={training.process_index} training peak GiB "
+            f"allocated={torch.cuda.max_memory_allocated(training.device) / 2**30:.2f} "
+            f"reserved={torch.cuda.max_memory_reserved(training.device) / 2**30:.2f}",
+            flush=True,
+        )
     if inputs.stage == "sft":
         model.generation_config.eos_token_id = tokenizer.convert_tokens_to_ids("<|im_end|>")
+    if use_moe and 0 < training.max_steps <= 30 and os.environ.get("SHIYAN_MICRO_BENCH") == "1":
+        trainer.accelerator.end_training()
+        return
     model.config.use_cache = True
     model.generation_config.use_cache = True
     trainer.save_model()

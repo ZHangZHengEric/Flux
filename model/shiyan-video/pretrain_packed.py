@@ -11,7 +11,7 @@ import statistics
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -511,6 +511,8 @@ def load_initial_weights(model, checkpoint):
     source_config = Config.from_checkpoint(checkpoint["config"])
     weights = checkpoint["model"]
     new_prefixes = ()
+    if model.config.attention_residuals and not source_config.attention_residuals:
+        new_prefixes += ("depth_reads.",)
     if source_config.visual_head == "basis" and model.config.visual_head == "regional":
         replaced = ("heads.grid", "heads.basis", "heads.coefficients.", "heads.grid_residual.")
         weights = {name: value for name, value in weights.items() if not name.startswith(replaced)}
@@ -643,6 +645,7 @@ def main():
     parser.add_argument("--flow-cnn-spatial-layer", type=int,
                         help="also read spatial history after this flow CNN residual block (1-based, 0 disables)")
     resolution = parser.add_mutually_exclusive_group()
+    parser.add_argument("--attention-residuals", action=argparse.BooleanOptionalAction, default=None)
     resolution.add_argument("--native-resolution", dest="native_resolution", action="store_true")
     resolution.add_argument("--fixed-resolution", dest="native_resolution", action="store_false")
     parser.add_argument("--max-video-edge", type=int, help="optionally cap the long edge without changing aspect")
@@ -675,11 +678,13 @@ def main():
     previous_grid = args.flow_previous_grid
     spatial_attention = args.flow_spatial_attention
     cnn_spatial_layer = args.flow_cnn_spatial_layer
-    if args.resume and (native is None or previous_grid is None or spatial_attention is None
+    if args.resume and (args.attention_residuals is None or native is None or previous_grid is None or spatial_attention is None
                         or cnn_spatial_layer is None):
         header = torch.load(args.output / "checkpoint.pt", map_location="cpu", weights_only=True, mmap=True)
         saved_config = Config.from_checkpoint(header["config"])
         del header
+        if args.attention_residuals is None:
+            args.attention_residuals = saved_config.attention_residuals
         if native is None:
             native = saved_config.adaptive_resolution
         if previous_grid is None:
@@ -717,6 +722,12 @@ def main():
                                 spatial_attention=spatial_attention, cnn_spatial_layer=cnn_spatial_layer)
               if args.visual_head == "flow"
               else Config(visual_head=args.visual_head))
+    if args.attention_residuals is None and args.init_checkpoint:
+        header = torch.load(args.init_checkpoint, map_location="cpu", weights_only=True, mmap=True)
+        args.attention_residuals = Config.from_checkpoint(header["config"]).attention_residuals
+        del header
+    if args.attention_residuals is not None:
+        config = replace(config, attention_residuals=args.attention_residuals)
     if not 0 <= config.flow_cnn_spatial_layer <= config.flow_depth:
         parser.error("--flow-cnn-spatial-layer must be between zero and the number of CNN residual blocks")
     if (not 0 <= args.cache_visual_convs <= 2 * config.flow_depth
@@ -800,6 +811,8 @@ def main():
     loss_recipe = ("flow_rgb" if args.visual_head == "flow" else
                    "pixel_only" if args.pixel_only else "balanced_dense_rgb" if args.balance_video_loss else "dense_rgb")
     signature_config = asdict(config)
+    if not config.attention_residuals:
+        signature_config.pop("attention_residuals")
     if not previous_grid:
         signature_config.pop("flow_previous_grid")
     if not spatial_attention:

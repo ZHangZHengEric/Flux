@@ -1,4 +1,6 @@
-# 拾言文档
+# Flux 文档
+
+[语言主干与扩宽实验](experiments/shiyan-micro/README.md) · [全模态重建](experiments/shiyan-video/README.md) · [音频数据](audio-sft-plan.md)
 
 第一次接触小语言模型，可以从[参数预算教程](tutorials/parameter-budget.md)开始。复现实验时，从下表的实验记录进入可以直接找到数据版本、硬件、参数和测量口径。
 

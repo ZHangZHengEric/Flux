@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "shiyan"
 version = "0.1.0"
-description = "Small language model research and reproducible training for Chinese structured extraction"
+description = "Flux · 全模态实时生成模型"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -33,7 +33,7 @@ three-d = [
 ]
 
 [project.urls]
-Repository = "https://github.com/ZHangZHengEric/Shiyan"
+Repository = "https://github.com/ZHangZHengEric/Flux"
 
 [project.scripts]
 shiyan-tokenizer = "shiyan.tokenizer:main"

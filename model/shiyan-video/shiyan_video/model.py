@@ -8,6 +8,7 @@ import torch
 from torch import Tensor, nn
 from torch.nn import functional as F
 
+from .attention_residuals import AttentionResiduals
 from .frame_delta import apply_frame_components, expand_regions
 
 FPS = 24
@@ -104,6 +105,7 @@ class Config:
     flow_cnn_spatial_layer: int = 0
     flow_frame_deltas: bool = False
     flow_seed_velocity: bool = True
+    attention_residuals: bool = True
 
     @classmethod
     def flow_video(cls, *, adaptive_resolution=True, previous_grid=True, spatial_attention=True,
@@ -123,7 +125,7 @@ class Config:
 
     @classmethod
     def from_checkpoint(cls, fields):
-        return cls(**{"architecture": "legacy", "motion_dim": 0, "input_motion": False,
+        return cls(**{"attention_residuals": False, "architecture": "legacy", "motion_dim": 0, "input_motion": False,
                       "spatial_pooling": False, "position_encoding": "learned", "flow_seed_velocity": False, **fields})
 
     @classmethod
@@ -260,7 +262,7 @@ class Layer(nn.Module):
             batch, heads, tiles * window, width,
         )[:, :, :length]
 
-    def forward(self, x: Tensor, past=None, rotary=None):
+    def attention_update(self, x: Tensor, past=None, rotary=None):
         batch, length, width = x.shape
         q, k, v = self.qkv(self.attention_norm(x)).split((width, self.kv_width, self.kv_width), dim=-1)
         q = q.view(batch, length, self.heads, self.head_dim).transpose(1, 2)
@@ -278,11 +280,16 @@ class Layer(nn.Module):
             q, k.repeat_interleave(repeat, dim=1), v.repeat_interleave(repeat, dim=1),
             k.size(2) - length,
         )
-        x = x + self.output(attended.transpose(1, 2).reshape_as(x))
+        update = self.output(attended.transpose(1, 2).reshape_as(x))
         if self.window is not None:
             start = max(0, k.size(2) - self.window + 1)
             k, v = k[:, :, start:].contiguous(), v[:, :, start:].contiguous()
-        return x + self.mlp(self.expert_norm(x)), (k, v)
+        return update, (k, v)
+
+    def forward(self, x: Tensor, past=None, rotary=None):
+        update, kv = self.attention_update(x, past, rotary)
+        x = x + update
+        return x + self.mlp(self.expert_norm(x)), kv
 
     @staticmethod
     def rotate(x: Tensor, cos: Tensor, sin: Tensor):
@@ -793,7 +800,7 @@ class SpatialHistoryAttention(SpatialMemoryRead):
         self.key_value = nn.Linear(channels, 512, bias=False)
         self.position = nn.Linear(5, 512, bias=False)
 
-    def prepare(self, grids: Sequence[Tensor], *, video_start: int | None = None) -> SpatialMemory:
+    def prepare(self, grids: Sequence[Tensor], *, video_start: int | None = None, single_frame: bool = False) -> SpatialMemory:
         items, coordinates_per_item, positions = [], [], []
         for index, grid in enumerate(grids):
             position = coordinates(*grid.shape[1:3], grid)
@@ -804,7 +811,14 @@ class SpatialHistoryAttention(SpatialMemoryRead):
             items.append(grid.flatten(1, 2))
             timestamp = -1 if video_start is None else video_start + index
             positions.append(torch.full((items[-1].size(1),), timestamp, device=grid.device, dtype=torch.long))
-        tagged = self.key_value(torch.cat(items, dim=1)) + self.position(torch.cat(coordinates_per_item))
+        cells = torch.cat(items, dim=1)
+        if single_frame:
+            # Apply the existing four-frame projection to a still image without duplicating the grid.
+            weight = self.key_value.weight.unflatten(-1, (4, cells.size(-1))).sum(1)
+            projected = F.linear(cells, weight, self.key_value.bias)
+        else:
+            projected = self.key_value(cells)
+        tagged = projected + self.position(torch.cat(coordinates_per_item))
         keys, values = tagged.reshape(len(tagged), -1, 2, 4, 64).permute(2, 0, 3, 1, 4).unbind()
         return SpatialMemory(keys, values, torch.cat(positions))
 
@@ -875,8 +889,8 @@ class SeedVelocityField(nn.Module):
         variance_ratio = 0.14 ** 2
         variance = (1 - t).square() + variance_ratio * t.square()
         skip = ((variance_ratio * t - (1 - t)) / variance)[:, None]
-        skip = skip + self.interpolate(self.skip_adjust, 4 * t)
-        seed = self.interpolate(self.seed_weights, 40 * t)
+        skip = skip + self.interpolate(self.skip_adjust[:, :state.shape[-1]], 4 * t)
+        seed = self.interpolate(self.seed_weights[:, :state.shape[-1]], 40 * t)
         return (skip[:, None, None] * state.float()
                 + ((1 - t) / variance)[:, None, None, None] * raw.float()
                 + seed[:, None, None] * initial_noise.float())
@@ -1013,6 +1027,14 @@ class FlowVisualHead(nn.Module):
         return latent
 
 
+def audio_projection(config: Config):
+    """Shared audio distribution projection, independent of the source container."""
+    return nn.Sequential(
+        nn.Linear(config.width, config.head_width), nn.SiLU(),
+        nn.Linear(config.head_width, 4 * config.components * config.latent),
+    )
+
+
 class DetailHeads(nn.Module):
     """A mixture over whole blocks with a context-dependent latent motion variable."""
 
@@ -1043,10 +1065,7 @@ class DetailHeads(nn.Module):
                 self.noise_direction = nn.Parameter(torch.randn(*self.grid.shape) * 0.02)
         self.logits = nn.Linear(config.width, self.components)
         self.video_scales = nn.Linear(config.width, 1 if self.input_motion else self.components * 2)
-        self.audio = nn.Sequential(
-            nn.Linear(config.width, config.head_width), nn.SiLU(),
-            nn.Linear(config.head_width, 4 * self.components * config.latent),
-        )
+        self.audio = audio_projection(config)
         nn.init.constant_(self.video_scales.bias, -2.0)
 
     def predict_video_mean(self, hidden: Tensor, grid: tuple[int, int]):
@@ -1162,6 +1181,7 @@ class ShiyanVideo(nn.Module):
             Layer(config, config.local_window if config.detail_video and i % config.global_every else None)
             for i in range(config.layers)
         )
+        self.depth_reads = AttentionResiduals(config.width, config.layers) if config.attention_residuals else None
         self.norm = nn.RMSNorm(config.width)
         self.heads = DetailHeads(config) if config.detail_video else Heads(config)
         self.video = DetailVideoCodec(config) if config.detail_video else VideoCodec(config)
@@ -1265,6 +1285,9 @@ class ShiyanVideo(nn.Module):
             inverse = 10_000.0 ** (-self.rotary_indices.float() / head_dim)
             angles = positions[:, None] * inverse
             rotary = angles.cos(), angles.sin()
+        if self.depth_reads is not None:
+            x, updated = self.depth_reads(x, self.layers, rotary, cache)
+            return self.norm(x), updated
         updated = []
         for index, layer in enumerate(self.layers):
             x, cache_entry = layer(x, None if cache is None else cache[index], rotary)

@@ -266,7 +266,7 @@ def main(args, rank, world):
         if not expected_packets or {(name, t) for name, blocks in packets.items() for t in blocks} != expected_packets:
             raise ValueError("packets must cover exactly the 72 frames of every requested panel")
 
-    def read_motion(prev, older, target, pixels, first_keyframe, overrides):
+    def read_motion(prev, older, target, pixels, first_keyframe, overrides, stages=None):
         from shiyan_video.motion_token import MotionPacket, MotionObservation
 
         if overrides:
@@ -280,7 +280,16 @@ def main(args, rank, world):
                 rows.append(row)
             return PacketBatch(rows)
         layout = MotionPacket(prev, older, codec, first_keyframe=first_keyframe)
-        return MotionObservation(layout.encode(target, pixels), layout)
+        token = layout.encode(target, pixels)
+        observation = MotionObservation(token, layout)
+        if stages is not None:
+            if token.shape != (len(prev), 2048) or layout.n_flow + layout.support.shape[1] != 2048:
+                raise ValueError("incomplete motion packet in staged evaluation")
+            masked = token.clone()
+            masked[:, layout.n_flow:] = 0
+            stages.update(hold=layout.decode(torch.zeros_like(token)), motion=layout.decode(masked),
+                          residual=observation.proxy, n_flow=layout.n_flow)
+        return observation
 
     def encode_part(raw, warm):
         reference = device_frames(raw[:1]).expand(-1, FRAMES, -1, -1, -1)
@@ -293,14 +302,15 @@ def main(args, rank, world):
                 grids.append(grid[0].cpu())
         return ref, torch.cat(grids)[warm:], grids[0][0:1].to(device) if warm else None
 
-    def run_pack(pack, rows, training, preview=None, calls=2):
+    def run_pack(pack, rows, training, preview=None, calls=2, *, clip_start=0, export_grid=None,
+                 stage_report=None):
         totals = torch.zeros(20 if args.evaluate_all else 14, device=device, dtype=torch.float64)
         sampled_frames = 0
         for row, first, count in spans(pack):
             warm = int(first > 0)
             source = args.manifest.parent / rows[row]["file"]
             raw = read_frames(
-                source, (first - warm) * FRAMES, (count + warm) * FRAMES, native=True, max_edge=args.max_edge
+                source, clip_start + (first - warm) * FRAMES, (count + warm) * FRAMES, native=True, max_edge=args.max_edge
             )
             ref, grids, warm_grid = encode_part(raw, warm)
             locations = grids.shape[1] * grids.shape[2]
@@ -358,6 +368,7 @@ def main(args, rank, world):
                         torch.cuda.synchronize()
                         condition_start = time.perf_counter()
                     observation = None
+                    stages = {} if stage_report is not None else None
                     condition_grid = target
                     if args.history_token:
                         from shiyan_video.history_coefficients import ObservedGrid, encode
@@ -377,7 +388,7 @@ def main(args, rank, world):
                                             evaluated_packets.add((source.name, frame))
                                 observation = read_motion(
                                     prev, older, target, target_pixels.unflatten(0, (-1, FRAMES)),
-                                    args.motion_keyframe and lo == 0 and not warm, overrides,
+                                    args.motion_keyframe and lo == 0 and not warm, overrides, stages,
                                 )
                             else:
                                 token = encode(target.float(), prev.float(), older.float())
@@ -486,6 +497,17 @@ def main(args, rank, world):
                     if not training:
                         totals[3] += (pix.clamp(0, 1) - target_pixels).square().mean() * (hi - lo)
                         totals[4] += (direct.clamp(0, 1) - target_pixels).square().mean() * (hi - lo)
+                        if stage_report is not None:
+                            stage_images = {"head": pix, "codec": direct}
+                            for label in ("hold", "motion", "residual"):
+                                z = stages[label]
+                                rgb = codec.decode_blocks(z[:, None], tail)[0].flatten(0, 1).float()
+                                zg = z.permute(0, 3, 1, 2).reshape(-1, codec.frame_width, *z.shape[1:3])
+                                stage_images[label] = module.repair(zg, rgb)[..., :height, :width]
+                            stage_report.add(lo, target_pixels, stage_images, stages["n_flow"])
+                        if export_grid is not None:
+                            export_grid.append(dict(pred=pred.detach().cpu(), truth=target.detach().cpu(),
+                                                    target=target_pixels.mul(255).round().byte().cpu()))
                         if args.evaluate_all:
                             totals[14:] += motion_region_errors(m, target_pixels, pix, direct)
                         if (
@@ -594,6 +616,34 @@ def main(args, rank, world):
             history="all preceding visual grids in the same recording span of the pack",
             sample_steps=2,
         )
+    if args.export_history_clips or args.evaluate_motion_stages:
+        if not (args.motion_keyframe and args.motion_token and basis is not None):
+            raise ValueError("cold-start history comparison requires an intra-capable motion codec")
+        specs = json.loads((args.export_history_clips or args.evaluate_motion_stages).read_text())
+        rows = manifest["train"]
+        for number, spec in enumerate(specs):
+            if number % world != rank:
+                continue
+            row = next(i for i, r in enumerate(rows) if Path(r["file"]).name == spec["file"])
+            if args.evaluate_motion_stages:
+                from motion_stages import HandMotionStages
+                report = HandMotionStages(spec)
+                with torch.no_grad():
+                    module.eval()
+                    run_pack([(row, j) for j in range(18)], rows, False, calls=4,
+                             clip_start=spec["first_frame"], stage_report=report)
+                report.save(args.output, number, checkpoint_step)
+                continue
+            data = []
+            with torch.no_grad():
+                module.eval()
+                run_pack([(row, j) for j in range(18)], rows, False, calls=4,
+                         clip_start=spec["first_frame"], export_grid=data)
+            torch.save({key: torch.cat([d[key] for d in data]) for key in data[0]} | {"spec": spec},
+                       args.output / f"clip-{number}.pt")
+        if rank == 0 and args.export_history_clips:
+            torch.save({"basis": codec.basis, "repair": module.repair.state_dict()}, args.output / "decoder.pt")
+        return
     if args.evaluate_hand_panels:
         from hand_reference import score_hand
 
@@ -733,6 +783,8 @@ if __name__ == "__main__":
     p.add_argument("manifest", type=Path)
     p.add_argument("checkpoint", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--export-history-clips", type=Path, help="export cold-start four-step grids from fixed training clips for the history-read comparison")
+    p.add_argument("--evaluate-motion-stages", type=Path, help="score displacement, residual and four-step head on identical later hand pixels")
     p.add_argument("--steps", type=int, default=512)
     p.add_argument("--init", required=True, type=Path, help="initial reconstruction checkpoint")
     p.add_argument("--seed-weights", type=Path, help="seed branch to import with an older velocity head")
