@@ -355,6 +355,13 @@ def span_losses(
             audio_direct = (recon - w).abs().masked_select(
                 mask
             ).sum() / selected_audio_samples
+    if kind != "music" and getattr(net, "energy_weight", 0):
+        from condition_energy import auxiliary_score
+
+        with torch.autocast("cuda", torch.bfloat16):
+            extra = auxiliary_score(net, kind, condition, x, refs, valid, seed)
+        if extra is not None:
+            flow = flow + net.energy_weight * extra
     if codes is not None:
         coeff = audio_coefficient_loss(codes, wave, valid, inverse, valid_patches)
     weight = n / max(1, sum(counts[:2]))
@@ -562,6 +569,10 @@ def main(a):
             time_trunk="micro4_4096_q32" if a.micro_checkpoint else "same_position_2layer_2048_top2of4",
             trunk_parameters=sum(p.numel() for p in net.trunk.parameters()),
         )
+        if getattr(net.trunk, "bypass", False):
+            signature["time_trunk"] = "none"
+            if a.modality_probe:
+                raise ValueError("The layer gradient probe requires an active time trunk")
     else:
         net = JointAVReconstructor("patch", "dense").to(device)
     net.visual.train_one_jump = a.one_jump
@@ -569,6 +580,12 @@ def main(a):
     if a.conditional_flow:
         signature["noise_std"] = net.visual.noise_std
         signature["zero_time_probability"] = 0.25
+        if getattr(net.visual.head, "rollout_training", False):
+            signature["zero_time_probability"] = 0.5
+            signature["self_interpolation_probability"] = 0.25
+            if getattr(net.visual.head, "cell_weight", 0):
+                signature["cell_weight"] = net.visual.head.cell_weight
+                signature["cell_floor"] = net.visual.head.cell_floor
     if a.one_jump:
         signature["one_jump"] = True
         signature["zero_time_probability"] = 0.25
@@ -585,6 +602,11 @@ def main(a):
         *net.visual.decoder.parameters(),
     ]
     audio = list(net.sound.parameters())
+    if hasattr(net, "wave_head"):
+        audio.extend(net.wave_head.parameters())
+    if hasattr(net, "wave_encoder"):
+        audio.extend(net.wave_encoder.parameters())
+        signature["wave_analysis"] = "block_wave_head"
     ids = {id(p) for p in codec + audio}
     main_params = [p for p in net.parameters() if p.requires_grad and id(p) not in ids]
     rates = (a.lr, a.codec_lr, a.audio_lr)
@@ -601,6 +623,7 @@ def main(a):
         )
     ck = a.out / "checkpoint.pt"
     first = packs_seen = 0
+    saved_wave_ema = None
     schedule_world = world
     epoch_phase = None
     if a.resume:
@@ -619,6 +642,7 @@ def main(a):
         net.load_state_dict(state["model"])
         opt.load_state_dict(state["optimizer"])
         first = state["step"]
+        saved_wave_ema = state.get("wave_ema")
         del state
     if epoch_phase is not None:
         if a.epochs is not None and epoch_phase["epochs"] != a.epochs:
@@ -642,6 +666,15 @@ def main(a):
         with torch.no_grad():
             for tensor in net.state_dict().values():
                 dist.broadcast(tensor, src=0)
+    wave_ema = None
+    wave_decay = getattr(a, "wave_ema_decay", None)
+    if rank == 0 and (saved_wave_ema is not None or wave_decay is not None):
+        from wave_ema import WaveEMA
+
+        if not hasattr(net, "wave_head"):
+            raise ValueError("wave EMA requires a waveform head")
+        wave_ema = WaveEMA(net.wave_head, first, wave_decay, saved_wave_ema)
+    del saved_wave_ema
     run = None
     if rank == 0:
         if not a.resume and a.out.exists() and any(a.out.iterdir()):
@@ -783,8 +816,11 @@ def main(a):
             valid_patches = int(reduce_sum(torch.tensor(local_patches, device=device)))
             inverse = torch.linalg.pinv(net.sound.synthesis.weight.detach().float())
         totals = torch.zeros(6, device=device)
+        if "cell_weight" in signature:
+            grid_mse = totals.new_zeros(())
         seen = 0
         audit_step = a.audit_every > 0 and (step == 1 or step % a.audit_every == 0)
+        mix_stats = {}
         audit = torch.zeros(5, device=device)
         audited = False
         depth_trace = [] if a.attention_residuals and audit_step else None
@@ -872,6 +908,8 @@ def main(a):
                 * world
             ).backward()
             totals += values.detach()
+            if "cell_weight" in signature and kind != "music":
+                grid_mse += net.visual.head.last_grid_mse * (n / max(1, sum(counts[:2])))
             seen += n
         if proxy is not None:
             if a.cross_keep == 1:
@@ -892,7 +930,12 @@ def main(a):
                         parts.append(h.audio_grad * (a.audio_weight * world))
                     else:
                         parts.append(torch.zeros_like(g))
-                route(net, packed_hidden, proxy.grad, torch.cat(parts), a.cross_keep)
+                audio_grad = torch.cat(parts)
+                if audit_step and a.modality_probe:
+                    from modality_probe import probe
+
+                    mix_stats = probe(net.trunk, packed_hidden, proxy.grad, audio_grad, token_types)
+                route(net, packed_hidden, proxy.grad, audio_grad, a.cross_keep)
         assert seen == a.length
         # Direct RGB depends only on the visual codec. Undo its temporary
         # amplification here, before distributed averaging and clipping.
@@ -902,8 +945,37 @@ def main(a):
                     parameter.grad.mul_(a.codec_main_scale)
         sync_gradients(params, device)
         torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
+        if audit_step and hasattr(net, "wave_head"):
+            core = net.visual.head.core
+            for key, module in (
+                ("spatial", net.visual.head.writer),
+                ("entry", core.entry),
+                ("blocks", core.blocks),
+                ("local", core.local),
+                ("wave", net.wave_head),
+            ):
+                grads = [p.grad for p in module.parameters() if p.grad is not None]
+                if grads:
+                    mix_stats[f"audit/{key}_grad"] = torch.linalg.vector_norm(
+                        torch.stack([g.norm() for g in grads])
+                    ).item()
+        if a.modality_probe and step in (1, 2):
+            watched = {f"layer{i}": layer.self_attn.o_proj.weight for i, layer in enumerate(net.trunk.body.layers)}
+            watched.update(codec=net.visual.analysis, head=net.visual.head.core.patch.weight,
+                           audio=net.sound.analysis.weight, reader=net.reader.proj.weight)
+            before = {k: p.detach().clone() for k, p in watched.items()}
         opt.step()
+        if wave_ema is not None:
+            wave_ema.update(step)
+        if a.modality_probe and step in (1, 2):
+            for k, param in watched.items():
+                mix_stats["mix/update_" + k] = float((param.detach() - before[k]).abs().max())
+            del before
         flow_key = "train/grid_mse" if a.conditional_flow and not a.one_jump else "train/velocity"
+        if getattr(getattr(net.visual, "head", None), "velocity_objective", False):
+            flow_key = "train/weighted_grid_mse"
+        if "cell_weight" in signature:
+            flow_key = "train/grid_objective"
         result = dict(
             zip(
                 (
@@ -917,6 +989,9 @@ def main(a):
                 reduce_sum(totals).tolist(),
             )
         )
+        if "cell_weight" in signature:
+            result["train/grid_mse"] = float(reduce_sum(grid_mse))
+            result["train/cell_penalty"] = result[flow_key] - result["train/grid_mse"]
         result.update(quality.finish())
         result["train/loss"] = (
             result[flow_key]
@@ -982,6 +1057,7 @@ def main(a):
                 result[f"audit/{audit_source}_audio_grad_norm"] = audio_norm / spans
             if defined:
                 result[f"audit/{audit_source}_grad_cosine"] = cosine / defined
+        result.update(mix_stats)
         if a.one_jump or a.conditional_flow:
             zero, total = reduce_sum(net.visual.flow_time_counts.clone()).tolist()
             if total != sum(counts[:2]):
@@ -1007,6 +1083,7 @@ def main(a):
                     step=step,
                     packs_seen=packs_seen,
                     config=signature,
+                    **({"wave_ema": wave_ema.state_dict()} if wave_ema is not None else {}),
                 ),
                 ck,
             )
@@ -1025,6 +1102,8 @@ def main(a):
 
 def cli(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--modality-probe", action="store_true",
+                   help="Audit per-modality gradients in single-GPU Micro training.")
     p.add_argument("--micro-checkpoint",type=Path)
     p.add_argument("--spatial-code", action="store_true")
     p.add_argument("--conditional-flow", action=argparse.BooleanOptionalAction,
@@ -1117,6 +1196,8 @@ def cli(argv=None):
     )
     p.add_argument("--temporal", action="store_true")
     p.add_argument("--resume", action="store_true")
+    p.add_argument("--wave-ema-decay", type=float,
+                   help="Track a waveform head average for separate evaluation only")
     p.add_argument("--offline", action="store_true")
     args = p.parse_args(argv)
     if args.epochs is not None and args.epochs < 1:
@@ -1229,6 +1310,9 @@ def cli(argv=None):
         )
     if args.micro_checkpoint and not (args.temporal and args.conditional_flow and not args.attention_residuals):
         p.error("Micro requires --temporal --spatial-code --conditional-flow --no-attention-residuals")
+    if args.modality_probe and (not args.micro_checkpoint or args.cross_keep == 1
+                                or args.audit_every < 1 or int(os.environ.get("WORLD_SIZE", 1)) != 1):
+        p.error("--modality-probe requires single-GPU Micro, --cross-keep < 1 and --audit-every > 0")
     main(args)
 
 

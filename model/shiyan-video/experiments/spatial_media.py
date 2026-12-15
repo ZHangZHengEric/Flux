@@ -134,8 +134,12 @@ class SpatialMedia(LearnedMedia):
             return code, code.new_zeros(len(code), dtype=torch.long)
         z = self.visual.encode(x[1:])
         prev = self.visual.encode(x[:-1, -1:]).repeat(1, 1, 1, 4)
-        code = self.reader(self.compress(z - prev).float())
-        present = valid.reshape(len(code), -1).any(-1)
+        compact = self.compress(z - prev).float()
+        present = valid.reshape(len(compact), -1).any(-1)
+        if getattr(self.reader, "needs_audio_mask", False):
+            code = self.reader(compact, present)
+        else:
+            code = self.reader(compact)
         if present.any():
             audio = self.sound.encode_blocks(wave.masked_fill(~valid, 0))[0]
             code = torch.where(present[:, None], self.fusion(code, audio), code)

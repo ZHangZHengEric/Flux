@@ -204,8 +204,10 @@ class JointModel(nn.Module):
             prev = self.encode(previous)
             # The analysis convolution is linear, so averaging raw patches then
             # projecting them keeps the gradient to the current encoder for all history.
-            coarse = F.linear(history_means, self.analysis.flatten(1)).flatten(-2)
-            memory = base.history_memories(self.head.memory, coarse, prev, start)
+            memory = None
+            if self.head.memory is not None:
+                coarse = F.linear(history_means, self.analysis.flatten(1)).flatten(-2)
+                memory = base.history_memories(self.head.memory, coarse, prev, start)
             if block_condition is None:
                 block_condition = self.condition(previous, current)
             cond = self.head.prepare(block_condition, [prev], memory=memory)

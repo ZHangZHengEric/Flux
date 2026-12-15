@@ -6,12 +6,17 @@ import torch
 def route(net, hidden, full, audio, keep, audit=False):
     assert 0 <= keep <= 1
     params = (net.compress.weight, net.visual.analysis, net.sound.analysis.weight)
-    # Only the path through the time trunk is shared. Preserve head-side codec
-    # gradients that have already accumulated (including direct supervision).
+    # Preserve head-side codec gradients, including direct supervision.
+    # Only the encoder contributions through the packed condition are routed.
     names = ("compress", "visual", "sound")
     if hasattr(net, "reader"):
         params += tuple(net.reader.parameters())
         names += tuple("reader." + name for name, _ in net.reader.named_parameters())
+    if hasattr(net, "wave_encoder"):
+        params += tuple(net.wave_encoder.parameters())
+        names += tuple(
+            "wave_encoder." + name for name, _ in net.wave_encoder.named_parameters()
+        )
     before = [p.grad.clone() if p.grad is not None else 0 for p in params]
 
     def vjp(g):
@@ -23,7 +28,8 @@ def route(net, hidden, full, audio, keep, audit=False):
     hidden.backward(full)
     stats = {}
     for i, (name, p) in enumerate(zip(names, params, strict=True)):
-        own, foreign = (v[i], a[i]) if i != 2 else (a[i], v[i])
+        is_sound = name == "sound" or name.startswith("wave_encoder.")
+        own, foreign = (a[i], v[i]) if is_sound else (v[i], a[i])
         if own is None:
             assert foreign is None
             continue

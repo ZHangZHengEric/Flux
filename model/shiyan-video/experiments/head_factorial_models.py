@@ -68,12 +68,12 @@ class Attention(nn.Module):
         self.qkv = nn.Linear(d, 3 * d)
         self.out = nn.Linear(d, d)
 
-    def forward(self, x, *, last_only=False):
+    def forward(self, x, *, last_only=False, bias=None):
         b, n, d = x.shape
         q, k, v = self.qkv(x).reshape(b, n, 3, self.heads, 64).permute(2, 0, 3, 1, 4)
         if last_only:
             q = q[:, :, -1:]
-        y = F.scaled_dot_product_attention(q, k, v)
+        y = F.scaled_dot_product_attention(q, k, v, attn_mask=bias)
         return self.out(y.transpose(1, 2).reshape(b, q.size(2), d))
 
 
@@ -91,11 +91,16 @@ class DiTBlock(nn.Module):
         self.norm = nn.LayerNorm(d, elementwise_affine=False)
         self.modulation = nn.Parameter(torch.zeros(2, d))
 
-    def forward(self, x, condition, memory):
+    def forward(self, x, condition, memory, *, spatial_bias=None, evidence=None, feedback=None):
         b, f, h, w, d = x.shape
         shift, scale = (condition + self.modulation).unbind(1)
         y = self.norm(x) * (1 + scale[:, None, None, None]) + shift[:, None, None, None]
-        x = x + self.space(y.reshape(b * f, h * w, d)).reshape_as(x)
+        spatial = y.reshape(b * f, h * w, d)
+        if spatial_bias is None:
+            update = self.space(spatial)
+        else:
+            update = self.space(spatial, bias=spatial_bias)
+        x = x + update.reshape_as(x)
         if self.time is not None and (f > 1 or isinstance(memory, ImageReferenceMemory)):
             y = self.norm(x).permute(0, 2, 3, 1, 4).reshape(b * h * w, f, d)
             if isinstance(memory, ImageReferenceMemory):
@@ -116,7 +121,13 @@ class DiTBlock(nn.Module):
             else:
                 read = self.history(queries, memory)
             x = x + read.reshape_as(x)
-        return x + self.ffn(self.norm(x))
+        hidden = self.norm(x)
+        if evidence is not None:
+            # Occupancy and magnitudes only enter through this block's FFN.
+            hidden = hidden + self.evidence(evidence, f)[:, None]
+        if feedback is not None:
+            hidden = hidden + self.feedback(feedback)
+        return x + self.ffn(hidden)
 
 
 class GatedStateVelocity(SeedVelocityField):

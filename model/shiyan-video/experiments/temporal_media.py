@@ -116,6 +116,14 @@ class TemporalAVReconstructor(JointAVReconstructor):
             visual = torch.where(present, self.fusion.picture(visual), visual)
             codes = self.fusion.sound(block_condition)[None]
             sound = self.sound.decode_blocks(codes)
+            if hasattr(self, "wave_head"):
+                sound = self.wave_head(sound)
+            if getattr(self, "match_sound", False):
+                from consistent_sound import match_slots
+
+                sound = match_slots(sound, codes, self.sound.analysis.weight)
+        if getattr(self.visual.head, "full_condition", False):
+            visual = (visual, block_condition)
         prev = clip[:-1]
         history, offset = self.visual_history(prev, spatial_prefix)
         loss_or_codec, pred = self.visual(

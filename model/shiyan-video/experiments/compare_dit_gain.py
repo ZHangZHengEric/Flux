@@ -3,10 +3,92 @@ import hashlib
 import json
 from pathlib import Path
 import torch
+from aligned_heads import SPATIAL_ARMS, configure
 from transformers import AutoConfig
 import train_mixed_reconstruction as tr
 import micro_media as micro
 from shiyan.moe import register_moe
+from head_factorial_models import planes
+
+
+class SpatialEndpoint(micro.MeasuredField):
+    """Spatially conditioned endpoint. Each experimental arm chooses its readout."""
+
+    def sample_endpoint_flow(self, prepared, noise):
+        if not getattr(self, "use_feedback", False) or getattr(
+            self, "ablation", None
+        ) in ("no_feedback", "no_state"):
+            return super().sample_endpoint_flow(prepared, noise)
+        from refinement_heads import feedback_prefix
+
+        self.eval_base = prepared[1].detach()
+        return feedback_prefix(self, prepared, noise, self.steps, self.steps)[0]
+
+    def prepare_image(self, hidden, height, width, reference_grids=()):
+        if not getattr(self, "pair_image", False):
+            return super().prepare_image(hidden, height, width, reference_grids)
+        from sparse_heads import decode_pairs
+
+        if getattr(self, "rank_image", False):
+            from rank_condition import receive
+
+            cells = receive(hidden, height, width)
+        else:
+            cells = decode_pairs(hidden, height, width)
+        layout = torch.nn.functional.linear(cells, self.image_out.weight.T)
+        ctx = self.core.prepare_image(hidden, height, width, reference_grids)
+        if getattr(self, "use_evidence", False):
+            ctx = (ctx[0], None, cells, ctx[-1])
+        return ctx, layout.float()
+
+    def endpoint_loss(self, prepared, noise, uniform_time, target, counts, one_jump):
+        if getattr(self, "rollout_training", False):
+            from refinement_heads import rollout_loss
+
+            return rollout_loss(self, prepared, noise, uniform_time, target, counts)
+        error, clean = super().endpoint_loss(
+            prepared, noise, uniform_time, target, counts, one_jump
+        )
+        if getattr(self, "velocity_objective", False):
+            if one_jump:
+                raise ValueError("Velocity weighting requires straight interpolants")
+            # The model still predicts the clean grid. Match velocity error
+            # along the same straight interpolant, limiting late-time leverage.
+            t = ((uniform_time - 0.25) / 0.75).clamp_min(0)
+            weight = 4.0 / (1 - t.float()).clamp_min(0.125).square()
+            error = error * weight[:, None, None, None]
+        return error, clean
+
+    def prepare(self, hidden, history, *, memory=None):
+        if not getattr(self, "full_condition", False):
+            return super().prepare(hidden, history, memory=memory)
+        layout, raw = hidden
+        prev = history[-1][..., -256:].float()
+        if hasattr(self, "shift_basis"):
+            from motion_condition import layout as motion_layout
+
+            ctx = self.core.prepare(raw, history, memory=memory)
+            if getattr(self, "use_evidence", False):
+                spatial, cells = motion_layout(self, layout, prev, return_cells=True)
+                return (ctx[0], ctx[1], cells, ctx[-1]), spatial
+            return ctx, motion_layout(self, layout, prev)
+        spatial = self.expand(self.writer(layout, *prev.shape[1:3])).float()
+        return self.core.prepare(raw, history, memory=memory), spatial + prev.repeat(1, 1, 1, 4)
+
+    def endpoint(self, prepared, state, t):
+        ctx, spatial = prepared
+        if getattr(self, "full_condition", False):
+            return self.core(ctx, spatial, state, t)
+        patch = self.core.patch
+        layout = ctx[1] + torch.nn.functional.conv2d(
+            planes(spatial), patch.weight, stride=patch.stride
+        )
+        raw = self.core(
+            (ctx[0], layout, *ctx[2:]), state, t, torch.zeros_like(state)
+        ).float()
+        if hasattr(self, "local_endpoint"):
+            return self.local_endpoint(spatial, raw)
+        return raw
 
 
 class GainField(micro.MeasuredField):
@@ -49,8 +131,8 @@ class VelocityField(micro.MeasuredField):
 
 
 def main(arm, config, argv, *, stream=False, full=False):
-    if arm not in tuple("ABCDE"):
-        raise ValueError("expected A, B, C, D or E")
+    if arm not in (*"ABCDE", *SPATIAL_ARMS):
+        raise ValueError("unknown head configuration")
     if full:
         stream = True
     if stream and not full and "--stop-after" not in argv:
@@ -60,9 +142,11 @@ def main(arm, config, argv, *, stream=False, full=False):
     register_moe()
     cfg = AutoConfig.from_pretrained(config, local_files_only=True)
     direct = arm == "E"
+    spatial = arm in SPATIAL_ARMS
+    additive = not (direct or spatial)
 
     class Trial(micro.MicroMedia):
-        field_type = VelocityField if direct else GainField
+        field_type = SpatialEndpoint if spatial else VelocityField if direct else GainField
 
         def __init__(self, path):
             super().__init__(cfg)
@@ -71,7 +155,9 @@ def main(arm, config, argv, *, stream=False, full=False):
                 digest.update(k.encode())
                 digest.update(v.contiguous().numpy().tobytes())
             print("initial_model", digest.hexdigest(), flush=True)
-            if not direct:
+            if spatial and arm != "spatial":
+                configure(self, arm)
+            if additive:
                 self.visual.head.gain = (
                     torch.nn.Parameter(torch.tensor(0.05))
                     if arm == "D"
@@ -117,7 +203,7 @@ def main(arm, config, argv, *, stream=False, full=False):
             measure(net, items, inputs, a, device, totals, i)
         for k, (e, p) in totals.items():
             out["fixed_train/" + k] = 10 * tr.math.log10(max(p, 1e-20) / max(e, 1e-20))
-        if not direct:
+        if additive:
             out["fixed_train/gain"] = float(net.visual.head.gain)
             for kind in ("image", "video"):
                 prefix = "fixed_train/" + kind + "/"
@@ -165,7 +251,7 @@ def main(arm, config, argv, *, stream=False, full=False):
                         x, w, m, seed, sample=True, block_condition=block
                     )
                     gt = tr.rgb(x[1:])
-                if kind != "music" and not direct:
+                if kind != "music" and additive:
                     base = net.visual.decode(net.visual.head.eval_base, *gt.shape[-2:])
                     net.visual.head.eval_base = None
             if snd is not None:
@@ -177,7 +263,7 @@ def main(arm, config, argv, *, stream=False, full=False):
             if kind == "music":
                 continue
             for key, y in [("codec", rec), ("dit", pred)] + (
-                [] if direct else [("base", base)]
+                [("base", base)] if additive else []
             ):
                 err = (y.float().clamp(0, 1) - gt).square()
                 add(kind + "/" + key + "_psnr", err.sum(), gt.numel())
@@ -209,7 +295,7 @@ def main(arm, config, argv, *, stream=False, full=False):
                 "manifests": [v[2] for v in kw["config"]["manifests"]],
                 "arm": arm,
                 "micro_source": "random",
-                "objective": "direct_velocity" if direct else "endpoint",
+                "objective": "spatial_endpoint" if spatial else "direct_velocity" if direct else "endpoint",
             }
             return init(**kw)
 
@@ -219,7 +305,7 @@ def main(arm, config, argv, *, stream=False, full=False):
         + [
             "--micro-checkpoint",
             str(config),
-            "--no-one-jump" if direct else "--one-jump",
+            "--one-jump" if additive else "--no-one-jump",
         ]
     )
 

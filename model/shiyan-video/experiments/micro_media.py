@@ -110,6 +110,21 @@ class MicroMedia(ConditionalMedia):
             self.audio_out.weight.copy_(self.audio_in.weight.T)
 
     def observed(self, kind, x, wave, valid):
+        if kind == "video" and hasattr(self.visual.head, "shift_basis"):
+            from motion_condition import encode_motion
+
+            z = self.visual.encode(x[1:])
+            prev = self.visual.encode(x[:-1, -1:])
+            present = valid.reshape(len(z), -1).any(-1)
+            code = encode_motion(self, z, prev, present)
+            if present.any():
+                audio = self.sound.encode_blocks(wave.masked_fill(~valid, 0))[0]
+                code = torch.where(present[:, None], self.fusion(code, audio), code)
+            return code, 1 + present.long()
+        if hasattr(self, "wave_encoder") and wave is not None:
+            wave = self.wave_encoder(
+                wave if valid is None else wave.masked_fill(~valid, 0)
+            )
         code, tag = super().observed(kind, x, wave, valid)
         if kind == "music":
             code = self.audio_in(code)
@@ -120,7 +135,12 @@ class MicroMedia(ConditionalMedia):
     def reconstruct_music(self, wave, *, block_condition=None):
         if block_condition is None:
             block_condition = self.trunk(*self.observed("music", None, wave, None))
-        return (
-            self.sound.decode_blocks(self.audio_out(block_condition)[None]),
-            (None, None,),
-        )
+        codes = self.audio_out(block_condition)[None].float()
+        sound = self.sound.decode_blocks(codes)
+        if hasattr(self, "wave_head"):
+            sound = self.wave_head(sound)
+        if getattr(self, "match_sound", False):
+            from consistent_sound import match_slots
+
+            sound = match_slots(sound, codes, self.sound.analysis.weight)
+        return sound, (None, None)
