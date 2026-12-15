@@ -8,7 +8,7 @@ from learned_media import FrameField, LearnedMedia
 class RegionRead(nn.Module):
     """16 slots with 8 heads each. Each head sees the entire input grid."""
 
-    def __init__(self):
+    def __init__(self, width=2048):
         super().__init__()
         self.proj = nn.Linear(256, 512, bias=False)
         self.block = nn.TransformerEncoderLayer(
@@ -16,13 +16,14 @@ class RegionRead(nn.Module):
         )
         self.keys = nn.Linear(512, 8 * 16, bias=False)
         self.query = nn.Parameter(torch.randn(16, 8, 16) * 0.02)
-        self.value = nn.Linear(512, 128, bias=False)
-        self.mix = nn.Linear(128, 128, bias=False)
+        self.value = nn.Linear(512, width // 16, bias=False)
+        self.slot = width // 128
+        self.mix = nn.Linear(width // 16, width // 16, bias=False)
         self.scale = nn.Parameter(torch.tensor(0.01))
         with torch.no_grad():
             self.proj.weight.mul_(0.01).add_(torch.eye(256).repeat(2, 1))
-            self.value.weight.mul_(0.01).add_(torch.eye(16, 512).repeat(8, 1))
-            self.mix.weight.mul_(0.01).add_(torch.eye(128))
+            self.value.weight.mul_(0.01).add_(torch.eye(self.slot, 512).repeat(8, 1))
+            self.mix.weight.mul_(0.01).add_(torch.eye(width // 16))
 
     def forward(self, z):
         b, h, w, _ = z.shape
@@ -31,7 +32,7 @@ class RegionRead(nn.Module):
         k = self.keys(x).view(b, h * w, 8, 16)
         logits = torch.einsum("bnhd,qhd->bqhn", k, self.query) * 0.25
         attn = (logits.float() + bias(h, w, x.device)).softmax(-1)
-        v = self.value(x).view(b, h * w, 8, 16)
+        v = self.value(x).view(b, h * w, 8, self.slot)
         return (
             self.mix(torch.einsum("bqhn,bnhd->bqhd", attn, v).flatten(2))
             .flatten(1)
@@ -64,22 +65,25 @@ def bias(h, w, device):
 
 
 class RegionWrite(nn.Module):
-    def __init__(self):
+    def __init__(self, width=2048):
         super().__init__()
-        self.mix = nn.Linear(128, 128, bias=False)
+        self.slot = width // 128
+        self.mix = nn.Linear(width // 16, width // 16, bias=False)
         self.q = nn.Linear(2, 16)
-        self.k = nn.Linear(16, 16)
-        self.value = nn.Linear(16, 256, bias=False)
+        self.k = nn.Linear(self.slot, 16)
+        self.value = nn.Linear(self.slot, 256, bias=False)
         self.block = nn.TransformerEncoderLayer(
             256, 8, 512, dropout=0.0, batch_first=True, norm_first=True
         )
         self.scale = nn.Parameter(torch.tensor(0.01))
         with torch.no_grad():
-            self.mix.weight.mul_(0.01).add_(torch.eye(128))
-            self.value.weight.mul_(0.01).add_(torch.eye(256, 16))
+            self.mix.weight.mul_(0.01).add_(torch.eye(width // 16))
+            self.value.weight.mul_(0.01).add_(torch.eye(256, self.slot))
 
     def forward(self, hid, h, w):
-        slots = self.mix(hid.reshape(-1, 16, 128)).reshape(-1, 128, 16)
+        slots = self.mix(hid.reshape(len(hid), 16, 8 * self.slot)).reshape(
+            len(hid), 128, self.slot
+        )
         xy = torch.stack(
             torch.meshgrid(
                 torch.linspace(-1, 1, h, device=hid.device),

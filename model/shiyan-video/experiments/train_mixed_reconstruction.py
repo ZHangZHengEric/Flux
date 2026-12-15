@@ -413,6 +413,12 @@ def score(net, packs, a, device):
                 seed = a.seed + j
 
                 def score_visual(gt, rec, pred):
+                    if a.micro_checkpoint:
+                        grid = net.visual.head.eval_base
+                        with torch.autocast("cuda", torch.bfloat16):
+                            base = net.visual.decode(grid, *gt.shape[-2:])
+                        accumulate("base_psnr", (base.float().clamp(0, 1) - gt).square().sum(), gt.numel())
+                        net.visual.head.eval_base = None
                     for key, y in (("codec_psnr", rec), ("dit_psnr", pred)):
                         accumulate(
                             key, (y.float().clamp(0, 1) - gt).square().sum(), gt.numel()
@@ -526,7 +532,12 @@ def main(a):
                     from conditional_media import ConditionalMedia
                     model_type = ConditionalMedia
                     signature["conditional_flow"] = "aligned-image-endpoint-v1"
-                net = model_type(attention_residuals=a.attention_residuals).to(device)
+                if a.micro_checkpoint:
+                    from micro_media import MicroMedia
+                    net = MicroMedia(a.micro_checkpoint).to(device)
+                    signature["micro_source"] = a.micro_checkpoint.name
+                else:
+                    net = model_type(attention_residuals=a.attention_residuals).to(device)
             else:
                 net = LearnedMedia(attention_residuals=a.attention_residuals).to(device)
             if a.cross_keep != 1:
@@ -548,7 +559,7 @@ def main(a):
         if a.trunk_residual_scale is not None:
             signature["trunk_residual_scale"] = a.trunk_residual_scale
         signature.update(
-            time_trunk="same_position_2layer_2048_top2of4",
+            time_trunk="micro4_4096_q32" if a.micro_checkpoint else "same_position_2layer_2048_top2of4",
             trunk_parameters=sum(p.numel() for p in net.trunk.parameters()),
         )
     else:
@@ -642,7 +653,7 @@ def main(a):
             rid = a.out / "swan-id"
             run = swanlab.init(
                 project="shiyan-video",
-                experiment_name="conditional-E-spatial-20ep"
+                experiment_name="flux-omni-micro4-4096" if a.micro_checkpoint else "conditional-E-spatial-20ep"
                 if a.learned_av
                 else "mixed-observed-time-trunk"
                 if a.temporal
@@ -1014,6 +1025,7 @@ def main(a):
 
 def cli(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--micro-checkpoint",type=Path)
     p.add_argument("--spatial-code", action="store_true")
     p.add_argument("--conditional-flow", action=argparse.BooleanOptionalAction,
                    help="Use the current noisy grid and aligned image projection for spatial runs")
@@ -1215,6 +1227,8 @@ def cli(argv=None):
         p.error(
             "attention residuals require the time trunk without scalar residual scaling"
         )
+    if args.micro_checkpoint and not (args.temporal and args.conditional_flow and not args.attention_residuals):
+        p.error("Micro requires --temporal --spatial-code --conditional-flow --no-attention-residuals")
     main(args)
 
 
