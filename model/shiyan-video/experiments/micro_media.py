@@ -2,7 +2,7 @@
 
 import torch
 from torch import nn
-from transformers import AutoModelForCausalLM
+from transformers import AutoModelForCausalLM, PretrainedConfig
 from shiyan.moe import register_moe
 from conditional_media import ConditionalMedia, ConditionalField
 from image_projection import Aligned
@@ -15,12 +15,17 @@ class MicroTrunk(nn.Module):
     def __init__(self, checkpoint):
         super().__init__()
         register_moe()
-        lm = AutoModelForCausalLM.from_pretrained(
-            checkpoint,
-            local_files_only=True,
-            dtype=torch.float32,
-            attn_implementation="sdpa",
-        )
+        if isinstance(checkpoint, PretrainedConfig):
+            lm = AutoModelForCausalLM.from_config(
+                checkpoint, dtype=torch.float32, attn_implementation="sdpa"
+            )
+        else:
+            lm = AutoModelForCausalLM.from_pretrained(
+                checkpoint,
+                local_files_only=True,
+                dtype=torch.float32,
+                attn_implementation="sdpa",
+            )
         cfg = lm.config
         if (
             cfg.num_hidden_layers,
@@ -53,9 +58,10 @@ class MicroTrunk(nn.Module):
             inputs_embeds=x[None], past_key_values=cache, use_cache=not self.training
         )
         h = nn.functional.rms_norm(out.last_hidden_state[0].float(), (4096,)) * size
-        return observed + self.gate(observed).sigmoid() * (
-            h - observed
-        ), out.past_key_values
+        return (
+            observed + self.gate(observed).sigmoid() * (h - observed),
+            out.past_key_values,
+        )
 
 
 class Joint4096(nn.Module):
@@ -114,7 +120,7 @@ class MicroMedia(ConditionalMedia):
     def reconstruct_music(self, wave, *, block_condition=None):
         if block_condition is None:
             block_condition = self.trunk(*self.observed("music", None, wave, None))
-        return self.sound.decode_blocks(self.audio_out(block_condition)[None]), (
-            None,
-            None,
+        return (
+            self.sound.decode_blocks(self.audio_out(block_condition)[None]),
+            (None, None,),
         )
