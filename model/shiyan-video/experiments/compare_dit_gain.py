@@ -48,7 +48,15 @@ class VelocityField(micro.MeasuredField):
         return (v - (goal - start)).square(), x + (1 - u) * v
 
 
-def main(arm, config, argv, *, stream=False):
+def main(arm, config, argv, *, stream=False, full=False):
+    if arm not in tuple("ABCDE"):
+        raise ValueError("expected A, B, C, D or E")
+    if full:
+        stream = True
+    if stream and not full and "--stop-after" not in argv:
+        raise ValueError(
+            "Short streaming comparison requires --stop-after. Use --full for checkpoints."
+        )
     register_moe()
     cfg = AutoConfig.from_pretrained(config, local_files_only=True)
     direct = arm == "E"
@@ -185,7 +193,7 @@ def main(arm, config, argv, *, stream=False):
     original_save = tr.atomic_save
 
     def save(state, path):
-        if not stream and state["step"] % 512 == 0:
+        if full or (not stream and state["step"] % 512 == 0):
             original_save(state, path)
 
     tr.atomic_save = save
@@ -219,6 +227,9 @@ def main(arm, config, argv, *, stream=False):
 if __name__ == "__main__":
     import sys
 
+    full = "--full" in sys.argv
+    if full:
+        sys.argv.remove("--full")
     stream = "--stream" in sys.argv
     if stream:
         sys.argv.remove("--stream")
@@ -227,4 +238,5 @@ if __name__ == "__main__":
         Path.cwd(),
         json.loads(Path("train_args.json").read_text()) + sys.argv[2:],
         stream=stream,
+        full=full,
     )
