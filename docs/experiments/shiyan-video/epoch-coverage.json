@@ -1,0 +1,49 @@
+{
+  "steps": 4813,
+  "positions": 616000,
+  "next_epoch_positions": 64,
+  "unique_positions": 587328,
+  "image_repeat": 8,
+  "sources": {
+    "image": 4096,
+    "music": 72,
+    "video": 7696
+  },
+  "modal_counts": {
+    "image": 32771,
+    "av": 444900,
+    "silent_video": 33266,
+    "music": 105127
+  },
+  "direct_codec_counts": {
+    "image": 4113,
+    "av": 55656,
+    "silent_video": 4187,
+    "music": 13052
+  },
+  "direct_codec_samples": 77008,
+  "audio_tag_mismatch_packs": 40,
+  "audio_replay": {
+    "train": {
+      "windows": 1007,
+      "av": 3533,
+      "silent": 386,
+      "mixed": 2,
+      "different_blocks": 149,
+      "different_sources": 4
+    },
+    "validation": {
+      "windows": 6024,
+      "av": 18623,
+      "silent": 5400,
+      "mixed": 0,
+      "different_sources": 0
+    }
+  },
+  "manifest_hashes": [
+    "dff6fbff3b73fd9a19eacf4057b49e75a1d63a8fe127c682264349fcfc28d5d9",
+    "c592de16673bacceb38863e7adb47020fb0e3400afdc637f79df231c31c10cd6",
+    "8b132365ebf63628b845c364e223b70ddb2b07495f2d2dc416dfad5ec46746d5",
+    "a5eb5fb9d08ebf6952ab34f5704859c817733a22d6c87d9ff604423b9809b7d1"
+  ]
+}

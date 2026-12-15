@@ -1,0 +1,79 @@
+arm	step	scope	windows	blocks	mode	kind	metric	value	low95	high95	wins
+frame_rank_motion	1152	audio_matched	331	1324	live	av	snr	17.671397578055533			
+frame_rank_motion	1152	audio_matched	331	1324	live	av	codec_snr	17.04453566058556			
+frame_rank_motion	1152	audio_matched	331	1324	live	music	snr	37.575376074904995			
+frame_rank_motion	1152	audio_matched	331	1324	live	music	codec_snr	35.49278326960734			
+frame_rank_motion	1152	audio_matched	331	1324	projection	av	snr	17.809885165215206			
+frame_rank_motion	1152	audio_matched	331	1324	projection	av	codec_snr	17.04453566058556			
+frame_rank_motion	1152	audio_matched	331	1324	projection	music	snr	38.74711774430856			
+frame_rank_motion	1152	audio_matched	331	1324	projection	music	codec_snr	35.49278326960734			
+frame_rank_motion	1152	audio_matched	331	1324	ema	av	snr	17.666787317169515			
+frame_rank_motion	1152	audio_matched	331	1324	ema	av	codec_snr	17.04453566058556			
+frame_rank_motion	1152	audio_matched	331	1324	ema	music	snr	38.040191866085294			
+frame_rank_motion	1152	audio_matched	331	1324	ema	music	codec_snr	35.49278326960734			
+frame_rank_motion	1152	audio_matched	331	1324	combined	av	snr	17.816385661680695			
+frame_rank_motion	1152	audio_matched	331	1324	combined	av	codec_snr	17.04453566058556			
+frame_rank_motion	1152	audio_matched	331	1324	combined	music	snr	39.17684384237118			
+frame_rank_motion	1152	audio_matched	331	1324	combined	music	codec_snr	35.49278326960734			
+frame_rank_motion	1152	audio_matched	331	1324	ema-live	av	gain_db	-0.004610260886013219	-0.009536764260830806	0.0018891226993590234	194
+frame_rank_motion	1152	audio_matched	331	1324	ema-live	music	gain_db	0.464815791180298	0.3987459740520164	0.7181228778534073	12
+frame_rank_motion	1152	audio_matched	331	1324	projection-live	av	gain_db	0.13848758715967333	0.1291854809067551	0.1512342768997978	319
+frame_rank_motion	1152	audio_matched	331	1324	projection-live	music	gain_db	1.1717416694035703	0.9308913352477931	1.879029387652823	12
+frame_rank_motion	1152	audio_matched	331	1324	combined-live	av	gain_db	0.14498808362516402	0.13030520595181305	0.16385152247013451	319
+frame_rank_motion	1152	audio_matched	331	1324	combined-live	music	gain_db	1.601467767466183	1.2940634720138735	2.671020794678847	12
+frame_rank_motion	1152	audio_matched	331	1324	combined-projection	av	gain_db	0.006500496465491296	0.0007254002366043413	0.013905749662833719	217
+frame_rank_motion	1152	audio_matched	331	1324	combined-projection	music	gain_db	0.4297260980626123	0.3633505228585966	0.7888441815662023	12
+frame_rank_motion	1152	audio_matched	331	1324	combined-ema	av	gain_db	0.1495983445111773	0.13950513786171512	0.16292831644532496	319
+frame_rank_motion	1152	audio_matched	331	1324	combined-ema	music	gain_db	1.1366519762858847	0.8940675613231016	1.9179534579035742	12
+frame_rank_motion	1152	matched	853	1876	live	av	snr	17.671396858105407			
+frame_rank_motion	1152	matched	853	1876	live	av	codec_snr	17.044535565500574			
+frame_rank_motion	1152	matched	853	1876	live	music	snr	37.57534775337876			
+frame_rank_motion	1152	matched	853	1876	live	music	codec_snr	35.492783355203734			
+frame_rank_motion	1152	matched	853	1876	ema	av	snr	17.66678680792745			
+frame_rank_motion	1152	matched	853	1876	ema	av	codec_snr	17.044535565500574			
+frame_rank_motion	1152	matched	853	1876	ema	music	snr	38.04019089238472			
+frame_rank_motion	1152	matched	853	1876	ema	music	codec_snr	35.492783355203734			
+frame_rank_motion	1152	matched	853	1876	projection	av	snr	17.80988378209183			
+frame_rank_motion	1152	matched	853	1876	projection	av	codec_snr	17.044535565500574			
+frame_rank_motion	1152	matched	853	1876	projection	music	snr	38.747120768823784			
+frame_rank_motion	1152	matched	853	1876	projection	music	codec_snr	35.492783355203734			
+frame_rank_motion	1152	matched	853	1876	combined	av	snr	17.816385237596265			
+frame_rank_motion	1152	matched	853	1876	combined	av	codec_snr	17.044535565500574			
+frame_rank_motion	1152	matched	853	1876	combined	music	snr	39.17684626745959			
+frame_rank_motion	1152	matched	853	1876	combined	music	codec_snr	35.492783355203734			
+frame_rank_motion	1152	matched	853	1876	ema-live	av	gain_db	-0.0046100501779564925	-0.009537834854634546	0.0018892593316476116	194
+frame_rank_motion	1152	matched	853	1876	ema-live	music	gain_db	0.46484313900596214	0.39885376490069496	0.7181331433433505	12
+frame_rank_motion	1152	matched	853	1876	projection-live	av	gain_db	0.13848692398642318	0.12918498971139095	0.15123446228249338	319
+frame_rank_motion	1152	matched	853	1876	projection-live	music	gain_db	1.1717730154450265	0.9309410249283658	1.8790208634250567	12
+frame_rank_motion	1152	matched	853	1876	combined-live	av	gain_db	0.14498837949085577	0.13030739604212957	0.16385380743071948	319
+frame_rank_motion	1152	matched	853	1876	combined-live	music	gain_db	1.601498514080831	1.2941377073571	2.6710508037003273	12
+frame_rank_motion	1152	matched	853	1876	combined-projection	av	gain_db	0.006501455504432168	0.0007265259961289803	0.013907372975517942	217
+frame_rank_motion	1152	matched	853	1876	combined-projection	music	gain_db	0.4297254986358046	0.36340700825642985	0.7888909728930064	12
+frame_rank_motion	1152	matched	853	1876	combined-ema	av	gain_db	0.14959842966881284	0.13950509709334263	0.16292863386575324	319
+frame_rank_motion	1152	matched	853	1876	combined-ema	music	gain_db	1.1366553750748687	0.8940692528260079	1.917968012952304	12
+frame_rank_motion	1152	audio_whole	8801	35130	live	music	snr	37.42228411313314			
+frame_rank_motion	1152	audio_whole	8801	35130	live	music	codec_snr	35.18948251221941			
+frame_rank_motion	1152	audio_whole	8801	35130	live	av	snr	17.62785371665016			
+frame_rank_motion	1152	audio_whole	8801	35130	live	av	codec_snr	16.953235605346133			
+frame_rank_motion	1152	audio_whole	8801	35130	projection	music	snr	38.60354899818885			
+frame_rank_motion	1152	audio_whole	8801	35130	projection	music	codec_snr	35.18948251221941			
+frame_rank_motion	1152	audio_whole	8801	35130	projection	av	snr	17.76962328874495			
+frame_rank_motion	1152	audio_whole	8801	35130	projection	av	codec_snr	16.953235605346133			
+frame_rank_motion	1152	audio_whole	8801	35130	ema	music	snr	37.921390351558976			
+frame_rank_motion	1152	audio_whole	8801	35130	ema	music	codec_snr	35.18948251221941			
+frame_rank_motion	1152	audio_whole	8801	35130	ema	av	snr	17.624959971696967			
+frame_rank_motion	1152	audio_whole	8801	35130	ema	av	codec_snr	16.953235605346133			
+frame_rank_motion	1152	audio_whole	8801	35130	combined	music	snr	39.059107454570736			
+frame_rank_motion	1152	audio_whole	8801	35130	combined	music	codec_snr	35.18948251221941			
+frame_rank_motion	1152	audio_whole	8801	35130	combined	av	snr	17.77803436724383			
+frame_rank_motion	1152	audio_whole	8801	35130	combined	av	codec_snr	16.953235605346133			
+frame_rank_motion	1152	audio_whole	8801	35130	ema-live	av	gain_db	-0.002893744953194549	-0.007714147702168278	0.0032358649195906343	180
+frame_rank_motion	1152	audio_whole	8801	35130	ema-live	music	gain_db	0.4991062384258401	0.4284536494178125	0.586050560311382	12
+frame_rank_motion	1152	audio_whole	8801	35130	projection-live	av	gain_db	0.14176957209479912	0.13380707175620218	0.15129988466278796	319
+frame_rank_motion	1152	audio_whole	8801	35130	projection-live	music	gain_db	1.1812648850557088	1.0211186932436747	1.3746225468386535	12
+frame_rank_motion	1152	audio_whole	8801	35130	combined-live	av	gain_db	0.15018065059368266	0.1369057074683917	0.16640758600620548	319
+frame_rank_motion	1152	audio_whole	8801	35130	combined-live	music	gain_db	1.6368233414375986	1.4123830208465769	1.9167456503727764	12
+frame_rank_motion	1152	audio_whole	8801	35130	combined-projection	av	gain_db	0.008411078498883243	0.00282595382208741	0.015446556108862444	218
+frame_rank_motion	1152	audio_whole	8801	35130	combined-projection	music	gain_db	0.45555845638188996	0.3912666937663895	0.5396156292426885	12
+frame_rank_motion	1152	audio_whole	8801	35130	combined-ema	av	gain_db	0.153074395546878	0.14453117282140457	0.16311459988859928	319
+frame_rank_motion	1152	audio_whole	8801	35130	combined-ema	music	gain_db	1.1377171030117588	0.9832292005988398	1.3309623097936716	12

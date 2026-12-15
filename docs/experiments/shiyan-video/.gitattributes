@@ -1,0 +1,2 @@
+# A trailing tab is an empty field in a tab-separated record.
+*.tsv whitespace=-blank-at-eol

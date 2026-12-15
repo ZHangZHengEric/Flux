@@ -1,0 +1,113 @@
+arm	step	split	sources	windows	blocks	part	metric	mode	value	low95	high95	wins
+motion_to_rank	1024	matched	319	319	1276	all	blocks_with_motion	av	662			
+motion_to_rank	1024	matched	319	319	1276	all	blocks_with_motion	muted	662			
+motion_to_rank	1024	matched	319	319	1276	all	blocks_with_motion	visual_only	715			
+motion_to_rank	1024	matched	319	319	1276	all	blocks_with_motion	plain_av	0			
+motion_to_rank	1024	matched	319	319	1276	all	blocks_with_motion	plain_visual_only	0			
+motion_to_rank	1024	matched	319	319	1276	all	psnr_db	codec	40.78658588266444			
+motion_to_rank	1024	matched	319	319	1276	all	psnr_db	av	29.112856114769198			
+motion_to_rank	1024	matched	319	319	1276	all	psnr_db	av_projector	28.47800628053644			
+motion_to_rank	1024	matched	319	319	1276	all	psnr_db	muted	29.11314700211879			
+motion_to_rank	1024	matched	319	319	1276	all	psnr_db	muted_projector	28.47800628053644			
+motion_to_rank	1024	matched	319	319	1276	all	psnr_db	visual_only	30.75303305532689			
+motion_to_rank	1024	matched	319	319	1276	all	psnr_db	visual_only_projector	30.113259256701276			
+motion_to_rank	1024	matched	319	319	1276	all	psnr_db	plain_av	28.022419051416364			
+motion_to_rank	1024	matched	319	319	1276	all	psnr_db	plain_av_projector	27.455937801716516			
+motion_to_rank	1024	matched	319	319	1276	all	psnr_db	plain_visual_only	29.72717624828504			
+motion_to_rank	1024	matched	319	319	1276	all	psnr_db	plain_visual_only_projector	29.140577681168267			
+motion_to_rank	1024	matched	319	319	1276	all	gain_db	muted-av	0.00029088734959628284	0.00015253334604194556	0.0004536503113818417	158
+motion_to_rank	1024	matched	319	319	1276	all	gain_db	visual_only-muted	1.6398860532080939	1.5547991943736996	1.7249920876816676	319
+motion_to_rank	1024	matched	319	319	1276	all	gain_db	av-plain_av	1.090437063352835	0.9400562851589285	1.245386680624113	260
+motion_to_rank	1024	matched	319	319	1276	all	gain_db	visual_only-plain_visual_only	1.025856807041846	0.8998809011956775	1.1570742730037875	284
+motion_to_rank	1024	matched	319	319	1276	all	gain_db	av-av_projector	0.6348498342327571	0.5954115958367433	0.6800676235295442	317
+motion_to_rank	1024	matched	319	319	1276	all	gain_db	visual_only-visual_only_projector	0.6397737986256097	0.5923336078106107	0.6957465525245117	312
+motion_to_rank	1024	matched	319	319	1276	first	psnr_db	codec	40.776296839632025			
+motion_to_rank	1024	matched	319	319	1276	first	psnr_db	av	26.654535914843052			
+motion_to_rank	1024	matched	319	319	1276	first	psnr_db	av_projector	25.778016553044843			
+motion_to_rank	1024	matched	319	319	1276	first	psnr_db	muted	26.654398823594015			
+motion_to_rank	1024	matched	319	319	1276	first	psnr_db	muted_projector	25.778016553044843			
+motion_to_rank	1024	matched	319	319	1276	first	psnr_db	visual_only	28.691772609743698			
+motion_to_rank	1024	matched	319	319	1276	first	psnr_db	visual_only_projector	27.719857621648963			
+motion_to_rank	1024	matched	319	319	1276	first	psnr_db	plain_av	26.654205118016726			
+motion_to_rank	1024	matched	319	319	1276	first	psnr_db	plain_av_projector	25.77787409091072			
+motion_to_rank	1024	matched	319	319	1276	first	psnr_db	plain_visual_only	28.69057929080388			
+motion_to_rank	1024	matched	319	319	1276	first	psnr_db	plain_visual_only_projector	27.71860354583293			
+motion_to_rank	1024	matched	319	319	1276	first	gain_db	muted-av	-0.00013709124903867322	-0.000393252180789688	0.00008592960282818297	150
+motion_to_rank	1024	matched	319	319	1276	first	gain_db	visual_only-muted	2.037373786149683	1.9329016778806696	2.152406240144713	318
+motion_to_rank	1024	matched	319	319	1276	first	gain_db	av-plain_av	0.00033079682632834045	-0.0000029782518204013882	0.0009465189814167952	8
+motion_to_rank	1024	matched	319	319	1276	first	gain_db	visual_only-plain_visual_only	0.0011933189398178935	0.00037353651756442876	0.002253358499269306	25
+motion_to_rank	1024	matched	319	319	1276	first	gain_db	av-av_projector	0.8765193617982123	0.7987870881428444	0.9617593622049198	318
+motion_to_rank	1024	matched	319	319	1276	first	gain_db	visual_only-visual_only_projector	0.9719149880947332	0.8689663376350707	1.086254558802267	317
+motion_to_rank	1024	matched	319	319	1276	later	psnr_db	codec	40.790020972807355			
+motion_to_rank	1024	matched	319	319	1276	later	psnr_db	av	30.38409936512082			
+motion_to_rank	1024	matched	319	319	1276	later	psnr_db	av_projector	29.94930989265115			
+motion_to_rank	1024	matched	319	319	1276	later	psnr_db	muted	30.384726989443166			
+motion_to_rank	1024	matched	319	319	1276	later	psnr_db	muted_projector	29.94930989265115			
+motion_to_rank	1024	matched	319	319	1276	later	psnr_db	visual_only	31.735558593552806			
+motion_to_rank	1024	matched	319	319	1276	later	psnr_db	visual_only_projector	31.334101398314587			
+motion_to_rank	1024	matched	319	319	1276	later	psnr_db	plain_av	28.59459942904309			
+motion_to_rank	1024	matched	319	319	1276	later	psnr_db	plain_av_projector	28.198789115411174			
+motion_to_rank	1024	matched	319	319	1276	later	psnr_db	plain_visual_only	30.136092436919526			
+motion_to_rank	1024	matched	319	319	1276	later	psnr_db	plain_visual_only_projector	29.74103832079561			
+motion_to_rank	1024	matched	319	319	1276	later	gain_db	muted-av	0.0006276243223434572	0.0003843961507731346	0.0009197570814797092	178
+motion_to_rank	1024	matched	319	319	1276	later	gain_db	visual_only-muted	1.3508316041096369	1.23613531426272	1.465312832805877	318
+motion_to_rank	1024	matched	319	319	1276	later	gain_db	av-plain_av	1.7894999360777337	1.5685121148592165	2.0109774355812977	259
+motion_to_rank	1024	matched	319	319	1276	later	gain_db	visual_only-plain_visual_only	1.5994661566332793	1.4216463904792844	1.7846150484176921	281
+motion_to_rank	1024	matched	319	319	1276	later	gain_db	av-av_projector	0.43478947246967203	0.40907886197266957	0.4578992582002254	269
+motion_to_rank	1024	matched	319	319	1276	later	gain_db	visual_only-visual_only_projector	0.4014571952382173	0.36993904849307774	0.43011175564156806	262
+frame_rank_motion	1024	matched	319	319	1276	all	blocks_with_motion	av	657			
+frame_rank_motion	1024	matched	319	319	1276	all	blocks_with_motion	muted	657			
+frame_rank_motion	1024	matched	319	319	1276	all	blocks_with_motion	visual_only	706			
+frame_rank_motion	1024	matched	319	319	1276	all	blocks_with_motion	plain_av	0			
+frame_rank_motion	1024	matched	319	319	1276	all	blocks_with_motion	plain_visual_only	0			
+frame_rank_motion	1024	matched	319	319	1276	all	psnr_db	codec	40.81831551511931			
+frame_rank_motion	1024	matched	319	319	1276	all	psnr_db	av	29.08825768972905			
+frame_rank_motion	1024	matched	319	319	1276	all	psnr_db	av_projector	28.310357615905456			
+frame_rank_motion	1024	matched	319	319	1276	all	psnr_db	muted	29.088500522279055			
+frame_rank_motion	1024	matched	319	319	1276	all	psnr_db	muted_projector	28.310357615905456			
+frame_rank_motion	1024	matched	319	319	1276	all	psnr_db	visual_only	30.81412405969962			
+frame_rank_motion	1024	matched	319	319	1276	all	psnr_db	visual_only_projector	29.923707524628046			
+frame_rank_motion	1024	matched	319	319	1276	all	psnr_db	plain_av	27.985620736414447			
+frame_rank_motion	1024	matched	319	319	1276	all	psnr_db	plain_av_projector	27.326107502152905			
+frame_rank_motion	1024	matched	319	319	1276	all	psnr_db	plain_visual_only	29.76705409439447			
+frame_rank_motion	1024	matched	319	319	1276	all	psnr_db	plain_visual_only_projector	29.00837581522149			
+frame_rank_motion	1024	matched	319	319	1276	all	gain_db	muted-av	0.00024283255000545596	0.00015256081895669466	0.00033965543548520406	175
+frame_rank_motion	1024	matched	319	319	1276	all	gain_db	visual_only-muted	1.7256235374205624	1.6393947139634366	1.8123714659843535	319
+frame_rank_motion	1024	matched	319	319	1276	all	gain_db	av-plain_av	1.1026369533146059	0.9500486241742965	1.2566797956247204	258
+frame_rank_motion	1024	matched	319	319	1276	all	gain_db	visual_only-plain_visual_only	1.04706996530515	0.9191021535024915	1.181017426358075	279
+frame_rank_motion	1024	matched	319	319	1276	all	gain_db	av-av_projector	0.7779000738235929	0.719253762360908	0.8462462523499811	317
+frame_rank_motion	1024	matched	319	319	1276	all	gain_db	visual_only-visual_only_projector	0.8904165350715727	0.8160044695825025	0.9740787849885876	315
+frame_rank_motion	1024	matched	319	319	1276	first	psnr_db	codec	40.80811646055668			
+frame_rank_motion	1024	matched	319	319	1276	first	psnr_db	av	26.66134727140178			
+frame_rank_motion	1024	matched	319	319	1276	first	psnr_db	av_projector	25.44851342050965			
+frame_rank_motion	1024	matched	319	319	1276	first	psnr_db	muted	26.661228045540373			
+frame_rank_motion	1024	matched	319	319	1276	first	psnr_db	muted_projector	25.44851342050965			
+frame_rank_motion	1024	matched	319	319	1276	first	psnr_db	visual_only	28.834527451799367			
+frame_rank_motion	1024	matched	319	319	1276	first	psnr_db	visual_only_projector	27.2725106282831			
+frame_rank_motion	1024	matched	319	319	1276	first	psnr_db	plain_av	26.66137312454606			
+frame_rank_motion	1024	matched	319	319	1276	first	psnr_db	plain_av_projector	25.448462410725348			
+frame_rank_motion	1024	matched	319	319	1276	first	psnr_db	plain_visual_only	28.83522337577739			
+frame_rank_motion	1024	matched	319	319	1276	first	psnr_db	plain_visual_only_projector	27.271815892473406			
+frame_rank_motion	1024	matched	319	319	1276	first	gain_db	muted-av	-0.00011922586140380283	-0.00029798868753543164	0.00002762262137653337	144
+frame_rank_motion	1024	matched	319	319	1276	first	gain_db	visual_only-muted	2.173299406258991	2.068103422594241	2.2926877986107628	318
+frame_rank_motion	1024	matched	319	319	1276	first	gain_db	av-plain_av	-0.000025853144285574822	-0.00008759564160014518	0.00000266535229008957	2
+frame_rank_motion	1024	matched	319	319	1276	first	gain_db	visual_only-plain_visual_only	-0.000695923978021017	-0.0015370309210731683	0.00007504758489915385	15
+frame_rank_motion	1024	matched	319	319	1276	first	gain_db	av-av_projector	1.2128338508921277	1.0973308007993954	1.3353397762499075	317
+frame_rank_motion	1024	matched	319	319	1276	first	gain_db	visual_only-visual_only_projector	1.5620168235162646	1.405699069112749	1.7231675244075533	317
+frame_rank_motion	1024	matched	319	319	1276	later	psnr_db	codec	40.8217205137566			
+frame_rank_motion	1024	matched	319	319	1276	later	psnr_db	av	30.334948015800794			
+frame_rank_motion	1024	matched	319	319	1276	later	psnr_db	av_projector	29.927721844769625			
+frame_rank_motion	1024	matched	319	319	1276	later	psnr_db	muted	30.335472102704717			
+frame_rank_motion	1024	matched	319	319	1276	later	psnr_db	muted_projector	29.927721844769625			
+frame_rank_motion	1024	matched	319	319	1276	later	psnr_db	visual_only	31.742635556370224			
+frame_rank_motion	1024	matched	319	319	1276	later	psnr_db	visual_only_projector	31.352955724308877			
+frame_rank_motion	1024	matched	319	319	1276	later	psnr_db	plain_av	28.53506564985799			
+frame_rank_motion	1024	matched	319	319	1276	later	psnr_db	plain_av_projector	28.18949585749474			
+frame_rank_motion	1024	matched	319	319	1276	later	psnr_db	plain_visual_only	30.128104224014823			
+frame_rank_motion	1024	matched	319	319	1276	later	psnr_db	plain_visual_only_projector	29.785641978885707			
+frame_rank_motion	1024	matched	319	319	1276	later	gain_db	muted-av	0.0005240869039269169	0.00035009174640237406	0.0007425372208492905	188
+frame_rank_motion	1024	matched	319	319	1276	later	gain_db	visual_only-muted	1.4071634536655049	1.2917956356244673	1.5236444920934278	318
+frame_rank_motion	1024	matched	319	319	1276	later	gain_db	av-plain_av	1.7998823659428023	1.5767592346195503	2.0223380928668546	258
+frame_rank_motion	1024	matched	319	319	1276	later	gain_db	visual_only-plain_visual_only	1.6145313323554005	1.4339424850582634	1.8026358205513695	279
+frame_rank_motion	1024	matched	319	319	1276	later	gain_db	av-av_projector	0.4072261710311665	0.38326662252438204	0.4286835016752844	267
+frame_rank_motion	1024	matched	319	319	1276	later	gain_db	visual_only-visual_only_projector	0.38967983206134393	0.3591143032084313	0.4169276239268372	260

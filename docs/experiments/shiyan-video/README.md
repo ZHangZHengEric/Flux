@@ -1,5 +1,15 @@
 # Shiyan Video 实验记录
 
+**换机先看 [2026-12-16 实验交接](reconstruction-handoff.md)** · [训练与检查点清单](reconstruction-runs.tsv) · [完整留出集成绩表](reconstruction-scores.tsv)
+
+[无时间主干的全模态重建与视觉、声音头消融](direct-reconstruction.md) · [配对验证指标](direct-reconstruction.tsv) · [跨模态梯度](head-gradients.tsv) · [空间和运动系数预算](coefficient-budget.tsv)
+
+[视觉头和声音头的学习效率、四帧动作与条件随机性](aligned-heads.md)
+
+[全量混合训练前 500 步的视觉头、声音头与 Codec 检查](spatial-500.md)
+
+[4096 维条件下的 DiT 消融、多步采样与随机性](flow-probe.md)
+
 [Flux Omni 五组视觉头学习效率对照](dit-gain.md)
 目标是在保持每块一次主干前向的预算下，恢复清晰画面和块内动作。先考察编解码直通，再测给定当前块信息的重建，最后才评估只给历史的自回归续写。[当前模型设计](../../shiyan-video.md)
 [四卡混合重建的图片权重与吞吐](conditional-e20-1214.md)

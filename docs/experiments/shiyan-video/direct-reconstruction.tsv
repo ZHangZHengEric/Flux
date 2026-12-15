@@ -1,0 +1,2414 @@
+run	step	modality	n_sources	metric	value	low95	high95	win_count
+direct	0	av	319	sound/snr	3.21457658			
+direct	0	av	319	sound/slots_snr	3.21457658			
+direct	0	av	319	sound/slots_codec_diff	0			
+direct	0	av	319	sound/correction_rms_ratio	0			
+direct	0	av	319	sound/l1	0.0499607613			
+direct	0	av	319	sound/slots_l1	0.0499607613			
+direct	0	av	319	sound/codec_snr	3.21457658			
+direct	0	av	319	codec/psnr	40.6355083			
+direct	0	av	319	codec/motion_psnr	38.502902			
+direct	0	av	319	codec/detail_snr	21.2678924			
+direct	0	av	319	codec/cos	0.996258955			
+direct	0	av	319	two/psnr	22.5685215			
+direct	0	av	319	two/motion_psnr	17.1894981			
+direct	0	av	319	two/detail_snr	3.35134142			
+direct	0	av	319	two/cos	0.733426914			
+direct	0	av	319	two/picture	0.0280000738			
+direct	0	av	319	two/lpips	0.170944097			
+direct	0	av	319	two/ms_sttd	0.0194528688			
+direct	0	av	319	two/temporal	0.00291010119			
+direct	0	av	319	no_blocks/psnr	22.6132371			
+direct	0	av	319	no_blocks/motion_psnr	17.201785			
+direct	0	av	319	no_blocks/detail_snr	3.36643138			
+direct	0	av	319	no_blocks/cos	0.734553861			
+direct	0	av	319	no_blocks/picture	0.0271060622			
+direct	0	av	319	no_blocks/lpips	0.153872139			
+direct	0	av	319	no_blocks/ms_sttd	0.0194124552			
+direct	0	av	319	no_blocks/temporal	0.00290828488			
+direct	0	av	319	projector/psnr	22.6134939			
+direct	0	av	319	projector/motion_psnr	17.2017811			
+direct	0	av	319	projector/detail_snr	3.36683433			
+direct	0	av	319	projector/cos	0.734584032			
+direct	0	av	319	projector/picture	0.0271034085			
+direct	0	av	319	projector/lpips	0.153816835			
+direct	0	av	319	projector/ms_sttd	0.0194125666			
+direct	0	av	319	projector/temporal	0.00290824496			
+direct	0	av	319	no_blocks_one/psnr	22.6132371			
+direct	0	av	319	no_blocks_one/motion_psnr	17.201785			
+direct	0	av	319	no_blocks_one/detail_snr	3.36643138			
+direct	0	av	319	no_blocks_one/cos	0.73455386			
+direct	0	av	319	no_blocks_one/picture	0.0271060621			
+direct	0	av	319	no_blocks_one/lpips	0.153872139			
+direct	0	av	319	no_blocks_one/ms_sttd	0.0194124551			
+direct	0	av	319	no_blocks_one/temporal	0.00290828486			
+direct	0	av	319	one/psnr	22.5739047			
+direct	0	av	319	one/motion_psnr	17.1908687			
+direct	0	av	319	one/detail_snr	3.33723242			
+direct	0	av	319	one/cos	0.732367733			
+direct	0	av	319	one/picture	0.027789934			
+direct	0	av	319	one/lpips	0.166779852			
+direct	0	av	319	one/ms_sttd	0.0194509412			
+direct	0	av	319	one/temporal	0.00291147636			
+direct	0	image	512	codec/psnr	32.699263			
+direct	0	image	512	two/psnr	23.0585044			
+direct	0	image	512	two/picture	0.0360234378			
+direct	0	image	512	two/lpips	0.287842738			
+direct	0	image	512	two/ms_sttd	0.0216313006			
+direct	0	image	512	no_blocks/psnr	23.0937493			
+direct	0	image	512	no_blocks/picture	0.0361815411			
+direct	0	image	512	no_blocks/lpips	0.291836979			
+direct	0	image	512	no_blocks/ms_sttd	0.0215896919			
+direct	0	image	512	projector/psnr	23.0939607			
+direct	0	image	512	projector/picture	0.0361800234			
+direct	0	image	512	projector/lpips	0.291811858			
+direct	0	image	512	projector/ms_sttd	0.0215894302			
+direct	0	image	512	no_blocks_one/psnr	23.0937493			
+direct	0	image	512	no_blocks_one/picture	0.0361815415			
+direct	0	image	512	no_blocks_one/lpips	0.291836986			
+direct	0	image	512	no_blocks_one/ms_sttd	0.0215896919			
+direct	0	image	512	one/psnr	23.0628889			
+direct	0	image	512	one/picture	0.0359780675			
+direct	0	image	512	one/lpips	0.287043902			
+direct	0	image	512	one/ms_sttd	0.0216258721			
+direct	0	music	12	sound/snr	3.15549071			
+direct	0	music	12	sound/slots_snr	3.15549071			
+direct	0	music	12	sound/slots_codec_diff	0			
+direct	0	music	12	sound/correction_rms_ratio	0			
+direct	0	music	12	sound/l1	0.0384350645			
+direct	0	music	12	sound/slots_l1	0.0384350645			
+direct	0	music	12	sound/codec_snr	3.15549071			
+direct	0	silent	10	codec/psnr	36.5446738			
+direct	0	silent	10	codec/motion_psnr	33.3696806			
+direct	0	silent	10	codec/detail_snr	11.6485455			
+direct	0	silent	10	codec/cos	0.965197863			
+direct	0	silent	10	two/psnr	25.6350145			
+direct	0	silent	10	two/motion_psnr	15.9660837			
+direct	0	silent	10	two/detail_snr	0.730701983			
+direct	0	silent	10	two/cos	0.433130907			
+direct	0	silent	10	two/picture	0.0150536501			
+direct	0	silent	10	two/lpips	0.132614247			
+direct	0	silent	10	two/ms_sttd	0.00842293757			
+direct	0	silent	10	two/temporal	0.000453772162			
+direct	0	silent	10	no_blocks/psnr	25.7028351			
+direct	0	silent	10	no_blocks/motion_psnr	15.976413			
+direct	0	silent	10	no_blocks/detail_snr	1.35937124			
+direct	0	silent	10	no_blocks/cos	0.518434912			
+direct	0	silent	10	no_blocks/picture	0.0147775586			
+direct	0	silent	10	no_blocks/lpips	0.127694874			
+direct	0	silent	10	no_blocks/ms_sttd	0.00839281487			
+direct	0	silent	10	no_blocks/temporal	0.0004524688			
+direct	0	silent	10	projector/psnr	25.703299			
+direct	0	silent	10	projector/motion_psnr	15.9776092			
+direct	0	silent	10	projector/detail_snr	1.36588665			
+direct	0	silent	10	projector/cos	0.519523656			
+direct	0	silent	10	projector/picture	0.014776392			
+direct	0	silent	10	projector/lpips	0.127673195			
+direct	0	silent	10	projector/ms_sttd	0.00839273236			
+direct	0	silent	10	projector/temporal	0.00045244003			
+direct	0	silent	10	no_blocks_one/psnr	25.7028343			
+direct	0	silent	10	no_blocks_one/motion_psnr	15.976413			
+direct	0	silent	10	no_blocks_one/detail_snr	1.35937093			
+direct	0	silent	10	no_blocks_one/cos	0.518434846			
+direct	0	silent	10	no_blocks_one/picture	0.0147775535			
+direct	0	silent	10	no_blocks_one/lpips	0.127694768			
+direct	0	silent	10	no_blocks_one/ms_sttd	0.00839281501			
+direct	0	silent	10	no_blocks_one/temporal	0.000452468809			
+direct	0	silent	10	one/psnr	25.6405749			
+direct	0	silent	10	one/motion_psnr	15.9682351			
+direct	0	silent	10	one/detail_snr	0.216526564			
+direct	0	silent	10	one/cos	0.382669524			
+direct	0	silent	10	one/picture	0.0150194496			
+direct	0	silent	10	one/lpips	0.131909214			
+direct	0	silent	10	one/ms_sttd	0.0084239888			
+direct	0	silent	10	one/temporal	0.00045526976			
+direct	0	av	319	sound-slots/snr_db	0	0	0	0
+direct	0	av	319	one-projector/psnr_db	-0.039589194	-0.0433074775	-0.0362086093	0
+direct	0	av	319	one-projector/picture_reduction_pct	-2.53298603	-3.06550088	-2.06966171	67
+direct	0	av	319	one-projector/lpips_reduction_pct	-8.42756717	-10.1685054	-6.88592926	77
+direct	0	av	319	one-projector/ms_sttd_reduction_pct	-0.197679491	-0.21466815	-0.182169459	4
+direct	0	av	319	one-projector/detail_db	-0.0296019064	-0.0337918327	-0.025943964	0
+direct	0	av	319	one-projector/motion_db	-0.0109124779	-0.0120187119	-0.00993296454	10
+direct	0	av	319	one-projector/temporal_reduction_pct	-0.111111804	-0.123698812	-0.0992324031	12
+direct	0	av	319	two-projector/psnr_db	-0.0449723489	-0.0493958099	-0.0409926006	0
+direct	0	av	319	two-projector/picture_reduction_pct	-3.30831193	-3.95444766	-2.73741006	59
+direct	0	av	319	two-projector/lpips_reduction_pct	-11.1348424	-13.2747899	-9.26167787	67
+direct	0	av	319	two-projector/ms_sttd_reduction_pct	-0.207609076	-0.226943943	-0.189171746	7
+direct	0	av	319	two-projector/detail_db	-0.0154929063	-0.017759296	-0.0135726652	2
+direct	0	av	319	two-projector/motion_db	-0.0122830438	-0.0136113032	-0.0111157781	8
+direct	0	av	319	two-projector/temporal_reduction_pct	-0.0638263392	-0.0729696793	-0.0554749457	35
+direct	0	av	319	one-no_blocks_one/psnr_db	-0.0393324121	-0.043027301	-0.0359839283	0
+direct	0	av	319	one-no_blocks_one/picture_reduction_pct	-2.52294824	-3.05176904	-2.06203747	67
+direct	0	av	319	one-no_blocks_one/lpips_reduction_pct	-8.38859635	-10.1204788	-6.84700592	78
+direct	0	av	319	one-no_blocks_one/ms_sttd_reduction_pct	-0.198254934	-0.214832605	-0.182765354	4
+direct	0	av	319	one-no_blocks_one/detail_db	-0.0291989611	-0.0333829998	-0.0255789006	0
+direct	0	av	319	one-no_blocks_one/motion_db	-0.0109162948	-0.0120042982	-0.00994385789	9
+direct	0	av	319	one-no_blocks_one/temporal_reduction_pct	-0.109738443	-0.122161464	-0.0979628129	12
+direct	0	av	319	two-no_blocks/psnr_db	-0.0447155677	-0.049105429	-0.040779157	0
+direct	0	av	319	two-no_blocks/picture_reduction_pct	-3.29819776	-3.94310172	-2.73023901	59
+direct	0	av	319	two-no_blocks/lpips_reduction_pct	-11.0948986	-13.2380462	-9.22322717	67
+direct	0	av	319	two-no_blocks/ms_sttd_reduction_pct	-0.208184075	-0.227293529	-0.190122297	6
+direct	0	av	319	two-no_blocks/detail_db	-0.015089964	-0.0172945714	-0.0131870739	2
+direct	0	av	319	two-no_blocks/motion_db	-0.0122868528	-0.013602154	-0.0111242978	10
+direct	0	av	319	two-no_blocks/temporal_reduction_pct	-0.0624528616	-0.0715854641	-0.0541553707	34
+direct	0	av	319	two-one/psnr_db	-0.00538315484	-0.00611462069	-0.00472691618	10
+direct	0	av	319	two-one/picture_reduction_pct	-0.756172165	-0.884573579	-0.646894394	22
+direct	0	av	319	two-one/lpips_reduction_pct	-2.49685143	-2.8416661	-2.18595656	19
+direct	0	av	319	two-one/ms_sttd_reduction_pct	-0.00990999541	-0.0145469819	-0.00562918704	138
+direct	0	av	319	two-one/detail_db	0.0141090001	0.0123474137	0.0161729548	319
+direct	0	av	319	two-one/motion_db	-0.0013705659	-0.0016295772	-0.00114491837	66
+direct	0	av	319	two-one/temporal_reduction_pct	0.0472329829	0.0419729873	0.0527165291	307
+direct	0	image	512	one-projector/psnr_db	-0.0310717769	-0.0331600383	-0.0291688033	0
+direct	0	image	512	one-projector/picture_reduction_pct	0.558197329	0.374717604	0.738666204	342
+direct	0	image	512	one-projector/lpips_reduction_pct	1.63391434	1.17915134	2.06866254	346
+direct	0	image	512	one-projector/ms_sttd_reduction_pct	-0.168795123	-0.18485527	-0.153763793	76
+direct	0	image	512	two-projector/psnr_db	-0.035456328	-0.0379339554	-0.0332182774	0
+direct	0	image	512	two-projector/picture_reduction_pct	0.432795903	0.200954401	0.64800693	330
+direct	0	image	512	two-projector/lpips_reduction_pct	1.36016384	0.795669671	1.88881996	343
+direct	0	image	512	two-projector/ms_sttd_reduction_pct	-0.193939469	-0.212917214	-0.176106	70
+direct	0	image	512	one-no_blocks_one/psnr_db	-0.0308603496	-0.0329461526	-0.0289825491	0
+direct	0	image	512	one-no_blocks_one/picture_reduction_pct	0.56236968	0.380932675	0.743029059	344
+direct	0	image	512	one-no_blocks_one/lpips_reduction_pct	1.64238419	1.18855209	2.07835917	349
+direct	0	image	512	one-no_blocks_one/ms_sttd_reduction_pct	-0.167580682	-0.183996051	-0.152428899	77
+direct	0	image	512	two-no_blocks/psnr_db	-0.0352449027	-0.0377135867	-0.0330133656	0
+direct	0	image	512	two-no_blocks/picture_reduction_pct	0.436972435	0.204504081	0.650827145	330
+direct	0	image	512	two-no_blocks/lpips_reduction_pct	1.36865468	0.80522416	1.89687857	344
+direct	0	image	512	two-no_blocks/ms_sttd_reduction_pct	-0.192724909	-0.21176872	-0.174721587	71
+direct	0	image	512	two-one/psnr_db	-0.00438455105	-0.00486635467	-0.00392515586	57
+direct	0	image	512	two-one/picture_reduction_pct	-0.126105342	-0.173942572	-0.0832370713	191
+direct	0	image	512	two-one/lpips_reduction_pct	-0.278297647	-0.394124195	-0.175533221	203
+direct	0	image	512	two-one/ms_sttd_reduction_pct	-0.0251019751	-0.0322813564	-0.018360453	191
+direct	0	music	12	sound-slots/snr_db	0	0	0	0
+direct	0	silent	10	one-projector/psnr_db	-0.0627241253	-0.0724998057	-0.0544067077	0
+direct	0	silent	10	one-projector/picture_reduction_pct	-1.64490486	-2.44613493	-0.91410526	0
+direct	0	silent	10	one-projector/lpips_reduction_pct	-3.31786061	-5.14631812	-1.67872322	0
+direct	0	silent	10	one-projector/ms_sttd_reduction_pct	-0.372422729	-0.500861408	-0.273390748	0
+direct	0	silent	10	one-projector/detail_db	-1.14936009	-2.87152518	-0.637710178	0
+direct	0	silent	10	one-projector/motion_db	-0.00937411298	-0.0201882978	0.00360536549	4
+direct	0	silent	10	one-projector/temporal_reduction_pct	-0.625437699	-1.03461899	-0.384337715	0
+direct	0	silent	10	two-projector/psnr_db	-0.0682844635	-0.0795860664	-0.0588635747	0
+direct	0	silent	10	two-projector/picture_reduction_pct	-1.87635847	-2.72522218	-1.08288758	0
+direct	0	silent	10	two-projector/lpips_reduction_pct	-3.87007738	-5.89988211	-2.06510946	0
+direct	0	silent	10	two-projector/ms_sttd_reduction_pct	-0.359897245	-0.486848119	-0.274146012	0
+direct	0	silent	10	two-projector/detail_db	-0.63518467	-1.74094482	-0.348526552	0
+direct	0	silent	10	two-projector/motion_db	-0.0115254578	-0.0203038724	0.00123377019	4
+direct	0	silent	10	two-projector/temporal_reduction_pct	-0.294432789	-0.487800296	-0.181499833	0
+direct	0	silent	10	one-no_blocks_one/psnr_db	-0.0622594636	-0.0719353868	-0.0539874902	0
+direct	0	silent	10	one-no_blocks_one/picture_reduction_pct	-1.63691536	-2.43592126	-0.910710876	0
+direct	0	silent	10	one-no_blocks_one/lpips_reduction_pct	-3.30040577	-5.12446511	-1.66604713	0
+direct	0	silent	10	one-no_blocks_one/ms_sttd_reduction_pct	-0.371434232	-0.499257289	-0.271844927	0
+direct	0	silent	10	one-no_blocks_one/detail_db	-1.14284437	-2.85686791	-0.634274652	0
+direct	0	silent	10	one-no_blocks_one/motion_db	-0.00817791659	-0.0205635826	0.00395309278	4
+direct	0	silent	10	one-no_blocks_one/temporal_reduction_pct	-0.619037408	-1.02418133	-0.384016856	0
+direct	0	silent	10	two-no_blocks/psnr_db	-0.0678205543	-0.0791185167	-0.0584429302	0
+direct	0	silent	10	two-no_blocks/picture_reduction_pct	-1.86831612	-2.71818004	-1.08170535	0
+direct	0	silent	10	two-no_blocks/lpips_reduction_pct	-3.85244381	-5.8726735	-2.06173773	0
+direct	0	silent	10	two-no_blocks/ms_sttd_reduction_pct	-0.358910542	-0.485212237	-0.272966529	0
+direct	0	silent	10	two-no_blocks/detail_db	-0.628669261	-1.72111176	-0.344911889	0
+direct	0	silent	10	two-no_blocks/motion_db	-0.0103292614	-0.0189987899	0.00167918671	4
+direct	0	silent	10	two-no_blocks/temporal_reduction_pct	-0.288055487	-0.475575503	-0.181301985	0
+direct	0	silent	10	two-one/psnr_db	-0.00556033818	-0.00742524592	-0.00421676866	0
+direct	0	silent	10	two-one/picture_reduction_pct	-0.227708033	-0.329893808	-0.126807918	1
+direct	0	silent	10	two-one/lpips_reduction_pct	-0.534483358	-0.796309429	-0.292688609	1
+direct	0	silent	10	two-one/ms_sttd_reduction_pct	0.0124790094	-0.0227190277	0.0544536314	6
+direct	0	silent	10	two-one/detail_db	0.51417542	0.290338394	1.16253099	10
+direct	0	silent	10	two-one/motion_db	-0.00215134479	-0.00406331954	0.00532328305	6
+direct	0	silent	10	two-one/temporal_reduction_pct	0.328947548	0.197197634	0.543583756	10
+direct	384	av	319	sound/snr	13.7491765			
+direct	384	av	319	sound/slots_snr	13.7493081			
+direct	384	av	319	sound/slots_codec_diff	0			
+direct	384	av	319	sound/correction_rms_ratio	0.00258838149			
+direct	384	av	319	sound/l1	0.0129249015			
+direct	384	av	319	sound/slots_l1	0.0129166901			
+direct	384	av	319	sound/codec_snr	13.7493081			
+direct	384	av	319	codec/psnr	40.5696242			
+direct	384	av	319	codec/motion_psnr	38.5617284			
+direct	384	av	319	codec/detail_snr	21.3099618			
+direct	384	av	319	codec/cos	0.996297116			
+direct	384	av	319	two/psnr	22.4385993			
+direct	384	av	319	two/motion_psnr	17.8673117			
+direct	384	av	319	two/detail_snr	2.78695781			
+direct	384	av	319	two/cos	0.69255425			
+direct	384	av	319	two/picture	0.0252591272			
+direct	384	av	319	two/lpips	0.154962561			
+direct	384	av	319	two/ms_sttd	0.017510999			
+direct	384	av	319	two/temporal	0.00262215124			
+direct	384	av	319	no_blocks/psnr	22.6703975			
+direct	384	av	319	no_blocks/motion_psnr	17.3053102			
+direct	384	av	319	no_blocks/detail_snr	3.3884129			
+direct	384	av	319	no_blocks/cos	0.736039981			
+direct	384	av	319	no_blocks/picture	0.0254595464			
+direct	384	av	319	no_blocks/lpips	0.13508149			
+direct	384	av	319	no_blocks/ms_sttd	0.0187054718			
+direct	384	av	319	no_blocks/temporal	0.00283748313			
+direct	384	av	319	projector/psnr	22.6688438			
+direct	384	av	319	projector/motion_psnr	17.2806046			
+direct	384	av	319	projector/detail_snr	3.38349209			
+direct	384	av	319	projector/cos	0.735963338			
+direct	384	av	319	projector/picture	0.0255917859			
+direct	384	av	319	projector/lpips	0.134389839			
+direct	384	av	319	projector/ms_sttd	0.0188722939			
+direct	384	av	319	projector/temporal	0.00286260292			
+direct	384	av	319	no_blocks_one/psnr	22.6956229			
+direct	384	av	319	no_blocks_one/motion_psnr	17.3265915			
+direct	384	av	319	no_blocks_one/detail_snr	3.37328808			
+direct	384	av	319	no_blocks_one/cos	0.735015531			
+direct	384	av	319	no_blocks_one/picture	0.0254264743			
+direct	384	av	319	no_blocks_one/lpips	0.135277378			
+direct	384	av	319	no_blocks_one/ms_sttd	0.0186626052			
+direct	384	av	319	no_blocks_one/temporal	0.00283420169			
+direct	384	av	319	one/psnr	22.8338721			
+direct	384	av	319	one/motion_psnr	17.8808423			
+direct	384	av	319	one/detail_snr	3.30906692			
+direct	384	av	319	one/cos	0.730261293			
+direct	384	av	319	one/picture	0.0239858931			
+direct	384	av	319	one/lpips	0.138548679			
+direct	384	av	319	one/ms_sttd	0.0170584591			
+direct	384	av	319	one/temporal	0.00256008725			
+direct	384	image	512	codec/psnr	32.6690357			
+direct	384	image	512	two/psnr	22.6139057			
+direct	384	image	512	two/picture	0.0322180763			
+direct	384	image	512	two/lpips	0.190283604			
+direct	384	image	512	two/ms_sttd	0.0227038958			
+direct	384	image	512	no_blocks/psnr	22.9394327			
+direct	384	image	512	no_blocks/picture	0.0331357946			
+direct	384	image	512	no_blocks/lpips	0.230014937			
+direct	384	image	512	no_blocks/ms_sttd	0.0216350475			
+direct	384	image	512	projector/psnr	22.9559983			
+direct	384	image	512	projector/picture	0.0331305625			
+direct	384	image	512	projector/lpips	0.231379017			
+direct	384	image	512	projector/ms_sttd	0.0215616114			
+direct	384	image	512	no_blocks_one/psnr	22.9526077			
+direct	384	image	512	no_blocks_one/picture	0.0330738181			
+direct	384	image	512	no_blocks_one/lpips	0.229041245			
+direct	384	image	512	no_blocks_one/ms_sttd	0.0216217556			
+direct	384	image	512	one/psnr	22.7659506			
+direct	384	image	512	one/picture	0.0319917386			
+direct	384	image	512	one/lpips	0.193315486			
+direct	384	image	512	one/ms_sttd	0.0223259641			
+direct	384	music	12	sound/snr	25.4636843			
+direct	384	music	12	sound/slots_snr	25.4656035			
+direct	384	music	12	sound/slots_codec_diff	0			
+direct	384	music	12	sound/correction_rms_ratio	0.00244192358			
+direct	384	music	12	sound/l1	0.00238543124			
+direct	384	music	12	sound/slots_l1	0.00238313717			
+direct	384	music	12	sound/codec_snr	25.4656035			
+direct	384	silent	10	codec/psnr	36.5699231			
+direct	384	silent	10	codec/motion_psnr	33.2905011			
+direct	384	silent	10	codec/detail_snr	11.6526263			
+direct	384	silent	10	codec/cos	0.965220326			
+direct	384	silent	10	two/psnr	23.5322506			
+direct	384	silent	10	two/motion_psnr	16.3561272			
+direct	384	silent	10	two/detail_snr	-7.69710329			
+direct	384	silent	10	two/cos	0.112587625			
+direct	384	silent	10	two/picture	0.0156336142			
+direct	384	silent	10	two/lpips	0.098415383			
+direct	384	silent	10	two/ms_sttd	0.0107128448			
+direct	384	silent	10	two/temporal	0.000533495238			
+direct	384	silent	10	no_blocks/psnr	25.3908536			
+direct	384	silent	10	no_blocks/motion_psnr	16.1129716			
+direct	384	silent	10	no_blocks/detail_snr	0.53607549			
+direct	384	silent	10	no_blocks/cos	0.415552664			
+direct	384	silent	10	no_blocks/picture	0.0128725816			
+direct	384	silent	10	no_blocks/lpips	0.093551185			
+direct	384	silent	10	no_blocks/ms_sttd	0.00819502221			
+direct	384	silent	10	no_blocks/temporal	0.000428224036			
+direct	384	silent	10	projector/psnr	25.4514577			
+direct	384	silent	10	projector/motion_psnr	16.0677736			
+direct	384	silent	10	projector/detail_snr	0.702606658			
+direct	384	silent	10	projector/cos	0.430277977			
+direct	384	silent	10	projector/picture	0.0128173383			
+direct	384	silent	10	projector/lpips	0.0923906587			
+direct	384	silent	10	projector/ms_sttd	0.0081978051			
+direct	384	silent	10	projector/temporal	0.000440263143			
+direct	384	silent	10	no_blocks_one/psnr	25.4266745			
+direct	384	silent	10	no_blocks_one/motion_psnr	16.1317844			
+direct	384	silent	10	no_blocks_one/detail_snr	0.131389798			
+direct	384	silent	10	no_blocks_one/cos	0.37728782			
+direct	384	silent	10	no_blocks_one/picture	0.0128610088			
+direct	384	silent	10	no_blocks_one/lpips	0.0935135864			
+direct	384	silent	10	no_blocks_one/ms_sttd	0.00818532938			
+direct	384	silent	10	no_blocks_one/temporal	0.000428189139			
+direct	384	silent	10	one/psnr	24.5090008			
+direct	384	silent	10	one/motion_psnr	16.4214224			
+direct	384	silent	10	one/detail_snr	-2.6924705			
+direct	384	silent	10	one/cos	0.222067348			
+direct	384	silent	10	one/picture	0.0131974192			
+direct	384	silent	10	one/lpips	0.084801577			
+direct	384	silent	10	one/ms_sttd	0.00895734024			
+direct	384	silent	10	one/temporal	0.000347726053			
+direct	384	av	319	sound-slots/snr_db	-0.000131531303	-0.000324472104	0.0000103844574	73
+direct	384	av	319	one-projector/psnr_db	0.165028295	0.113645388	0.215075333	170
+direct	384	av	319	one-projector/picture_reduction_pct	6.27503206	5.70858921	6.8310265	255
+direct	384	av	319	one-projector/lpips_reduction_pct	-3.09460899	-4.39106391	-1.9367202	139
+direct	384	av	319	one-projector/ms_sttd_reduction_pct	9.61109875	9.16243328	10.0576497	285
+direct	384	av	319	one-projector/detail_db	-0.0744251773	-0.0961847093	-0.0566393043	44
+direct	384	av	319	one-projector/motion_db	0.600237633	0.579236007	0.61988078	306
+direct	384	av	319	one-projector/temporal_reduction_pct	10.5678531	10.179055	10.9656269	319
+direct	384	av	319	two-projector/psnr_db	-0.230244507	-0.317789305	-0.142731196	93
+direct	384	av	319	two-projector/picture_reduction_pct	1.29986517	0.278721662	2.29966629	171
+direct	384	av	319	two-projector/lpips_reduction_pct	-15.3082424	-17.202239	-13.6025226	34
+direct	384	av	319	two-projector/ms_sttd_reduction_pct	7.21319211	6.31592167	8.06210085	238
+direct	384	av	319	two-projector/detail_db	-0.596534287	-0.684689055	-0.522399231	2
+direct	384	av	319	two-projector/motion_db	0.586707087	0.55630796	0.615985464	283
+direct	384	av	319	two-projector/temporal_reduction_pct	8.3997567	8.01790786	8.7786343	283
+direct	384	av	319	one-no_blocks_one/psnr_db	0.138249157	0.0886947816	0.18545272	166
+direct	384	av	319	one-no_blocks_one/picture_reduction_pct	5.66567398	5.11114643	6.1888895	251
+direct	384	av	319	one-no_blocks_one/lpips_reduction_pct	-2.41821692	-3.65991315	-1.29829095	145
+direct	384	av	319	one-no_blocks_one/ms_sttd_reduction_pct	8.59551046	8.15488421	9.02052693	281
+direct	384	av	319	one-no_blocks_one/detail_db	-0.0642211613	-0.0834032804	-0.0484411762	43
+direct	384	av	319	one-no_blocks_one/motion_db	0.554250745	0.533929222	0.573753287	307
+direct	384	av	319	one-no_blocks_one/temporal_reduction_pct	9.67166315	9.30966681	10.0356069	319
+direct	384	av	319	two-no_blocks/psnr_db	-0.231798217	-0.315716065	-0.148323061	93
+direct	384	av	319	two-no_blocks/picture_reduction_pct	0.78720656	-0.207804624	1.76774384	161
+direct	384	av	319	two-no_blocks/lpips_reduction_pct	-14.7178351	-16.5234269	-13.064945	32
+direct	384	av	319	two-no_blocks/ms_sttd_reduction_pct	6.38568634	5.48325519	7.20782957	233
+direct	384	av	319	two-no_blocks/detail_db	-0.601455096	-0.689070989	-0.52759514	1
+direct	384	av	319	two-no_blocks/motion_db	0.562001554	0.531418211	0.591384016	280
+direct	384	av	319	two-no_blocks/temporal_reduction_pct	7.58883439	7.21285914	7.96165667	280
+direct	384	av	319	two-one/psnr_db	-0.395272802	-0.437893538	-0.353651425	21
+direct	384	av	319	two-one/picture_reduction_pct	-5.30826203	-5.9125211	-4.71003828	29
+direct	384	av	319	two-one/lpips_reduction_pct	-11.8470146	-12.8297415	-10.9144444	11
+direct	384	av	319	two-one/ms_sttd_reduction_pct	-2.65287729	-3.18991482	-2.14155633	90
+direct	384	av	319	two-one/detail_db	-0.522109109	-0.59068602	-0.462284243	5
+direct	384	av	319	two-one/motion_db	-0.0135305458	-0.0298415754	0.00162947038	139
+direct	384	av	319	two-one/temporal_reduction_pct	-2.42429201	-2.93591638	-1.95697566	67
+direct	384	image	512	one-projector/psnr_db	-0.190047703	-0.198687721	-0.182399562	1
+direct	384	image	512	one-projector/picture_reduction_pct	3.43738171	3.09429069	3.78875641	413
+direct	384	image	512	one-projector/lpips_reduction_pct	16.450727	15.639667	17.2636706	467
+direct	384	image	512	one-projector/ms_sttd_reduction_pct	-3.54497006	-3.77531519	-3.33190782	5
+direct	384	image	512	two-projector/psnr_db	-0.342092605	-0.356885179	-0.328668867	1
+direct	384	image	512	two-projector/picture_reduction_pct	2.75421285	2.34487156	3.16751296	380
+direct	384	image	512	two-projector/lpips_reduction_pct	17.7610803	16.8181649	18.6894367	465
+direct	384	image	512	two-projector/ms_sttd_reduction_pct	-5.29776933	-5.60846411	-5.00399097	5
+direct	384	image	512	one-no_blocks_one/psnr_db	-0.186657044	-0.19519033	-0.179066716	1
+direct	384	image	512	one-no_blocks_one/picture_reduction_pct	3.27171037	2.94315943	3.61354513	419
+direct	384	image	512	one-no_blocks_one/lpips_reduction_pct	15.5979587	14.7815273	16.4265859	467
+direct	384	image	512	one-no_blocks_one/ms_sttd_reduction_pct	-3.25694377	-3.47332956	-3.05353007	6
+direct	384	image	512	two-no_blocks/psnr_db	-0.32552702	-0.339951242	-0.312617129	1
+direct	384	image	512	two-no_blocks/picture_reduction_pct	2.76956781	2.36523696	3.1756806	378
+direct	384	image	512	two-no_blocks/lpips_reduction_pct	17.273371	16.3288169	18.2246929	466
+direct	384	image	512	two-no_blocks/ms_sttd_reduction_pct	-4.94035604	-5.23830284	-4.6533337	5
+direct	384	image	512	two-one/psnr_db	-0.152044902	-0.159438981	-0.145245554	1
+direct	384	image	512	two-one/picture_reduction_pct	-0.707487915	-0.821673279	-0.596348325	132
+direct	384	image	512	two-one/lpips_reduction_pct	1.56835984	1.29922775	1.83155266	381
+direct	384	image	512	two-one/ms_sttd_reduction_pct	-1.69279035	-1.78430226	-1.60311584	4
+direct	384	music	12	sound-slots/snr_db	-0.00191920293	-0.01011567	0.00131765553	5
+direct	384	silent	10	one-projector/psnr_db	-0.942456806	-1.02491413	-0.852502104	0
+direct	384	silent	10	one-projector/picture_reduction_pct	-2.96536558	-5.92904873	0.0297933065	3
+direct	384	silent	10	one-projector/lpips_reduction_pct	8.21412227	4.46400394	11.7539995	8
+direct	384	silent	10	one-projector/ms_sttd_reduction_pct	-9.26510369	-14.5827837	-4.35054972	1
+direct	384	silent	10	one-projector/detail_db	-3.39507716	-5.84187088	-2.20264783	0
+direct	384	silent	10	one-projector/motion_db	0.353648822	0.166628137	0.455874606	8
+direct	384	silent	10	one-projector/temporal_reduction_pct	21.0185866	19.280404	23.4173792	10
+direct	384	silent	10	two-projector/psnr_db	-1.91920708	-2.13006952	-1.69508629	0
+direct	384	silent	10	two-projector/picture_reduction_pct	-21.9723925	-29.4982037	-14.434818	0
+direct	384	silent	10	two-projector/lpips_reduction_pct	-6.52092358	-13.8426583	0.122460972	3
+direct	384	silent	10	two-projector/ms_sttd_reduction_pct	-30.6794277	-44.0274627	-19.0425439	1
+direct	384	silent	10	two-projector/detail_db	-8.39970995	-12.0334156	-6.06830305	0
+direct	384	silent	10	two-projector/motion_db	0.288353617	-0.184642795	0.477774631	6
+direct	384	silent	10	two-projector/temporal_reduction_pct	-21.1764479	-46.3872332	-6.02590793	2
+direct	384	silent	10	one-no_blocks_one/psnr_db	-0.917673661	-0.997478633	-0.832941341	0
+direct	384	silent	10	one-no_blocks_one/picture_reduction_pct	-2.61573943	-5.33972266	0.152373037	3
+direct	384	silent	10	one-no_blocks_one/lpips_reduction_pct	9.31630331	5.65205716	12.8201155	10
+direct	384	silent	10	one-no_blocks_one/ms_sttd_reduction_pct	-9.43164074	-14.369267	-4.84631443	1
+direct	384	silent	10	one-no_blocks_one/detail_db	-2.8238603	-4.5828358	-1.86615475	0
+direct	384	silent	10	one-no_blocks_one/motion_db	0.289637963	0.113825002	0.387313469	8
+direct	384	silent	10	one-no_blocks_one/temporal_reduction_pct	18.7914823	17.1589236	21.0508106	10
+direct	384	silent	10	two-no_blocks/psnr_db	-1.858603	-2.06842937	-1.63875042	0
+direct	384	silent	10	two-no_blocks/picture_reduction_pct	-21.4489416	-28.5596115	-14.2610718	0
+direct	384	silent	10	two-no_blocks/lpips_reduction_pct	-5.19950439	-12.1803646	1.17108032	4
+direct	384	silent	10	two-no_blocks/ms_sttd_reduction_pct	-30.7238041	-43.5738879	-19.4387497	1
+direct	384	silent	10	two-no_blocks/detail_db	-8.23317878	-11.6084018	-5.97123291	0
+direct	384	silent	10	two-no_blocks/motion_db	0.243155561	-0.212775466	0.421286365	6
+direct	384	silent	10	two-no_blocks/temporal_reduction_pct	-24.5832071	-51.0325271	-8.74284637	1
+direct	384	silent	10	two-one/psnr_db	-0.976750274	-1.10667619	-0.839344468	0
+direct	384	silent	10	two-one/picture_reduction_pct	-18.4596314	-22.8330268	-14.0685873	0
+direct	384	silent	10	two-one/lpips_reduction_pct	-16.0537179	-20.0338182	-12.3279097	0
+direct	384	silent	10	two-one/ms_sttd_reduction_pct	-19.5985024	-25.9737443	-13.5733503	0
+direct	384	silent	10	two-one/detail_db	-5.00463279	-6.20343013	-3.84137772	0
+direct	384	silent	10	two-one/motion_db	-0.0652952045	-0.395865914	0.0299621667	3
+direct	384	silent	10	two-one/temporal_reduction_pct	-53.4240054	-88.5939667	-32.0934694	0
+direct	640	av	319	sound/snr	15.3104979			
+direct	640	av	319	sound/slots_snr	15.3109954			
+direct	640	av	319	sound/slots_codec_diff	0			
+direct	640	av	319	sound/correction_rms_ratio	0.00270752901			
+direct	640	av	319	sound/l1	0.0102921037			
+direct	640	av	319	sound/slots_l1	0.0102825185			
+direct	640	av	319	sound/codec_snr	15.3109954			
+direct	640	av	319	codec/psnr	40.5855657			
+direct	640	av	319	codec/motion_psnr	38.6477599			
+direct	640	av	319	codec/detail_snr	21.3485008			
+direct	640	av	319	codec/cos	0.996329952			
+direct	640	av	319	two/psnr	22.666311			
+direct	640	av	319	two/motion_psnr	17.9004458			
+direct	640	av	319	two/detail_snr	2.94870443			
+direct	640	av	319	two/cos	0.704797906			
+direct	640	av	319	two/picture	0.0243156798			
+direct	640	av	319	two/lpips	0.141736911			
+direct	640	av	319	two/ms_sttd	0.0172288341			
+direct	640	av	319	two/temporal	0.00262221525			
+direct	640	av	319	no_blocks/psnr	22.7161653			
+direct	640	av	319	no_blocks/motion_psnr	17.3544711			
+direct	640	av	319	no_blocks/detail_snr	3.3986761			
+direct	640	av	319	no_blocks/cos	0.736757882			
+direct	640	av	319	no_blocks/picture	0.0252768016			
+direct	640	av	319	no_blocks/lpips	0.135043308			
+direct	640	av	319	no_blocks/ms_sttd	0.018524636			
+direct	640	av	319	no_blocks/temporal	0.00281451045			
+direct	640	av	319	projector/psnr	22.7165771			
+direct	640	av	319	projector/motion_psnr	17.3180244			
+direct	640	av	319	projector/detail_snr	3.39317286			
+direct	640	av	319	projector/cos	0.736414322			
+direct	640	av	319	projector/picture	0.0255285093			
+direct	640	av	319	projector/lpips	0.135353493			
+direct	640	av	319	projector/ms_sttd	0.0187608345			
+direct	640	av	319	projector/temporal	0.00284895899			
+direct	640	av	319	no_blocks_one/psnr	22.7519277			
+direct	640	av	319	no_blocks_one/motion_psnr	17.3795959			
+direct	640	av	319	no_blocks_one/detail_snr	3.37891416			
+direct	640	av	319	no_blocks_one/cos	0.735315252			
+direct	640	av	319	no_blocks_one/picture	0.0252734435			
+direct	640	av	319	no_blocks_one/lpips	0.135899635			
+direct	640	av	319	no_blocks_one/ms_sttd	0.0184784616			
+direct	640	av	319	no_blocks_one/temporal	0.00281174015			
+direct	640	av	319	one/psnr	22.9287898			
+direct	640	av	319	one/motion_psnr	17.9555265			
+direct	640	av	319	one/detail_snr	3.36504124			
+direct	640	av	319	one/cos	0.734318928			
+direct	640	av	319	one/picture	0.0232877022			
+direct	640	av	319	one/lpips	0.129772459			
+direct	640	av	319	one/ms_sttd	0.016799079			
+direct	640	av	319	one/temporal	0.00253559525			
+direct	640	image	512	codec/psnr	32.6608715			
+direct	640	image	512	two/psnr	22.6636051			
+direct	640	image	512	two/picture	0.0312549344			
+direct	640	image	512	two/lpips	0.177941479			
+direct	640	image	512	two/ms_sttd	0.0223578603			
+direct	640	image	512	no_blocks/psnr	22.8574395			
+direct	640	image	512	no_blocks/picture	0.032270518			
+direct	640	image	512	no_blocks/lpips	0.211796299			
+direct	640	image	512	no_blocks/ms_sttd	0.0216807028			
+direct	640	image	512	projector/psnr	22.8858785			
+direct	640	image	512	projector/picture	0.0322957245			
+direct	640	image	512	projector/lpips	0.21382465			
+direct	640	image	512	projector/ms_sttd	0.0216044918			
+direct	640	image	512	no_blocks_one/psnr	22.8829162			
+direct	640	image	512	no_blocks_one/picture	0.0322195941			
+direct	640	image	512	no_blocks_one/lpips	0.211231813			
+direct	640	image	512	no_blocks_one/ms_sttd	0.0216580031			
+direct	640	image	512	one/psnr	22.7668809			
+direct	640	image	512	one/picture	0.0311298495			
+direct	640	image	512	one/lpips	0.180455516			
+direct	640	image	512	one/ms_sttd	0.0221070734			
+direct	640	music	12	sound/snr	30.1092661			
+direct	640	music	12	sound/slots_snr	30.1144908			
+direct	640	music	12	sound/slots_codec_diff	0			
+direct	640	music	12	sound/correction_rms_ratio	0.00242022727			
+direct	640	music	12	sound/l1	0.00132181574			
+direct	640	music	12	sound/slots_l1	0.00131867649			
+direct	640	music	12	sound/codec_snr	30.1144908			
+direct	640	silent	10	codec/psnr	36.6014988			
+direct	640	silent	10	codec/motion_psnr	33.3109359			
+direct	640	silent	10	codec/detail_snr	11.6539092			
+direct	640	silent	10	codec/cos	0.965230756			
+direct	640	silent	10	two/psnr	24.2738281			
+direct	640	silent	10	two/motion_psnr	16.5080621			
+direct	640	silent	10	two/detail_snr	-5.34155111			
+direct	640	silent	10	two/cos	0.158172636			
+direct	640	silent	10	two/picture	0.01335506			
+direct	640	silent	10	two/lpips	0.079223571			
+direct	640	silent	10	two/ms_sttd	0.00939388121			
+direct	640	silent	10	two/temporal	0.000454634032			
+direct	640	silent	10	no_blocks/psnr	25.3446447			
+direct	640	silent	10	no_blocks/motion_psnr	16.1584369			
+direct	640	silent	10	no_blocks/detail_snr	0.320925845			
+direct	640	silent	10	no_blocks/cos	0.397505334			
+direct	640	silent	10	no_blocks/picture	0.0128737659			
+direct	640	silent	10	no_blocks/lpips	0.0950378507			
+direct	640	silent	10	no_blocks/ms_sttd	0.00812187335			
+direct	640	silent	10	no_blocks/temporal	0.000421395904			
+direct	640	silent	10	projector/psnr	25.4358311			
+direct	640	silent	10	projector/motion_psnr	16.0934866			
+direct	640	silent	10	projector/detail_snr	0.531255471			
+direct	640	silent	10	projector/cos	0.414051609			
+direct	640	silent	10	projector/picture	0.0127519998			
+direct	640	silent	10	projector/lpips	0.0925661646			
+direct	640	silent	10	projector/ms_sttd	0.00812369143			
+direct	640	silent	10	projector/temporal	0.000437663883			
+direct	640	silent	10	no_blocks_one/psnr	25.3985858			
+direct	640	silent	10	no_blocks_one/motion_psnr	16.1814245			
+direct	640	silent	10	no_blocks_one/detail_snr	-0.200759683			
+direct	640	silent	10	no_blocks_one/cos	0.353872112			
+direct	640	silent	10	no_blocks_one/picture	0.01286362			
+direct	640	silent	10	no_blocks_one/lpips	0.0950541906			
+direct	640	silent	10	no_blocks_one/ms_sttd	0.00811091037			
+direct	640	silent	10	no_blocks_one/temporal	0.000421949904			
+direct	640	silent	10	one/psnr	24.6704951			
+direct	640	silent	10	one/motion_psnr	16.5084894			
+direct	640	silent	10	one/detail_snr	-2.03721976			
+direct	640	silent	10	one/cos	0.250861117			
+direct	640	silent	10	one/picture	0.0123979363			
+direct	640	silent	10	one/lpips	0.0738889135			
+direct	640	silent	10	one/ms_sttd	0.00870349053			
+direct	640	silent	10	one/temporal	0.000351018374			
+direct	640	av	319	sound-slots/snr_db	-0.000497506273	-0.000711698437	-0.000324359689	37
+direct	640	av	319	one-projector/psnr_db	0.212212793	0.161216796	0.261857556	195
+direct	640	av	319	one-projector/picture_reduction_pct	8.77766536	8.297085	9.23579195	290
+direct	640	av	319	one-projector/lpips_reduction_pct	4.12330231	3.38133242	4.80308337	233
+direct	640	av	319	one-projector/ms_sttd_reduction_pct	10.4566535	9.92301832	10.9786766	285
+direct	640	av	319	one-projector/detail_db	-0.0281316177	-0.0431148819	-0.0150657484	74
+direct	640	av	319	one-projector/motion_db	0.637502031	0.615988274	0.659215152	308
+direct	640	av	319	one-projector/temporal_reduction_pct	10.9992366	10.6240295	11.3762188	319
+direct	640	av	319	two-projector/psnr_db	-0.0502660078	-0.116613519	0.0145467309	115
+direct	640	av	319	two-projector/picture_reduction_pct	4.75088271	3.95892187	5.52011679	236
+direct	640	av	319	two-projector/lpips_reduction_pct	-4.7161088	-5.81163533	-3.72697653	91
+direct	640	av	319	two-projector/ms_sttd_reduction_pct	8.16595034	7.34056631	8.9725693	250
+direct	640	av	319	two-projector/detail_db	-0.444468433	-0.495059716	-0.400367275	2
+direct	640	av	319	two-projector/motion_db	0.582421388	0.555865953	0.608886966	296
+direct	640	av	319	two-projector/temporal_reduction_pct	7.95882765	7.46457506	8.41175822	292
+direct	640	av	319	one-no_blocks_one/psnr_db	0.176862116	0.12894864	0.223677655	186
+direct	640	av	319	one-no_blocks_one/picture_reduction_pct	7.85702718	7.40722214	8.28398141	290
+direct	640	av	319	one-no_blocks_one/lpips_reduction_pct	4.50860377	3.83131787	5.13166086	249
+direct	640	av	319	one-no_blocks_one/ms_sttd_reduction_pct	9.08832444	8.57874252	9.5836154	280
+direct	640	av	319	one-no_blocks_one/detail_db	-0.0138729182	-0.0259498862	-0.0031061574	87
+direct	640	av	319	one-no_blocks_one/motion_db	0.575930556	0.554650772	0.596759528	309
+direct	640	av	319	one-no_blocks_one/temporal_reduction_pct	9.82113898	9.48588034	10.160747	319
+direct	640	av	319	two-no_blocks/psnr_db	-0.0498542942	-0.111279642	0.0109213565	125
+direct	640	av	319	two-no_blocks/picture_reduction_pct	3.80238713	3.02471187	4.54052793	223
+direct	640	av	319	two-no_blocks/lpips_reduction_pct	-4.95663463	-6.00966552	-3.97468197	98
+direct	640	av	319	two-no_blocks/ms_sttd_reduction_pct	6.99501984	6.18746427	7.77931204	247
+direct	640	av	319	two-no_blocks/detail_db	-0.449971674	-0.500629149	-0.406304163	0
+direct	640	av	319	two-no_blocks/motion_db	0.545974775	0.519666325	0.57148828	296
+direct	640	av	319	two-no_blocks/temporal_reduction_pct	6.83227876	6.35565087	7.27339308	282
+direct	640	av	319	two-one/psnr_db	-0.2624788	-0.285324997	-0.24043602	7
+direct	640	av	319	two-one/picture_reduction_pct	-4.41425082	-4.85811572	-4.00723116	20
+direct	640	av	319	two-one/lpips_reduction_pct	-9.2195615	-9.86295602	-8.60251486	14
+direct	640	av	319	two-one/ms_sttd_reduction_pct	-2.55820591	-3.01343799	-2.15257425	72
+direct	640	av	319	two-one/detail_db	-0.416336815	-0.459046556	-0.379875785	6
+direct	640	av	319	two-one/motion_db	-0.055080643	-0.075095223	-0.0368590126	119
+direct	640	av	319	two-one/temporal_reduction_pct	-3.41616054	-3.95446505	-2.94847848	51
+direct	640	image	512	one-projector/psnr_db	-0.118997577	-0.125493797	-0.113234633	1
+direct	640	image	512	one-projector/picture_reduction_pct	3.60999824	3.33161216	3.90106956	447
+direct	640	image	512	one-projector/lpips_reduction_pct	15.6058404	14.9253986	16.2767325	484
+direct	640	image	512	one-projector/ms_sttd_reduction_pct	-2.3262829	-2.51597521	-2.15530439	12
+direct	640	image	512	two-projector/psnr_db	-0.222273382	-0.233047853	-0.212899384	1
+direct	640	image	512	two-projector/picture_reduction_pct	3.222687	2.88090202	3.57039319	415
+direct	640	image	512	two-projector/lpips_reduction_pct	16.7815875	15.9904256	17.5592566	479
+direct	640	image	512	two-projector/ms_sttd_reduction_pct	-3.48709195	-3.73731586	-3.26012834	7
+direct	640	image	512	one-no_blocks_one/psnr_db	-0.116035317	-0.122443676	-0.110187815	5
+direct	640	image	512	one-no_blocks_one/picture_reduction_pct	3.38224189	3.10582568	3.66632999	443
+direct	640	image	512	one-no_blocks_one/lpips_reduction_pct	14.5699156	13.8976608	15.2416598	481
+direct	640	image	512	one-no_blocks_one/ms_sttd_reduction_pct	-2.07346112	-2.25112778	-1.9151924	13
+direct	640	image	512	two-no_blocks/psnr_db	-0.193834376	-0.203715639	-0.184889185	8
+direct	640	image	512	two-no_blocks/picture_reduction_pct	3.14709405	2.80946309	3.49108861	414
+direct	640	image	512	two-no_blocks/lpips_reduction_pct	15.9846135	15.1944295	16.7586294	475
+direct	640	image	512	two-no_blocks/ms_sttd_reduction_pct	-3.12331914	-3.36606185	-2.90584843	11
+direct	640	image	512	two-one/psnr_db	-0.103275805	-0.108581792	-0.0986366263	1
+direct	640	image	512	two-one/picture_reduction_pct	-0.401816819	-0.493154687	-0.317932455	182
+direct	640	image	512	two-one/lpips_reduction_pct	1.3931616	1.18551529	1.60206885	377
+direct	640	image	512	two-one/ms_sttd_reduction_pct	-1.13441925	-1.20605561	-1.06606425	4
+direct	640	music	12	sound-slots/snr_db	-0.00522474616	-0.0219209703	0.0045801103	3
+direct	640	silent	10	one-projector/psnr_db	-0.765336006	-0.85573027	-0.663677646	0
+direct	640	silent	10	one-projector/picture_reduction_pct	2.77653323	-0.405581697	6.06151073	5
+direct	640	silent	10	one-projector/lpips_reduction_pct	20.1771901	16.5139353	24.4865668	10
+direct	640	silent	10	one-projector/ms_sttd_reduction_pct	-7.13713847	-12.3450335	-2.23240163	1
+direct	640	silent	10	one-projector/detail_db	-2.56847523	-4.54752817	-1.62470323	0
+direct	640	silent	10	one-projector/motion_db	0.415002806	0.149325897	0.540024303	8
+direct	640	silent	10	one-projector/temporal_reduction_pct	19.7972718	17.8684809	21.7399387	10
+direct	640	silent	10	two-projector/psnr_db	-1.162003	-1.3260686	-0.988368896	0
+direct	640	silent	10	two-projector/picture_reduction_pct	-4.72914248	-10.4529155	1.2098717	3
+direct	640	silent	10	two-projector/lpips_reduction_pct	14.4141152	9.58071343	19.7331665	10
+direct	640	silent	10	two-projector/ms_sttd_reduction_pct	-15.6356233	-23.9575445	-7.04378271	1
+direct	640	silent	10	two-projector/detail_db	-5.87280658	-8.88305547	-3.94713441	0
+direct	640	silent	10	two-projector/motion_db	0.414575539	0.0593922974	0.580400809	8
+direct	640	silent	10	two-projector/temporal_reduction_pct	-3.87743889	-19.1153259	5.91459039	4
+direct	640	silent	10	one-no_blocks_one/psnr_db	-0.728090732	-0.817469414	-0.630743716	0
+direct	640	silent	10	one-no_blocks_one/picture_reduction_pct	3.62016083	0.683979152	6.7757275	8
+direct	640	silent	10	one-no_blocks_one/lpips_reduction_pct	22.2665376	18.7872021	26.4138269	10
+direct	640	silent	10	one-no_blocks_one/ms_sttd_reduction_pct	-7.30596358	-12.0056794	-2.75297677	1
+direct	640	silent	10	one-no_blocks_one/detail_db	-1.83646007	-3.00077705	-1.19291389	0
+direct	640	silent	10	one-no_blocks_one/motion_db	0.327064927	0.0956932694	0.44127218	8
+direct	640	silent	10	one-no_blocks_one/temporal_reduction_pct	16.8104149	14.7607584	18.5662935	10
+direct	640	silent	10	two-no_blocks/psnr_db	-1.07081663	-1.24016903	-0.888955529	0
+direct	640	silent	10	two-no_blocks/picture_reduction_pct	-3.73856491	-9.094865	1.99694906	3
+direct	640	silent	10	two-no_blocks/lpips_reduction_pct	16.6399804	12.2328088	21.484065	10
+direct	640	silent	10	two-no_blocks/ms_sttd_reduction_pct	-15.6615083	-23.3590151	-7.42009109	1
+direct	640	silent	10	two-no_blocks/detail_db	-5.66247695	-8.45444416	-3.81942323	0
+direct	640	silent	10	two-no_blocks/motion_db	0.349625181	0.0273023226	0.494876702	8
+direct	640	silent	10	two-no_blocks/temporal_reduction_pct	-7.88762497	-24.2611921	2.64499758	3
+direct	640	silent	10	two-one/psnr_db	-0.396666991	-0.471011375	-0.311318081	0
+direct	640	silent	10	two-one/picture_reduction_pct	-7.72002476	-10.5010064	-4.68309507	1
+direct	640	silent	10	two-one/lpips_reduction_pct	-7.21983472	-9.92560464	-4.84947122	0
+direct	640	silent	10	two-one/ms_sttd_reduction_pct	-7.93234254	-10.9079368	-4.38167731	1
+direct	640	silent	10	two-one/detail_db	-3.30433135	-4.4840278	-2.26256681	0
+direct	640	silent	10	two-one/motion_db	-0.000427266634	-0.136142484	0.0559286981	4
+direct	640	silent	10	two-one/temporal_reduction_pct	-29.5185852	-47.3347134	-16.8254875	1
+direct	1024	av	319	sound/snr	16.5680195			
+direct	1024	av	319	sound/slots_snr	16.5686772			
+direct	1024	av	319	sound/slots_codec_diff	0			
+direct	1024	av	319	sound/correction_rms_ratio	0.00266314731			
+direct	1024	av	319	sound/l1	0.00849597492			
+direct	1024	av	319	sound/slots_l1	0.00848675919			
+direct	1024	av	319	sound/codec_snr	16.5686772			
+direct	1024	av	319	codec/psnr	40.8206706			
+direct	1024	av	319	codec/motion_psnr	38.8403561			
+direct	1024	av	319	codec/detail_snr	21.409169			
+direct	1024	av	319	codec/cos	0.996380441			
+direct	1024	av	319	two/psnr	22.9520088			
+direct	1024	av	319	two/motion_psnr	18.052081			
+direct	1024	av	319	two/detail_snr	2.95283171			
+direct	1024	av	319	two/cos	0.705666295			
+direct	1024	av	319	two/picture	0.023249416			
+direct	1024	av	319	two/lpips	0.134701893			
+direct	1024	av	319	two/ms_sttd	0.0165143212			
+direct	1024	av	319	two/temporal	0.00257337426			
+direct	1024	av	319	no_blocks/psnr	22.7510136			
+direct	1024	av	319	no_blocks/motion_psnr	17.421542			
+direct	1024	av	319	no_blocks/detail_snr	3.29784084			
+direct	1024	av	319	no_blocks/cos	0.730708394			
+direct	1024	av	319	no_blocks/picture	0.0248636245			
+direct	1024	av	319	no_blocks/lpips	0.132497213			
+direct	1024	av	319	no_blocks/ms_sttd	0.0182387637			
+direct	1024	av	319	no_blocks/temporal	0.00280381803			
+direct	1024	av	319	projector/psnr	22.7776768			
+direct	1024	av	319	projector/motion_psnr	17.3699591			
+direct	1024	av	319	projector/detail_snr	3.29370426			
+direct	1024	av	319	projector/cos	0.729370412			
+direct	1024	av	319	projector/picture	0.0250489021			
+direct	1024	av	319	projector/lpips	0.129259625			
+direct	1024	av	319	projector/ms_sttd	0.0185859207			
+direct	1024	av	319	projector/temporal	0.00285308651			
+direct	1024	av	319	no_blocks_one/psnr	22.8309615			
+direct	1024	av	319	no_blocks_one/motion_psnr	17.4582796			
+direct	1024	av	319	no_blocks_one/detail_snr	3.27483892			
+direct	1024	av	319	no_blocks_one/cos	0.728635495			
+direct	1024	av	319	no_blocks_one/picture	0.0248246506			
+direct	1024	av	319	no_blocks_one/lpips	0.132810613			
+direct	1024	av	319	no_blocks_one/ms_sttd	0.0181841199			
+direct	1024	av	319	no_blocks_one/temporal	0.00280222154			
+direct	1024	av	319	no_state/psnr	22.453043			
+direct	1024	av	319	no_state/motion_psnr	18.3622303			
+direct	1024	av	319	no_state/detail_snr	3.37334044			
+direct	1024	av	319	no_state/cos	0.735192269			
+direct	1024	av	319	no_state/picture	0.0241446544			
+direct	1024	av	319	no_state/lpips	0.137658236			
+direct	1024	av	319	no_state/ms_sttd	0.0172617425			
+direct	1024	av	319	no_state/temporal	0.00226118016			
+direct	1024	av	319	one/psnr	23.1638848			
+direct	1024	av	319	one/motion_psnr	18.0814539			
+direct	1024	av	319	one/detail_snr	3.32151806			
+direct	1024	av	319	one/cos	0.731277959			
+direct	1024	av	319	one/picture	0.0224423539			
+direct	1024	av	319	one/lpips	0.123704776			
+direct	1024	av	319	one/ms_sttd	0.0162571149			
+direct	1024	av	319	one/temporal	0.00252193878			
+direct	1024	av	319	four/psnr	22.5883181			
+direct	1024	av	319	four/motion_psnr	17.7812018			
+direct	1024	av	319	four/detail_snr	2.61955464			
+direct	1024	av	319	four/cos	0.683454066			
+direct	1024	av	319	four/picture	0.0249848038			
+direct	1024	av	319	four/lpips	0.148205364			
+direct	1024	av	319	four/ms_sttd	0.0175745355			
+direct	1024	av	319	four/temporal	0.0027027372			
+direct	1024	av	319	eight/psnr	22.1674098			
+direct	1024	av	319	eight/motion_psnr	17.4217499			
+direct	1024	av	319	eight/detail_snr	2.45260288			
+direct	1024	av	319	eight/cos	0.672747696			
+direct	1024	av	319	eight/picture	0.0269055811			
+direct	1024	av	319	eight/lpips	0.156852968			
+direct	1024	av	319	eight/ms_sttd	0.0190629326			
+direct	1024	av	319	eight/temporal	0.00283561343			
+direct	1024	av	319	sixteen/psnr	21.7285073			
+direct	1024	av	319	sixteen/motion_psnr	17.042524			
+direct	1024	av	319	sixteen/detail_snr	2.40260824			
+direct	1024	av	319	sixteen/cos	0.669450869			
+direct	1024	av	319	sixteen/picture	0.0289697891			
+direct	1024	av	319	sixteen/lpips	0.163267947			
+direct	1024	av	319	sixteen/ms_sttd	0.0208063915			
+direct	1024	av	319	sixteen/temporal	0.00295848866			
+direct	1024	av	319	teacher_half/psnr	25.2752336			
+direct	1024	av	319	teacher_half/motion_psnr	20.2928756			
+direct	1024	av	319	teacher_half/detail_snr	4.47351628			
+direct	1024	av	319	teacher_half/cos	0.802376904			
+direct	1024	av	319	teacher_half/picture	0.016299356			
+direct	1024	av	319	teacher_half/lpips	0.123468485			
+direct	1024	av	319	teacher_half/ms_sttd	0.0101259316			
+direct	1024	av	319	teacher_half/temporal	0.00164140591			
+direct	1024	av	319	teacher_late/psnr	27.9854353			
+direct	1024	av	319	teacher_late/motion_psnr	23.2151325			
+direct	1024	av	319	teacher_late/detail_snr	7.54155621			
+direct	1024	av	319	teacher_late/cos	0.907947849			
+direct	1024	av	319	teacher_late/picture	0.0103434627			
+direct	1024	av	319	teacher_late/lpips	0.0911295987			
+direct	1024	av	319	teacher_late/ms_sttd	0.00578698263			
+direct	1024	av	319	teacher_late/temporal	0.000854717379			
+direct	1024	av	319	self_late/psnr	23.1473235			
+direct	1024	av	319	self_late/motion_psnr	18.0670215			
+direct	1024	av	319	self_late/detail_snr	3.31043698			
+direct	1024	av	319	self_late/cos	0.730474123			
+direct	1024	av	319	self_late/picture	0.0231176281			
+direct	1024	av	319	self_late/lpips	0.137283288			
+direct	1024	av	319	self_late/ms_sttd	0.0162534636			
+direct	1024	av	319	self_late/temporal	0.00251980118			
+direct	1024	image	512	codec/psnr	32.6746942			
+direct	1024	image	512	two/psnr	22.6199023			
+direct	1024	image	512	two/picture	0.0308099674			
+direct	1024	image	512	two/lpips	0.172656866			
+direct	1024	image	512	two/ms_sttd	0.0221771239			
+direct	1024	image	512	no_blocks/psnr	22.7490803			
+direct	1024	image	512	no_blocks/picture	0.0318508938			
+direct	1024	image	512	no_blocks/lpips	0.203073529			
+direct	1024	image	512	no_blocks/ms_sttd	0.0216972172			
+direct	1024	image	512	projector/psnr	22.8318545			
+direct	1024	image	512	projector/picture	0.0318275834			
+direct	1024	image	512	projector/lpips	0.20400424			
+direct	1024	image	512	projector/ms_sttd	0.0216273711			
+direct	1024	image	512	no_blocks_one/psnr	22.8187659			
+direct	1024	image	512	no_blocks_one/picture	0.0317908494			
+direct	1024	image	512	no_blocks_one/lpips	0.202643653			
+direct	1024	image	512	no_blocks_one/ms_sttd	0.0216586665			
+direct	1024	image	512	no_state/psnr	22.4689559			
+direct	1024	image	512	no_state/picture	0.0314875958			
+direct	1024	image	512	no_state/lpips	0.173046028			
+direct	1024	image	512	no_state/ms_sttd	0.0228352942			
+direct	1024	image	512	one/psnr	22.7622815			
+direct	1024	image	512	one/picture	0.0305731794			
+direct	1024	image	512	one/lpips	0.174470976			
+direct	1024	image	512	one/ms_sttd	0.0218496303			
+direct	1024	image	512	four/psnr	22.442633			
+direct	1024	image	512	four/picture	0.0315567805			
+direct	1024	image	512	four/lpips	0.179744269			
+direct	1024	image	512	four/ms_sttd	0.0225695667			
+direct	1024	image	512	eight/psnr	22.314536			
+direct	1024	image	512	eight/picture	0.0320465893			
+direct	1024	image	512	eight/lpips	0.184420549			
+direct	1024	image	512	eight/ms_sttd	0.0228255616			
+direct	1024	image	512	sixteen/psnr	22.1863166			
+direct	1024	image	512	sixteen/picture	0.0324993455			
+direct	1024	image	512	sixteen/lpips	0.187190854			
+direct	1024	image	512	sixteen/ms_sttd	0.0231398026			
+direct	1024	image	512	teacher_half/psnr	22.7656784			
+direct	1024	image	512	teacher_half/picture	0.0300029082			
+direct	1024	image	512	teacher_half/lpips	0.171293032			
+direct	1024	image	512	teacher_half/ms_sttd	0.0214382563			
+direct	1024	image	512	teacher_late/psnr	23.5072168			
+direct	1024	image	512	teacher_late/picture	0.0258909654			
+direct	1024	image	512	teacher_late/lpips	0.156306437			
+direct	1024	image	512	teacher_late/ms_sttd	0.0180756434			
+direct	1024	image	512	self_late/psnr	22.5388142			
+direct	1024	image	512	self_late/picture	0.0309256358			
+direct	1024	image	512	self_late/lpips	0.175932872			
+direct	1024	image	512	self_late/ms_sttd	0.022128992			
+direct	1024	music	12	sound/snr	34.2491531			
+direct	1024	music	12	sound/slots_snr	34.2400394			
+direct	1024	music	12	sound/slots_codec_diff	0			
+direct	1024	music	12	sound/correction_rms_ratio	0.00234054021			
+direct	1024	music	12	sound/l1	0.000860533681			
+direct	1024	music	12	sound/slots_l1	0.000859802383			
+direct	1024	music	12	sound/codec_snr	34.2400394			
+direct	1024	silent	10	codec/psnr	36.695355			
+direct	1024	silent	10	codec/motion_psnr	33.3708644			
+direct	1024	silent	10	codec/detail_snr	11.6522007			
+direct	1024	silent	10	codec/cos	0.965216866			
+direct	1024	silent	10	two/psnr	24.9897128			
+direct	1024	silent	10	two/motion_psnr	16.6877497			
+direct	1024	silent	10	two/detail_snr	-4.23793823			
+direct	1024	silent	10	two/cos	0.183420267			
+direct	1024	silent	10	two/picture	0.0114867294			
+direct	1024	silent	10	two/lpips	0.0671472069			
+direct	1024	silent	10	two/ms_sttd	0.00812936896			
+direct	1024	silent	10	two/temporal	0.000382706223			
+direct	1024	silent	10	no_blocks/psnr	25.2544172			
+direct	1024	silent	10	no_blocks/motion_psnr	16.2359468			
+direct	1024	silent	10	no_blocks/detail_snr	-0.672236372			
+direct	1024	silent	10	no_blocks/cos	0.329616703			
+direct	1024	silent	10	no_blocks/picture	0.0129166177			
+direct	1024	silent	10	no_blocks/lpips	0.0987334765			
+direct	1024	silent	10	no_blocks/ms_sttd	0.00797994384			
+direct	1024	silent	10	no_blocks/temporal	0.000416515466			
+direct	1024	silent	10	projector/psnr	25.4347378			
+direct	1024	silent	10	projector/motion_psnr	16.1600677			
+direct	1024	silent	10	projector/detail_snr	-0.447355647			
+direct	1024	silent	10	projector/cos	0.338286212			
+direct	1024	silent	10	projector/picture	0.0126466764			
+direct	1024	silent	10	projector/lpips	0.0933040842			
+direct	1024	silent	10	projector/ms_sttd	0.00798147218			
+direct	1024	silent	10	projector/temporal	0.000436936272			
+direct	1024	silent	10	no_blocks_one/psnr	25.3770217			
+direct	1024	silent	10	no_blocks_one/motion_psnr	16.2683446			
+direct	1024	silent	10	no_blocks_one/detail_snr	-1.23792174			
+direct	1024	silent	10	no_blocks_one/cos	0.295541882			
+direct	1024	silent	10	no_blocks_one/picture	0.0128800286			
+direct	1024	silent	10	no_blocks_one/lpips	0.0983862743			
+direct	1024	silent	10	no_blocks_one/ms_sttd	0.00796071487			
+direct	1024	silent	10	no_blocks_one/temporal	0.000417416915			
+direct	1024	silent	10	no_state/psnr	23.1055277			
+direct	1024	silent	10	no_state/motion_psnr	16.6464332			
+direct	1024	silent	10	no_state/detail_snr	-2.68490118			
+direct	1024	silent	10	no_state/cos	0.233923584			
+direct	1024	silent	10	no_state/picture	0.0167898154			
+direct	1024	silent	10	no_state/lpips	0.0831340648			
+direct	1024	silent	10	no_state/ms_sttd	0.0126331121			
+direct	1024	silent	10	no_state/temporal	0.000284046983			
+direct	1024	silent	10	one/psnr	25.2318595			
+direct	1024	silent	10	one/motion_psnr	16.6211623			
+direct	1024	silent	10	one/detail_snr	-2.10627858			
+direct	1024	silent	10	one/cos	0.249765844			
+direct	1024	silent	10	one/picture	0.0108019244			
+direct	1024	silent	10	one/lpips	0.0631514437			
+direct	1024	silent	10	one/ms_sttd	0.00764435204			
+direct	1024	silent	10	one/temporal	0.000323548897			
+direct	1024	silent	10	four/psnr	24.7721478			
+direct	1024	silent	10	four/motion_psnr	16.6455832			
+direct	1024	silent	10	four/detail_snr	-4.81156466			
+direct	1024	silent	10	four/cos	0.16944385			
+direct	1024	silent	10	four/picture	0.0123165213			
+direct	1024	silent	10	four/lpips	0.0724634547			
+direct	1024	silent	10	four/ms_sttd	0.00869334843			
+direct	1024	silent	10	four/temporal	0.000433663427			
+direct	1024	silent	10	eight/psnr	24.5263304			
+direct	1024	silent	10	eight/motion_psnr	16.5587091			
+direct	1024	silent	10	eight/detail_snr	-4.35022338			
+direct	1024	silent	10	eight/cos	0.17973863			
+direct	1024	silent	10	eight/picture	0.0130841738			
+direct	1024	silent	10	eight/lpips	0.0755604766			
+direct	1024	silent	10	eight/ms_sttd	0.00930615012			
+direct	1024	silent	10	eight/temporal	0.000466238603			
+direct	1024	silent	10	sixteen/psnr	24.2024092			
+direct	1024	silent	10	sixteen/motion_psnr	16.4451535			
+direct	1024	silent	10	sixteen/detail_snr	-3.46997397			
+direct	1024	silent	10	sixteen/cos	0.202070873			
+direct	1024	silent	10	sixteen/picture	0.0139573202			
+direct	1024	silent	10	sixteen/lpips	0.0784437522			
+direct	1024	silent	10	sixteen/ms_sttd	0.0100351328			
+direct	1024	silent	10	sixteen/temporal	0.000492783643			
+direct	1024	silent	10	teacher_half/psnr	26.4362572			
+direct	1024	silent	10	teacher_half/motion_psnr	17.491343			
+direct	1024	silent	10	teacher_half/detail_snr	-4.36622578			
+direct	1024	silent	10	teacher_half/cos	0.213644378			
+direct	1024	silent	10	teacher_half/picture	0.00880822474			
+direct	1024	silent	10	teacher_half/lpips	0.0593999144			
+direct	1024	silent	10	teacher_half/ms_sttd	0.00583822904			
+direct	1024	silent	10	teacher_half/temporal	0.000284809533			
+direct	1024	silent	10	teacher_late/psnr	28.3441378			
+direct	1024	silent	10	teacher_late/motion_psnr	19.5961709			
+direct	1024	silent	10	teacher_late/detail_snr	-0.781298806			
+direct	1024	silent	10	teacher_late/cos	0.437477392			
+direct	1024	silent	10	teacher_late/picture	0.00637434209			
+direct	1024	silent	10	teacher_late/lpips	0.0502398778			
+direct	1024	silent	10	teacher_late/ms_sttd	0.00386234822			
+direct	1024	silent	10	teacher_late/temporal	0.000152524688			
+direct	1024	silent	10	self_late/psnr	25.2534021			
+direct	1024	silent	10	self_late/motion_psnr	16.6366742			
+direct	1024	silent	10	self_late/detail_snr	-1.76078049			
+direct	1024	silent	10	self_late/cos	0.259741133			
+direct	1024	silent	10	self_late/picture	0.0111330546			
+direct	1024	silent	10	self_late/lpips	0.0697919253			
+direct	1024	silent	10	self_late/ms_sttd	0.00764345829			
+direct	1024	silent	10	self_late/temporal	0.000316596449			
+direct	1024	av	319	sound-slots/snr_db	-0.000657625861	-0.000992546327	-0.000421080856	38
+direct	1024	av	319	one-projector/psnr_db	0.386208007	0.339303004	0.429291982	261
+direct	1024	av	319	one-projector/picture_reduction_pct	10.405838	9.92690695	10.8562887	295
+direct	1024	av	319	one-projector/lpips_reduction_pct	4.29743517	3.66794154	4.87887858	254
+direct	1024	av	319	one-projector/ms_sttd_reduction_pct	12.529946	12.0037178	13.0419531	301
+direct	1024	av	319	one-projector/detail_db	0.027813803	0.0154029819	0.0393816251	156
+direct	1024	av	319	one-projector/motion_db	0.711494791	0.685893707	0.737268112	311
+direct	1024	av	319	one-projector/temporal_reduction_pct	11.6066487	11.2392216	11.9839184	319
+direct	1024	av	319	two-projector/psnr_db	0.17433199	0.112741108	0.230993762	180
+direct	1024	av	319	two-projector/picture_reduction_pct	7.18389203	6.43472756	7.88441697	259
+direct	1024	av	319	two-projector/lpips_reduction_pct	-4.21033884	-5.05656743	-3.42553847	99
+direct	1024	av	319	two-projector/ms_sttd_reduction_pct	11.1460688	10.3190386	11.9638298	275
+direct	1024	av	319	two-projector/detail_db	-0.340872552	-0.373952984	-0.311425395	4
+direct	1024	av	319	two-projector/motion_db	0.68212189	0.647398189	0.716462567	302
+direct	1024	av	319	two-projector/temporal_reduction_pct	9.80384756	9.28211686	10.2877223	306
+direct	1024	av	319	one-no_blocks_one/psnr_db	0.332923313	0.290842803	0.370887935	266
+direct	1024	av	319	one-no_blocks_one/picture_reduction_pct	9.59649652	9.17144637	9.9884849	299
+direct	1024	av	319	one-no_blocks_one/lpips_reduction_pct	6.85625701	6.1688265	7.54033071	272
+direct	1024	av	319	one-no_blocks_one/ms_sttd_reduction_pct	10.5971859	10.0987259	11.0775519	300
+direct	1024	av	319	one-no_blocks_one/detail_db	0.0466791463	0.0362514193	0.0570837157	241
+direct	1024	av	319	one-no_blocks_one/motion_db	0.623174215	0.598933542	0.647614694	310
+direct	1024	av	319	one-no_blocks_one/temporal_reduction_pct	10.0021626	9.67074075	10.3367153	319
+direct	1024	av	319	two-no_blocks/psnr_db	0.200995211	0.14735409	0.251639308	221
+direct	1024	av	319	two-no_blocks/picture_reduction_pct	6.49224948	5.78912927	7.14820049	268
+direct	1024	av	319	two-no_blocks/lpips_reduction_pct	-1.66394404	-2.58778776	-0.754740908	138
+direct	1024	av	319	two-no_blocks/ms_sttd_reduction_pct	9.45482114	8.65860995	10.2202419	266
+direct	1024	av	319	two-no_blocks/detail_db	-0.345009136	-0.377196484	-0.316162818	4
+direct	1024	av	319	two-no_blocks/motion_db	0.630538941	0.596981861	0.664101538	302
+direct	1024	av	319	two-no_blocks/temporal_reduction_pct	8.21892749	7.71923556	8.68443301	299
+direct	1024	av	319	two-one/psnr_db	-0.211876017	-0.234740744	-0.189201835	21
+direct	1024	av	319	two-one/picture_reduction_pct	-3.5961562	-4.0383682	-3.21584592	35
+direct	1024	av	319	two-one/lpips_reduction_pct	-8.88980774	-9.42260341	-8.4055981	10
+direct	1024	av	319	two-one/ms_sttd_reduction_pct	-1.58211541	-2.06423227	-1.11976007	113
+direct	1024	av	319	two-one/detail_db	-0.368686355	-0.39958447	-0.340217263	7
+direct	1024	av	319	two-one/motion_db	-0.0293729014	-0.0549632282	-0.00628582841	164
+direct	1024	av	319	two-one/temporal_reduction_pct	-2.03952118	-2.50901442	-1.62981505	89
+direct	1024	av	319	two-no_state/psnr_db	0.49896575	0.400025647	0.595183428	241
+direct	1024	av	319	two-no_state/picture_reduction_pct	3.70781212	2.33526896	5.07498417	172
+direct	1024	av	319	two-no_state/lpips_reduction_pct	2.14759617	1.15472882	3.16386194	184
+direct	1024	av	319	two-no_state/ms_sttd_reduction_pct	4.32992929	2.67427369	5.98500768	166
+direct	1024	av	319	two-no_state/detail_db	-0.420508734	-0.451707827	-0.391450225	0
+direct	1024	av	319	two-no_state/motion_db	-0.310149316	-0.359909019	-0.257832168	67
+direct	1024	av	319	two-no_state/temporal_reduction_pct	-13.8066881	-14.5590687	-13.1083974	0
+direct	1024	av	319	eight-one/psnr_db	-0.996474941	-1.054169	-0.94126584	2
+direct	1024	av	319	eight-one/picture_reduction_pct	-19.8875182	-21.1842216	-18.6785492	0
+direct	1024	av	319	eight-one/lpips_reduction_pct	-26.7962099	-28.1254254	-25.5517401	2
+direct	1024	av	319	eight-one/ms_sttd_reduction_pct	-17.2590136	-18.8070557	-15.8281085	4
+direct	1024	av	319	eight-one/detail_db	-0.868915182	-0.940879567	-0.804617478	4
+direct	1024	av	319	eight-one/motion_db	-0.659703938	-0.739928332	-0.584108318	21
+direct	1024	av	319	eight-one/temporal_reduction_pct	-12.4378375	-14.0042081	-11.0351361	12
+direct	1024	av	319	sixteen-one/psnr_db	-1.43537745	-1.50846765	-1.36518685	2
+direct	1024	av	319	sixteen-one/picture_reduction_pct	-29.085341	-30.7841632	-27.4753945	0
+direct	1024	av	319	sixteen-one/lpips_reduction_pct	-31.9819271	-33.5462166	-30.5050876	2
+direct	1024	av	319	sixteen-one/ms_sttd_reduction_pct	-27.9832958	-30.1442168	-25.9881752	2
+direct	1024	av	319	sixteen-one/detail_db	-0.918909818	-1.00015479	-0.841932511	4
+direct	1024	av	319	sixteen-one/motion_db	-1.03892985	-1.14076073	-0.940950198	6
+direct	1024	av	319	sixteen-one/temporal_reduction_pct	-17.3100903	-19.3514156	-15.4800131	7
+direct	1024	image	512	one-projector/psnr_db	-0.0695730293	-0.0744554931	-0.0654240475	19
+direct	1024	image	512	one-projector/picture_reduction_pct	3.94124807	3.72061664	4.17754788	472
+direct	1024	image	512	one-projector/lpips_reduction_pct	14.4767891	13.9197864	15.0592396	491
+direct	1024	image	512	one-projector/ms_sttd_reduction_pct	-1.02767557	-1.14456198	-0.918981752	52
+direct	1024	image	512	two-projector/psnr_db	-0.2119522	-0.22301807	-0.20208304	3
+direct	1024	image	512	two-projector/picture_reduction_pct	3.19727689	2.88084043	3.51658011	425
+direct	1024	image	512	two-projector/lpips_reduction_pct	15.3660404	14.6580725	16.0980324	481
+direct	1024	image	512	two-projector/ms_sttd_reduction_pct	-2.54193081	-2.7723506	-2.33664484	13
+direct	1024	image	512	one-no_blocks_one/psnr_db	-0.0564843813	-0.0616302528	-0.051843305	66
+direct	1024	image	512	one-no_blocks_one/picture_reduction_pct	3.83025316	3.60984025	4.06160823	474
+direct	1024	image	512	one-no_blocks_one/lpips_reduction_pct	13.9025705	13.3487609	14.4854661	490
+direct	1024	image	512	one-no_blocks_one/ms_sttd_reduction_pct	-0.881697134	-0.989870122	-0.782577804	61
+direct	1024	image	512	two-no_blocks/psnr_db	-0.12917798	-0.140194859	-0.118353064	76
+direct	1024	image	512	two-no_blocks/picture_reduction_pct	3.26812289	2.94883231	3.60475011	423
+direct	1024	image	512	two-no_blocks/lpips_reduction_pct	14.9781528	14.2401284	15.7289354	477
+direct	1024	image	512	two-no_blocks/ms_sttd_reduction_pct	-2.21183559	-2.43455529	-2.00862627	32
+direct	1024	image	512	two-one/psnr_db	-0.142379171	-0.149609995	-0.135844606	0
+direct	1024	image	512	two-one/picture_reduction_pct	-0.774495989	-0.91875025	-0.644329411	153
+direct	1024	image	512	two-one/lpips_reduction_pct	1.03977784	0.741672546	1.34222617	331
+direct	1024	image	512	two-one/ms_sttd_reduction_pct	-1.4988519	-1.61931977	-1.38546525	8
+direct	1024	image	512	two-no_state/psnr_db	0.150946429	0.137127503	0.165195429	511
+direct	1024	image	512	two-no_state/picture_reduction_pct	2.15204869	1.87806927	2.45221162	394
+direct	1024	image	512	two-no_state/lpips_reduction_pct	0.224889828	-0.0242256678	0.469787295	285
+direct	1024	image	512	two-no_state/ms_sttd_reduction_pct	2.88224982	2.54485973	3.2733152	420
+direct	1024	image	512	eight-one/psnr_db	-0.447745465	-0.468383989	-0.428455993	0
+direct	1024	image	512	eight-one/picture_reduction_pct	-4.81928905	-5.16516179	-4.47203188	28
+direct	1024	image	512	eight-one/lpips_reduction_pct	-5.70270955	-6.53536559	-4.90184623	133
+direct	1024	image	512	eight-one/ms_sttd_reduction_pct	-4.46658014	-4.73978698	-4.20978791	7
+direct	1024	image	512	sixteen-one/psnr_db	-0.575964856	-0.602419982	-0.550650175	0
+direct	1024	image	512	sixteen-one/picture_reduction_pct	-6.30018257	-6.72555092	-5.86803518	24
+direct	1024	image	512	sixteen-one/lpips_reduction_pct	-7.29054069	-8.22410772	-6.39598958	118
+direct	1024	image	512	sixteen-one/ms_sttd_reduction_pct	-5.90477852	-6.27654538	-5.54905361	13
+direct	1024	music	12	sound-slots/snr_db	0.00911370716	-0.0258659036	0.0425245249	2
+direct	1024	silent	10	one-projector/psnr_db	-0.202878298	-0.364115165	-0.0263753495	4
+direct	1024	silent	10	one-projector/picture_reduction_pct	14.5868524	10.921201	18.5522401	10
+direct	1024	silent	10	one-projector/lpips_reduction_pct	32.316528	28.4368381	36.5076429	10
+direct	1024	silent	10	one-projector/ms_sttd_reduction_pct	4.22378401	-1.14149399	9.40927462	6
+direct	1024	silent	10	one-projector/detail_db	-1.65892293	-2.68337244	-1.12568321	0
+direct	1024	silent	10	one-projector/motion_db	0.461094684	0.239729347	0.589934119	9
+direct	1024	silent	10	one-projector/temporal_reduction_pct	25.9505522	22.8656235	30.377242	10
+direct	1024	silent	10	two-projector/psnr_db	-0.44502497	-0.676350483	-0.187560915	3
+direct	1024	silent	10	two-projector/picture_reduction_pct	9.17195123	3.44337195	15.2626548	7
+direct	1024	silent	10	two-projector/lpips_reduction_pct	28.0340111	23.50308	32.813917	10
+direct	1024	silent	10	two-projector/ms_sttd_reduction_pct	-1.85300116	-10.5717572	6.47765387	4
+direct	1024	silent	10	two-projector/detail_db	-3.79058259	-5.77168921	-2.55309579	0
+direct	1024	silent	10	two-projector/motion_db	0.527682065	0.218641823	0.675506368	9
+direct	1024	silent	10	two-projector/temporal_reduction_pct	12.4114322	3.73283571	18.3163304	7
+direct	1024	silent	10	one-no_blocks_one/psnr_db	-0.145162165	-0.307646834	0.0339387691	4
+direct	1024	silent	10	one-no_blocks_one/picture_reduction_pct	16.1343136	12.6889347	19.940721	10
+direct	1024	silent	10	one-no_blocks_one/lpips_reduction_pct	35.8127501	32.3620514	39.6850143	10
+direct	1024	silent	10	one-no_blocks_one/ms_sttd_reduction_pct	3.97405049	-0.879110543	8.78600829	6
+direct	1024	silent	10	one-no_blocks_one/detail_db	-0.868356839	-1.31591922	-0.60842571	0
+direct	1024	silent	10	one-no_blocks_one/motion_db	0.352817799	0.177970163	0.455400007	9
+direct	1024	silent	10	one-no_blocks_one/temporal_reduction_pct	22.4878329	19.4365552	26.8448047	10
+direct	1024	silent	10	two-no_blocks/psnr_db	-0.264704358	-0.501903443	0.00427877187	4
+direct	1024	silent	10	two-no_blocks/picture_reduction_pct	11.0701451	5.76984188	16.7756671	9
+direct	1024	silent	10	two-no_blocks/lpips_reduction_pct	31.9914489	27.9682887	36.2187833	10
+direct	1024	silent	10	two-no_blocks/ms_sttd_reduction_pct	-1.87250841	-10.0467464	5.92035828	4
+direct	1024	silent	10	two-no_blocks/detail_db	-3.56570186	-5.35923256	-2.39890477	0
+direct	1024	silent	10	two-no_blocks/motion_db	0.45180289	0.196741248	0.559498456	7
+direct	1024	silent	10	two-no_blocks/temporal_reduction_pct	8.11716393	-1.38070968	14.465608	7
+direct	1024	silent	10	two-one/psnr_db	-0.242146671	-0.315632748	-0.15989872	0
+direct	1024	silent	10	two-one/picture_reduction_pct	-6.33965767	-9.2636433	-3.54198662	1
+direct	1024	silent	10	two-one/lpips_reduction_pct	-6.32727124	-8.40541552	-4.09082635	1
+direct	1024	silent	10	two-one/ms_sttd_reduction_pct	-6.34477475	-9.69851978	-3.1436523	1
+direct	1024	silent	10	two-one/detail_db	-2.13165965	-3.18243921	-1.32586946	0
+direct	1024	silent	10	two-one/motion_db	0.0665873806	-0.0664496027	0.0996693974	3
+direct	1024	silent	10	two-one/temporal_reduction_pct	-18.2838905	-33.9760841	-8.85717786	0
+direct	1024	silent	10	two-no_state/psnr_db	1.88418511	1.61588461	2.09989252	10
+direct	1024	silent	10	two-no_state/picture_reduction_pct	31.5851357	25.8810697	35.4386561	10
+direct	1024	silent	10	two-no_state/lpips_reduction_pct	19.2302132	14.9667002	22.8027437	10
+direct	1024	silent	10	two-no_state/ms_sttd_reduction_pct	35.6503061	29.3574029	39.6904446	10
+direct	1024	silent	10	two-no_state/detail_db	-1.55303705	-2.22367336	-1.07977758	0
+direct	1024	silent	10	two-no_state/motion_db	0.0413164905	-0.202081346	0.696829123	7
+direct	1024	silent	10	two-no_state/temporal_reduction_pct	-34.7334229	-50.271156	-23.8789127	0
+direct	1024	silent	10	eight-one/psnr_db	-0.705529114	-0.899113292	-0.471170739	0
+direct	1024	silent	10	eight-one/picture_reduction_pct	-21.1281739	-30.6397862	-12.5441648	0
+direct	1024	silent	10	eight-one/lpips_reduction_pct	-19.6496424	-23.7943859	-15.5009644	0
+direct	1024	silent	10	eight-one/ms_sttd_reduction_pct	-21.7389004	-33.8016171	-11.3146871	0
+direct	1024	silent	10	eight-one/detail_db	-2.2439448	-3.56766071	-1.11814026	0
+direct	1024	silent	10	eight-one/motion_db	-0.0624532934	-0.488315131	0.0304426234	3
+direct	1024	silent	10	eight-one/temporal_reduction_pct	-44.1014347	-81.9793074	-20.7744304	0
+direct	1024	silent	10	sixteen-one/psnr_db	-1.02945028	-1.27142721	-0.734670602	0
+direct	1024	silent	10	sixteen-one/picture_reduction_pct	-29.2114233	-42.0848366	-17.8804169	0
+direct	1024	silent	10	sixteen-one/lpips_reduction_pct	-24.2152951	-28.82961	-19.6083783	0
+direct	1024	silent	10	sixteen-one/ms_sttd_reduction_pct	-31.2751258	-48.5586674	-16.8735707	0
+direct	1024	silent	10	sixteen-one/detail_db	-1.36369539	-2.5670912	-0.391841222	3
+direct	1024	silent	10	sixteen-one/motion_db	-0.176008855	-0.769440918	-0.0324609112	1
+direct	1024	silent	10	sixteen-one/temporal_reduction_pct	-52.3057713	-95.5690063	-25.6193873	0
+direct	1024	av	319	projector_reset/psnr_db	0.298373021	0.273439326	0.324112624	307
+direct	1024	av	319	projector_reset/picture_reduction_pct	7.936433	7.57589658	8.30691544	313
+direct	1024	av	319	projector_reset/lpips_reduction_pct	12.7654073	12.0046238	13.5060264	305
+direct	1024	av	319	projector_reset/ms_sttd_reduction_pct	5.95576694	5.58597188	6.34768643	314
+direct	1024	av	319	projector_reset/detail_db	-0.0757603401	-0.0914664584	-0.0614437275	44
+direct	1024	av	319	projector_reset/motion_db	0.268378993	0.243774839	0.293654499	304
+direct	1024	av	319	projector_reset/temporal_reduction_pct	3.05358289	2.7550701	3.36439976	297
+direct	1024	image	512	projector_reset/psnr_db	-0.159367603	-0.166251331	-0.153083804	6
+direct	1024	image	512	projector_reset/picture_reduction_pct	11.2909248	10.9498576	11.636371	506
+direct	1024	image	512	projector_reset/lpips_reduction_pct	30.2456557	29.6838418	30.805763	505
+direct	1024	image	512	projector_reset/ms_sttd_reduction_pct	0.495543181	0.346628321	0.650215039	338
+direct	1024	silent	10	projector_reset/psnr_db	0.186280377	0.0787433271	0.317592931	8
+direct	1024	silent	10	projector_reset/picture_reduction_pct	18.9962231	16.2106169	21.9931394	10
+direct	1024	silent	10	projector_reset/lpips_reduction_pct	33.5552654	30.6902707	36.2530921	10
+direct	1024	silent	10	projector_reset/ms_sttd_reduction_pct	10.9351876	7.96184929	14.2537373	10
+direct	1024	silent	10	projector_reset/detail_db	-1.55564785	-2.50901211	-0.995082417	0
+direct	1024	silent	10	projector_reset/motion_db	0.167333797	0.0263035274	0.247655411	7
+direct	1024	silent	10	projector_reset/temporal_reduction_pct	6.67186043	4.32392471	9.817314	10
+direct	1024	image	64	clear/spread	4.39162934			
+direct	1024	image	64	clear/psnr	22.3475451			
+direct	1024	image	64	blur/spread	1.10042854			
+direct	1024	image	64	blur/psnr	16.4895073			
+refine	384	av	319	sound/snr	15.4984551			
+refine	384	av	319	sound/slots_snr	13.5357282			
+refine	384	av	319	sound/slots_codec_diff	0			
+refine	384	av	319	sound/correction_rms_ratio	0.141201958			
+refine	384	av	319	sound/l1	0.00994440709			
+refine	384	av	319	sound/slots_l1	0.0135531073			
+refine	384	av	319	sound/codec_snr	13.5357282			
+refine	384	av	319	codec/psnr	40.6248294			
+refine	384	av	319	codec/motion_psnr	38.5967734			
+refine	384	av	319	codec/detail_snr	21.3151739			
+refine	384	av	319	codec/cos	0.996301876			
+refine	384	av	319	two/psnr	23.3400202			
+refine	384	av	319	two/motion_psnr	18.4897272			
+refine	384	av	319	two/detail_snr	3.73383321			
+refine	384	av	319	two/cos	0.759658958			
+refine	384	av	319	two/picture	0.0217649582			
+refine	384	av	319	two/lpips	0.127002461			
+refine	384	av	319	two/ms_sttd	0.015414835			
+refine	384	av	319	two/temporal	0.00234561651			
+refine	384	av	319	no_blocks/psnr	22.6841424			
+refine	384	av	319	no_blocks/motion_psnr	17.4769719			
+refine	384	av	319	no_blocks/detail_snr	3.40433063			
+refine	384	av	319	no_blocks/cos	0.737235557			
+refine	384	av	319	no_blocks/picture	0.0252877323			
+refine	384	av	319	no_blocks/lpips	0.13956949			
+refine	384	av	319	no_blocks/ms_sttd	0.0183092576			
+refine	384	av	319	no_blocks/temporal	0.00275903075			
+refine	384	av	319	projector/psnr	22.5504587			
+refine	384	av	319	projector/motion_psnr	17.2683101			
+refine	384	av	319	projector/detail_snr	3.37770163			
+refine	384	av	319	projector/cos	0.735230751			
+refine	384	av	319	projector/picture	0.0260342478			
+refine	384	av	319	projector/lpips	0.137870231			
+refine	384	av	319	projector/ms_sttd	0.0191407361			
+refine	384	av	319	projector/temporal	0.00286888279			
+refine	384	av	319	no_blocks_one/psnr	22.6888237			
+refine	384	av	319	no_blocks_one/motion_psnr	17.4699353			
+refine	384	av	319	no_blocks_one/detail_snr	3.39034455			
+refine	384	av	319	no_blocks_one/cos	0.736214732			
+refine	384	av	319	no_blocks_one/picture	0.0253042606			
+refine	384	av	319	no_blocks_one/lpips	0.139199588			
+refine	384	av	319	no_blocks_one/ms_sttd	0.018344281			
+refine	384	av	319	no_blocks_one/temporal	0.00276548321			
+refine	384	av	319	no_transformer/psnr	22.8042421			
+refine	384	av	319	no_transformer/motion_psnr	17.6721263			
+refine	384	av	319	no_transformer/detail_snr	3.57090184			
+refine	384	av	319	no_transformer/cos	0.749060746			
+refine	384	av	319	no_transformer/picture	0.0242768367			
+refine	384	av	319	no_transformer/lpips	0.138480503			
+refine	384	av	319	no_transformer/ms_sttd	0.0173528114			
+refine	384	av	319	no_transformer/temporal	0.00266367346			
+refine	384	av	319	no_local/psnr	22.6470326			
+refine	384	av	319	no_local/motion_psnr	18.0293825			
+refine	384	av	319	no_local/detail_snr	3.41719328			
+refine	384	av	319	no_local/cos	0.73808495			
+refine	384	av	319	no_local/picture	0.0248596913			
+refine	384	av	319	no_local/lpips	0.162273951			
+refine	384	av	319	no_local/ms_sttd	0.0167459935			
+refine	384	av	319	no_local/temporal	0.00247405793			
+refine	384	av	319	one/psnr	23.3363405			
+refine	384	av	319	one/motion_psnr	18.4510333			
+refine	384	av	319	one/detail_snr	3.69506068			
+refine	384	av	319	one/cos	0.75720492			
+refine	384	av	319	one/picture	0.0218861604			
+refine	384	av	319	one/lpips	0.127343264			
+refine	384	av	319	one/ms_sttd	0.0155189971			
+refine	384	av	319	one/temporal	0.00236570933			
+refine	384	image	512	codec/psnr	32.677699			
+refine	384	image	512	two/psnr	22.6172726			
+refine	384	image	512	two/picture	0.0321226158			
+refine	384	image	512	two/lpips	0.189950134			
+refine	384	image	512	two/ms_sttd	0.0226251088			
+refine	384	image	512	no_blocks/psnr	22.957845			
+refine	384	image	512	no_blocks/picture	0.0329990819			
+refine	384	image	512	no_blocks/lpips	0.226229385			
+refine	384	image	512	no_blocks/ms_sttd	0.0216876124			
+refine	384	image	512	projector/psnr	22.9466631			
+refine	384	image	512	projector/picture	0.0331186027			
+refine	384	image	512	projector/lpips	0.231579167			
+refine	384	image	512	projector/ms_sttd	0.0215396441			
+refine	384	image	512	no_blocks_one/psnr	22.948638			
+refine	384	image	512	no_blocks_one/picture	0.0330330082			
+refine	384	image	512	no_blocks_one/lpips	0.226996471			
+refine	384	image	512	no_blocks_one/ms_sttd	0.0216831844			
+refine	384	image	512	no_transformer/psnr	22.7624851			
+refine	384	image	512	no_transformer/picture	0.0336955869			
+refine	384	image	512	no_transformer/lpips	0.238043452			
+refine	384	image	512	no_transformer/ms_sttd	0.021793414			
+refine	384	image	512	no_local/psnr	22.4750829			
+refine	384	image	512	no_local/picture	0.0330613127			
+refine	384	image	512	no_local/lpips	0.208094868			
+refine	384	image	512	no_local/ms_sttd	0.0226565691			
+refine	384	image	512	one/psnr	22.6478787			
+refine	384	image	512	one/picture	0.0321346212			
+refine	384	image	512	one/lpips	0.191693947			
+refine	384	image	512	one/ms_sttd	0.0225499236			
+refine	384	music	12	sound/snr	30.7727793			
+refine	384	music	12	sound/slots_snr	23.4544327			
+refine	384	music	12	sound/slots_codec_diff	0			
+refine	384	music	12	sound/correction_rms_ratio	0.054609039			
+refine	384	music	12	sound/l1	0.00136048277			
+refine	384	music	12	sound/slots_l1	0.00316458973			
+refine	384	music	12	sound/codec_snr	23.4544327			
+refine	384	silent	10	codec/psnr	36.5880153			
+refine	384	silent	10	codec/motion_psnr	33.3129942			
+refine	384	silent	10	codec/detail_snr	11.6538521			
+refine	384	silent	10	codec/cos	0.96523079			
+refine	384	silent	10	two/psnr	24.4026294			
+refine	384	silent	10	two/motion_psnr	16.6501137			
+refine	384	silent	10	two/detail_snr	-0.0235472913			
+refine	384	silent	10	two/cos	0.365423231			
+refine	384	silent	10	two/picture	0.0127883849			
+refine	384	silent	10	two/lpips	0.0787653603			
+refine	384	silent	10	two/ms_sttd	0.00885011666			
+refine	384	silent	10	two/temporal	0.000294371458			
+refine	384	silent	10	no_blocks/psnr	25.0846367			
+refine	384	silent	10	no_blocks/motion_psnr	16.3489611			
+refine	384	silent	10	no_blocks/detail_snr	0.566121263			
+refine	384	silent	10	no_blocks/cos	0.421199875			
+refine	384	silent	10	no_blocks/picture	0.0126745401			
+refine	384	silent	10	no_blocks/lpips	0.0871420428			
+refine	384	silent	10	no_blocks/ms_sttd	0.008317438			
+refine	384	silent	10	no_blocks/temporal	0.000407071391			
+refine	384	silent	10	projector/psnr	25.0972575			
+refine	384	silent	10	projector/motion_psnr	16.1181039			
+refine	384	silent	10	projector/detail_snr	0.697281477			
+refine	384	silent	10	projector/cos	0.433310244			
+refine	384	silent	10	projector/picture	0.012577084			
+refine	384	silent	10	projector/lpips	0.0838763691			
+refine	384	silent	10	projector/ms_sttd	0.00838326542			
+refine	384	silent	10	projector/temporal	0.000447123073			
+refine	384	silent	10	no_blocks_one/psnr	25.1066584			
+refine	384	silent	10	no_blocks_one/motion_psnr	16.3508797			
+refine	384	silent	10	no_blocks_one/detail_snr	0.25321653			
+refine	384	silent	10	no_blocks_one/cos	0.391902596			
+refine	384	silent	10	no_blocks_one/picture	0.0126691099			
+refine	384	silent	10	no_blocks_one/lpips	0.0870345034			
+refine	384	silent	10	no_blocks_one/ms_sttd	0.00831738459			
+refine	384	silent	10	no_blocks_one/temporal	0.00040814799			
+refine	384	silent	10	no_transformer/psnr	24.9294373			
+refine	384	silent	10	no_transformer/motion_psnr	16.2558365			
+refine	384	silent	10	no_transformer/detail_snr	0.00341432652			
+refine	384	silent	10	no_transformer/cos	0.376267305			
+refine	384	silent	10	no_transformer/picture	0.0124678082			
+refine	384	silent	10	no_transformer/lpips	0.0871462725			
+refine	384	silent	10	no_transformer/ms_sttd	0.00811049435			
+refine	384	silent	10	no_transformer/temporal	0.000393964606			
+refine	384	silent	10	no_local/psnr	23.9289012			
+refine	384	silent	10	no_local/motion_psnr	16.5788911			
+refine	384	silent	10	no_local/detail_snr	-0.770357407			
+refine	384	silent	10	no_local/cos	0.308032736			
+refine	384	silent	10	no_local/picture	0.0141429461			
+refine	384	silent	10	no_local/lpips	0.0967260413			
+refine	384	silent	10	no_local/ms_sttd	0.0093066439			
+refine	384	silent	10	no_local/temporal	0.000304456214			
+refine	384	silent	10	one/psnr	24.4752384			
+refine	384	silent	10	one/motion_psnr	16.6182424			
+refine	384	silent	10	one/detail_snr	-0.964863429			
+refine	384	silent	10	one/cos	0.303735196			
+refine	384	silent	10	one/picture	0.0127574799			
+refine	384	silent	10	one/lpips	0.0796674296			
+refine	384	silent	10	one/ms_sttd	0.00877410816			
+refine	384	silent	10	one/temporal	0.000303058803			
+refine	384	av	319	sound-slots/snr_db	1.96272684	1.46831051	2.52002442	255
+refine	384	av	319	one-projector/psnr_db	0.785881804	0.722314366	0.847560339	287
+refine	384	av	319	one-projector/picture_reduction_pct	15.9331945	15.2807351	16.5921248	304
+refine	384	av	319	one-projector/lpips_reduction_pct	7.63541698	6.64468495	8.56817553	250
+refine	384	av	319	one-projector/ms_sttd_reduction_pct	18.9216285	18.2574391	19.5762661	311
+refine	384	av	319	one-projector/detail_db	0.317359048	0.2735529	0.361898455	211
+refine	384	av	319	one-projector/motion_db	1.18272322	1.13844442	1.22782213	316
+refine	384	av	319	one-projector/temporal_reduction_pct	17.5390038	16.8956347	18.2300071	319
+refine	384	av	319	two-projector/psnr_db	0.789561558	0.722984056	0.854854654	284
+refine	384	av	319	two-projector/picture_reduction_pct	16.3987435	15.7270638	17.0430749	303
+refine	384	av	319	two-projector/lpips_reduction_pct	7.88260767	6.86777097	8.83568638	253
+refine	384	av	319	two-projector/ms_sttd_reduction_pct	19.465819	18.7770306	20.1385554	310
+refine	384	av	319	two-projector/detail_db	0.356131582	0.313091855	0.402102088	239
+refine	384	av	319	two-projector/motion_db	1.22141703	1.17607477	1.26890148	315
+refine	384	av	319	two-projector/temporal_reduction_pct	18.2393746	17.5648348	18.9583111	319
+refine	384	av	319	one-no_blocks_one/psnr_db	0.647516735	0.592146566	0.701505832	285
+refine	384	av	319	one-no_blocks_one/picture_reduction_pct	13.5080025	12.9183039	14.0850949	307
+refine	384	av	319	one-no_blocks_one/lpips_reduction_pct	8.51749971	7.67286342	9.33771035	275
+refine	384	av	319	one-no_blocks_one/ms_sttd_reduction_pct	15.4014425	14.7626967	16.0443328	309
+refine	384	av	319	one-no_blocks_one/detail_db	0.304716127	0.264051724	0.347108575	215
+refine	384	av	319	one-no_blocks_one/motion_db	0.981098	0.938949376	1.02316062	315
+refine	384	av	319	one-no_blocks_one/temporal_reduction_pct	14.4558419	13.8522949	15.117477	319
+refine	384	av	319	one-no_transformer/psnr_db	0.532098387	0.486277361	0.57668496	288
+refine	384	av	319	one-no_transformer/picture_reduction_pct	9.84756093	9.42189291	10.2465441	306
+refine	384	av	319	one-no_transformer/lpips_reduction_pct	8.04246006	7.19427534	8.90056411	288
+refine	384	av	319	one-no_transformer/ms_sttd_reduction_pct	10.5678225	10.077548	11.0447559	291
+refine	384	av	319	one-no_transformer/detail_db	0.124158845	0.101167511	0.147121553	174
+refine	384	av	319	one-no_transformer/motion_db	0.778907024	0.752374438	0.80615349	314
+refine	384	av	319	one-no_transformer/temporal_reduction_pct	11.186211	10.7590252	11.6512097	319
+refine	384	av	319	one-no_local/psnr_db	0.689307846	0.651532298	0.729221245	319
+refine	384	av	319	one-no_local/picture_reduction_pct	11.9612541	11.2718323	12.6500613	318
+refine	384	av	319	one-no_local/lpips_reduction_pct	21.5257512	20.2478267	22.8462951	316
+refine	384	av	319	one-no_local/ms_sttd_reduction_pct	7.32710439	6.91603963	7.77649479	319
+refine	384	av	319	one-no_local/detail_db	0.277867399	0.244081083	0.31308482	254
+refine	384	av	319	one-no_local/motion_db	0.421650857	0.388735814	0.45749049	314
+refine	384	av	319	one-no_local/temporal_reduction_pct	4.3793881	3.93639945	4.85777338	314
+refine	384	av	319	two-no_blocks/psnr_db	0.655877766	0.598790037	0.712160107	282
+refine	384	av	319	two-no_blocks/picture_reduction_pct	13.9307631	13.3211091	14.509163	307
+refine	384	av	319	two-no_blocks/lpips_reduction_pct	9.00413741	8.13607892	9.83767627	274
+refine	384	av	319	two-no_blocks/ms_sttd_reduction_pct	15.8085197	15.1521571	16.4621986	309
+refine	384	av	319	two-no_blocks/detail_db	0.329502582	0.288813652	0.372778678	239
+refine	384	av	319	two-no_blocks/motion_db	1.01275528	0.970317644	1.05546628	315
+refine	384	av	319	two-no_blocks/temporal_reduction_pct	14.9840389	14.3537642	15.6666326	319
+refine	384	av	319	two-one/psnr_db	0.00367975346	-0.000469086942	0.00768594731	188
+refine	384	av	319	two-one/picture_reduction_pct	0.553784598	0.496810611	0.609362334	261
+refine	384	av	319	two-one/lpips_reduction_pct	0.267624967	0.120169589	0.410132045	191
+refine	384	av	319	two-one/ms_sttd_reduction_pct	0.671190736	0.613978531	0.729559359	262
+refine	384	av	319	two-one/detail_db	0.0387725334	0.034221255	0.0437240888	318
+refine	384	av	319	two-one/motion_db	0.0386938155	0.0361375852	0.0414970792	299
+refine	384	av	319	two-one/temporal_reduction_pct	0.849335844	0.795979186	0.908743268	316
+refine	384	image	512	one-projector/psnr_db	-0.298784367	-0.310179404	-0.288225106	1
+refine	384	image	512	one-projector/picture_reduction_pct	2.97108392	2.61082845	3.3340928	396
+refine	384	image	512	one-projector/lpips_reduction_pct	17.2231469	16.3972449	18.0251831	472
+refine	384	image	512	one-projector/ms_sttd_reduction_pct	-4.69032596	-4.96310987	-4.42924118	5
+refine	384	image	512	two-projector/psnr_db	-0.329390549	-0.34195256	-0.317949647	1
+refine	384	image	512	two-projector/picture_reduction_pct	3.00733356	2.6395219	3.3726117	400
+refine	384	image	512	two-projector/lpips_reduction_pct	17.9761563	17.1317761	18.8002324	474
+refine	384	image	512	two-projector/ms_sttd_reduction_pct	-5.0393812	-5.32802397	-4.76295976	5
+refine	384	image	512	one-no_blocks_one/psnr_db	-0.30075927	-0.312024463	-0.290516459	1
+refine	384	image	512	one-no_blocks_one/picture_reduction_pct	2.71966452	2.37874168	3.06150705	390
+refine	384	image	512	one-no_blocks_one/lpips_reduction_pct	15.5520144	14.7119214	16.3636964	468
+refine	384	image	512	one-no_blocks_one/ms_sttd_reduction_pct	-3.99728743	-4.21507232	-3.79320619	5
+refine	384	image	512	one-no_transformer/psnr_db	-0.114606356	-0.125825771	-0.103135748	103
+refine	384	image	512	one-no_transformer/picture_reduction_pct	4.63255248	4.3074744	4.98078347	458
+refine	384	image	512	one-no_transformer/lpips_reduction_pct	19.4710271	18.7261047	20.219628	490
+refine	384	image	512	one-no_transformer/ms_sttd_reduction_pct	-3.471276	-3.68237956	-3.26965604	7
+refine	384	image	512	one-no_local/psnr_db	0.172795833	0.161318505	0.185612226	507
+refine	384	image	512	one-no_local/picture_reduction_pct	2.80294839	2.49237677	3.12070639	441
+refine	384	image	512	one-no_local/lpips_reduction_pct	7.88146333	7.01362846	8.7727153	429
+refine	384	image	512	one-no_local/ms_sttd_reduction_pct	0.470704416	0.407831434	0.538560255	411
+refine	384	image	512	two-no_blocks/psnr_db	-0.340572393	-0.353405865	-0.328919875	0
+refine	384	image	512	two-no_blocks/picture_reduction_pct	2.6560318	2.29743588	3.01315113	388
+refine	384	image	512	two-no_blocks/lpips_reduction_pct	16.0364891	15.1573456	16.8755793	468
+refine	384	image	512	two-no_blocks/ms_sttd_reduction_pct	-4.32272789	-4.55200608	-4.09892024	5
+refine	384	image	512	two-one/psnr_db	-0.0306061813	-0.0323376188	-0.0290914819	10
+refine	384	image	512	two-one/picture_reduction_pct	0.0373596299	0.0108075955	0.0639094513	297
+refine	384	image	512	two-one/lpips_reduction_pct	0.909685903	0.829244062	0.993238286	439
+refine	384	image	512	two-one/ms_sttd_reduction_pct	-0.3334169	-0.353710246	-0.313319305	17
+refine	384	music	12	sound-slots/snr_db	7.3183466	6.8531333	8.01707978	12
+refine	384	silent	10	one-projector/psnr_db	-0.622019121	-0.749794554	-0.471212265	0
+refine	384	silent	10	one-projector/picture_reduction_pct	-1.43432197	-5.70487686	2.65272964	4
+refine	384	silent	10	one-projector/lpips_reduction_pct	5.0180278	1.89757163	8.33151809	9
+refine	384	silent	10	one-projector/ms_sttd_reduction_pct	-4.66217785	-10.8083135	0.6261492	3
+refine	384	silent	10	one-projector/detail_db	-1.66214491	-3.23171896	-1.0396948	0
+refine	384	silent	10	one-projector/motion_db	0.500138463	0.23768198	0.651283226	9
+refine	384	silent	10	one-projector/temporal_reduction_pct	32.2202719	27.8830951	38.1098459	10
+refine	384	silent	10	two-projector/psnr_db	-0.694628077	-0.829463505	-0.53633267	0
+refine	384	silent	10	two-projector/picture_reduction_pct	-1.68004672	-6.27613199	2.72310317	4
+refine	384	silent	10	two-projector/lpips_reduction_pct	6.09350278	2.68104215	9.62547585	9
+refine	384	silent	10	two-projector/ms_sttd_reduction_pct	-5.56884716	-12.1967553	0.17225122	2
+refine	384	silent	10	two-projector/detail_db	-0.720828768	-1.51799265	-0.44917459	0
+refine	384	silent	10	two-projector/motion_db	0.532009799	0.247221136	0.697057937	9
+refine	384	silent	10	two-projector/temporal_reduction_pct	34.1632146	29.4505449	40.6708074	10
+refine	384	silent	10	one-no_blocks_one/psnr_db	-0.631419967	-0.742654697	-0.501261971	0
+refine	384	silent	10	one-no_blocks_one/picture_reduction_pct	-0.697522873	-3.88395479	2.37528604	4
+refine	384	silent	10	one-no_blocks_one/lpips_reduction_pct	8.4645439	6.12551074	10.846685	10
+refine	384	silent	10	one-no_blocks_one/ms_sttd_reduction_pct	-5.49119216	-10.7976989	-0.874577113	1
+refine	384	silent	10	one-no_blocks_one/detail_db	-1.21807996	-2.23965191	-0.782651556	0
+refine	384	silent	10	one-no_blocks_one/motion_db	0.267362713	0.00938487774	0.395660103	7
+refine	384	silent	10	one-no_blocks_one/temporal_reduction_pct	25.7478144	21.8591487	31.1674588	10
+refine	384	silent	10	one-no_transformer/psnr_db	-0.454198902	-0.555479067	-0.327347944	0
+refine	384	silent	10	one-no_transformer/picture_reduction_pct	-2.3233569	-4.78372601	0.298691917	2
+refine	384	silent	10	one-no_transformer/lpips_reduction_pct	8.58194237	6.86061864	10.5543928	10
+refine	384	silent	10	one-no_transformer/ms_sttd_reduction_pct	-8.18216225	-12.7925937	-3.74216048	1
+refine	384	silent	10	one-no_transformer/detail_db	-0.968277756	-1.69772726	-0.649763505	0
+refine	384	silent	10	one-no_transformer/motion_db	0.362405904	0.117967915	0.474128577	9
+refine	384	silent	10	one-no_transformer/temporal_reduction_pct	23.0746118	19.5625285	28.1335843	10
+refine	384	silent	10	one-no_local/psnr_db	0.54633717	0.436825661	0.675377435	10
+refine	384	silent	10	one-no_local/picture_reduction_pct	9.79616404	7.89471536	11.7980449	10
+refine	384	silent	10	one-no_local/lpips_reduction_pct	17.6360073	15.3793429	19.7738328	10
+refine	384	silent	10	one-no_local/ms_sttd_reduction_pct	5.72210292	3.95153157	7.64600486	10
+refine	384	silent	10	one-no_local/detail_db	-0.194506023	-0.358231097	-0.110811812	0
+refine	384	silent	10	one-no_local/motion_db	0.0393512417	-0.109913575	0.0900287935	6
+refine	384	silent	10	one-no_local/temporal_reduction_pct	0.458985857	-0.499044844	1.17745284	5
+refine	384	silent	10	two-no_blocks/psnr_db	-0.682007263	-0.806309963	-0.539215853	0
+refine	384	silent	10	two-no_blocks/picture_reduction_pct	-0.898216247	-4.40150898	2.36564652	4
+refine	384	silent	10	two-no_blocks/lpips_reduction_pct	9.61267636	7.1563343	12.2118963	10
+refine	384	silent	10	two-no_blocks/ms_sttd_reduction_pct	-6.40435978	-12.1930315	-1.3688541	1
+refine	384	silent	10	two-no_blocks/detail_db	-0.589668555	-1.21210469	-0.373791371	0
+refine	384	silent	10	two-no_blocks/motion_db	0.301152566	0.0164845717	0.431640647	7
+refine	384	silent	10	two-no_blocks/temporal_reduction_pct	27.685545	23.4077704	33.8007413	10
+refine	384	silent	10	two-one/psnr_db	-0.0726089568	-0.0877114539	-0.0587724158	0
+refine	384	silent	10	two-one/picture_reduction_pct	-0.242250105	-0.575759832	0.0776912045	3
+refine	384	silent	10	two-one/lpips_reduction_pct	1.13229379	0.61145436	1.75966564	10
+refine	384	silent	10	two-one/ms_sttd_reduction_pct	-0.866281718	-1.31230333	-0.4470686	1
+refine	384	silent	10	two-one/detail_db	0.941316138	0.589606942	1.71727021	10
+refine	384	silent	10	two-one/motion_db	0.0318713364	-0.00301489818	0.0486856943	6
+refine	384	silent	10	two-one/temporal_reduction_pct	2.86655424	2.08612235	4.28458454	10
+refine	640	av	319	sound/snr	16.7019414			
+refine	640	av	319	sound/slots_snr	15.4333788			
+refine	640	av	319	sound/slots_codec_diff	0			
+refine	640	av	319	sound/correction_rms_ratio	0.0960729714			
+refine	640	av	319	sound/l1	0.00820877411			
+refine	640	av	319	sound/slots_l1	0.0103214716			
+refine	640	av	319	sound/codec_snr	15.4333788			
+refine	640	av	319	codec/psnr	40.5927585			
+refine	640	av	319	codec/motion_psnr	38.6665165			
+refine	640	av	319	codec/detail_snr	21.3521163			
+refine	640	av	319	codec/cos	0.996333132			
+refine	640	av	319	two/psnr	23.4889464			
+refine	640	av	319	two/motion_psnr	18.7150173			
+refine	640	av	319	two/detail_snr	3.80061506			
+refine	640	av	319	two/cos	0.764680131			
+refine	640	av	319	two/picture	0.021011894			
+refine	640	av	319	two/lpips	0.124552404			
+refine	640	av	319	two/ms_sttd	0.0147842737			
+refine	640	av	319	two/temporal	0.00225116077			
+refine	640	av	319	no_blocks/psnr	22.7022256			
+refine	640	av	319	no_blocks/motion_psnr	17.5167082			
+refine	640	av	319	no_blocks/detail_snr	3.38488246			
+refine	640	av	319	no_blocks/cos	0.736140786			
+refine	640	av	319	no_blocks/picture	0.0253873935			
+refine	640	av	319	no_blocks/lpips	0.143233329			
+refine	640	av	319	no_blocks/ms_sttd	0.0182257269			
+refine	640	av	319	no_blocks/temporal	0.00274682125			
+refine	640	av	319	projector/psnr	22.4656425			
+refine	640	av	319	projector/motion_psnr	17.2314671			
+refine	640	av	319	projector/detail_snr	3.3409629			
+refine	640	av	319	projector/cos	0.732742274			
+refine	640	av	319	projector/picture	0.0265191403			
+refine	640	av	319	projector/lpips	0.143947915			
+refine	640	av	319	projector/ms_sttd	0.0193217445			
+refine	640	av	319	projector/temporal	0.00288119819			
+refine	640	av	319	no_blocks_one/psnr	22.6982433			
+refine	640	av	319	no_blocks_one/motion_psnr	17.5002511			
+refine	640	av	319	no_blocks_one/detail_snr	3.36798353			
+refine	640	av	319	no_blocks_one/cos	0.734930404			
+refine	640	av	319	no_blocks_one/picture	0.025431975			
+refine	640	av	319	no_blocks_one/lpips	0.143023889			
+refine	640	av	319	no_blocks_one/ms_sttd	0.0182807803			
+refine	640	av	319	no_blocks_one/temporal	0.00275685254			
+refine	640	av	319	no_transformer/psnr	22.8058821			
+refine	640	av	319	no_transformer/motion_psnr	17.7525389			
+refine	640	av	319	no_transformer/detail_snr	3.57972836			
+refine	640	av	319	no_transformer/cos	0.750478245			
+refine	640	av	319	no_transformer/picture	0.0239944365			
+refine	640	av	319	no_transformer/lpips	0.138916882			
+refine	640	av	319	no_transformer/ms_sttd	0.0170485922			
+refine	640	av	319	no_transformer/temporal	0.00262720483			
+refine	640	av	319	no_local/psnr	22.8028594			
+refine	640	av	319	no_local/motion_psnr	18.2161611			
+refine	640	av	319	no_local/detail_snr	3.45878965			
+refine	640	av	319	no_local/cos	0.741207853			
+refine	640	av	319	no_local/picture	0.0240593414			
+refine	640	av	319	no_local/lpips	0.155417205			
+refine	640	av	319	no_local/ms_sttd	0.016288481			
+refine	640	av	319	no_local/temporal	0.0024015893			
+refine	640	av	319	one/psnr	23.4910915			
+refine	640	av	319	one/motion_psnr	18.6857855			
+refine	640	av	319	one/detail_snr	3.76605527			
+refine	640	av	319	one/cos	0.762593761			
+refine	640	av	319	one/picture	0.0211071017			
+refine	640	av	319	one/lpips	0.124067142			
+refine	640	av	319	one/ms_sttd	0.0149037445			
+refine	640	av	319	one/temporal	0.00227353499			
+refine	640	image	512	codec/psnr	32.6654946			
+refine	640	image	512	two/psnr	22.6888881			
+refine	640	image	512	two/picture	0.0310764922			
+refine	640	image	512	two/lpips	0.177122517			
+refine	640	image	512	two/ms_sttd	0.0222203661			
+refine	640	image	512	no_blocks/psnr	22.8853			
+refine	640	image	512	no_blocks/picture	0.0322073774			
+refine	640	image	512	no_blocks/lpips	0.210633624			
+refine	640	image	512	no_blocks/ms_sttd	0.0216756959			
+refine	640	image	512	projector/psnr	22.8509458			
+refine	640	image	512	projector/picture	0.0323747373			
+refine	640	image	512	projector/lpips	0.21563076			
+refine	640	image	512	projector/ms_sttd	0.0215931991			
+refine	640	image	512	no_blocks_one/psnr	22.8674728			
+refine	640	image	512	no_blocks_one/picture	0.0322877193			
+refine	640	image	512	no_blocks_one/lpips	0.212166283			
+refine	640	image	512	no_blocks_one/ms_sttd	0.0216794049			
+refine	640	image	512	no_transformer/psnr	22.7237198			
+refine	640	image	512	no_transformer/picture	0.0326026541			
+refine	640	image	512	no_transformer/lpips	0.217201779			
+refine	640	image	512	no_transformer/ms_sttd	0.0217425648			
+refine	640	image	512	no_local/psnr	22.5788251			
+refine	640	image	512	no_local/picture	0.031817327			
+refine	640	image	512	no_local/lpips	0.189553565			
+refine	640	image	512	no_local/ms_sttd	0.0223396485			
+refine	640	image	512	one/psnr	22.7029393			
+refine	640	image	512	one/picture	0.0311496412			
+refine	640	image	512	one/lpips	0.179070285			
+refine	640	image	512	one/ms_sttd	0.0221961267			
+refine	640	music	12	sound/snr	35.0995651			
+refine	640	music	12	sound/slots_snr	29.8137614			
+refine	640	music	12	sound/slots_codec_diff	0			
+refine	640	music	12	sound/correction_rms_ratio	0.0240587418			
+refine	640	music	12	sound/l1	0.000795080294			
+refine	640	music	12	sound/slots_l1	0.00142929125			
+refine	640	music	12	sound/codec_snr	29.8137614			
+refine	640	silent	10	codec/psnr	36.6082315			
+refine	640	silent	10	codec/motion_psnr	33.3309687			
+refine	640	silent	10	codec/detail_snr	11.6596344			
+refine	640	silent	10	codec/cos	0.965278555			
+refine	640	silent	10	two/psnr	24.5899441			
+refine	640	silent	10	two/motion_psnr	16.8620183			
+refine	640	silent	10	two/detail_snr	-0.446984913			
+refine	640	silent	10	two/cos	0.345039835			
+refine	640	silent	10	two/picture	0.0121204291			
+refine	640	silent	10	two/lpips	0.0724815045			
+refine	640	silent	10	two/ms_sttd	0.00849635382			
+refine	640	silent	10	two/temporal	0.00028681609			
+refine	640	silent	10	no_blocks/psnr	24.9941637			
+refine	640	silent	10	no_blocks/motion_psnr	16.4684554			
+refine	640	silent	10	no_blocks/detail_snr	0.208086156			
+refine	640	silent	10	no_blocks/cos	0.390263094			
+refine	640	silent	10	no_blocks/picture	0.0125539202			
+refine	640	silent	10	no_blocks/lpips	0.0873556599			
+refine	640	silent	10	no_blocks/ms_sttd	0.00818613721			
+refine	640	silent	10	no_blocks/temporal	0.000395255089			
+refine	640	silent	10	projector/psnr	24.8404254			
+refine	640	silent	10	projector/motion_psnr	16.1730754			
+refine	640	silent	10	projector/detail_snr	0.320106939			
+refine	640	silent	10	projector/cos	0.39753896			
+refine	640	silent	10	projector/picture	0.0126188045			
+refine	640	silent	10	projector/lpips	0.0856665961			
+refine	640	silent	10	projector/ms_sttd	0.00833547455			
+refine	640	silent	10	projector/temporal	0.000444015407			
+refine	640	silent	10	no_blocks_one/psnr	25.0064631			
+refine	640	silent	10	no_blocks_one/motion_psnr	16.4666623			
+refine	640	silent	10	no_blocks_one/detail_snr	-0.190585376			
+refine	640	silent	10	no_blocks_one/cos	0.358874859			
+refine	640	silent	10	no_blocks_one/picture	0.0125642839			
+refine	640	silent	10	no_blocks_one/lpips	0.087530449			
+refine	640	silent	10	no_blocks_one/ms_sttd	0.00818776134			
+refine	640	silent	10	no_blocks_one/temporal	0.000397529511			
+refine	640	silent	10	no_transformer/psnr	24.8427856			
+refine	640	silent	10	no_transformer/motion_psnr	16.3615845			
+refine	640	silent	10	no_transformer/detail_snr	-0.440847726			
+refine	640	silent	10	no_transformer/cos	0.348410042			
+refine	640	silent	10	no_transformer/picture	0.0122156698			
+refine	640	silent	10	no_transformer/lpips	0.0867375322			
+refine	640	silent	10	no_transformer/ms_sttd	0.00787879308			
+refine	640	silent	10	no_transformer/temporal	0.000378026254			
+refine	640	silent	10	no_local/psnr	23.9412383			
+refine	640	silent	10	no_local/motion_psnr	16.7785855			
+refine	640	silent	10	no_local/detail_snr	-1.32674315			
+refine	640	silent	10	no_local/cos	0.284256561			
+refine	640	silent	10	no_local/picture	0.0139611145			
+refine	640	silent	10	no_local/lpips	0.0912854902			
+refine	640	silent	10	no_local/ms_sttd	0.00939683975			
+refine	640	silent	10	no_local/temporal	0.000293441335			
+refine	640	silent	10	one/psnr	24.6124147			
+refine	640	silent	10	one/motion_psnr	16.8262272			
+refine	640	silent	10	one/detail_snr	-1.30300917			
+refine	640	silent	10	one/cos	0.295038059			
+refine	640	silent	10	one/picture	0.0121636656			
+refine	640	silent	10	one/lpips	0.0731885932			
+refine	640	silent	10	one/ms_sttd	0.00850423584			
+refine	640	silent	10	one/temporal	0.000293331139			
+refine	640	av	319	sound-slots/snr_db	1.26856261	0.841077846	1.74146165	249
+refine	640	av	319	one-projector/psnr_db	1.02544903	0.948889828	1.10046602	299
+refine	640	av	319	one-projector/picture_reduction_pct	20.4080471	19.6354826	21.1720226	310
+refine	640	av	319	one-projector/lpips_reduction_pct	13.811088	12.8100591	14.7818881	298
+refine	640	av	319	one-projector/ms_sttd_reduction_pct	22.8654299	22.0132999	23.69999	310
+refine	640	av	319	one-projector/detail_db	0.425092374	0.374459734	0.476872037	224
+refine	640	av	319	one-projector/motion_db	1.45431837	1.39529432	1.51378176	314
+refine	640	av	319	one-projector/temporal_reduction_pct	21.0906422	20.3521949	21.8870678	319
+refine	640	av	319	two-projector/psnr_db	1.02330394	0.945374507	1.10015346	297
+refine	640	av	319	two-projector/picture_reduction_pct	20.7670619	19.9948518	21.5497968	310
+refine	640	av	319	two-projector/lpips_reduction_pct	13.4739787	12.435216	14.4936245	292
+refine	640	av	319	two-projector/ms_sttd_reduction_pct	23.483753	22.6181903	24.3402092	308
+refine	640	av	319	two-projector/detail_db	0.459652157	0.409430318	0.512437448	253
+refine	640	av	319	two-projector/motion_db	1.48355025	1.42448151	1.54347634	314
+refine	640	av	319	two-projector/temporal_reduction_pct	21.8672018	21.1089771	22.6963751	319
+refine	640	av	319	one-no_blocks_one/psnr_db	0.792848175	0.726260574	0.858299952	293
+refine	640	av	319	one-no_blocks_one/picture_reduction_pct	17.0056525	16.2994652	17.7111718	309
+refine	640	av	319	one-no_blocks_one/lpips_reduction_pct	13.2542524	12.4109635	14.0644207	300
+refine	640	av	319	one-no_blocks_one/ms_sttd_reduction_pct	18.473149	17.643155	19.291979	308
+refine	640	av	319	one-no_blocks_one/detail_db	0.39807174	0.350961558	0.446981774	234
+refine	640	av	319	one-no_blocks_one/motion_db	1.18553438	1.13237898	1.23940146	314
+refine	640	av	319	one-no_blocks_one/temporal_reduction_pct	17.5314979	16.8554772	18.277606	319
+refine	640	av	319	one-no_transformer/psnr_db	0.685209409	0.631207571	0.739500629	292
+refine	640	av	319	one-no_transformer/picture_reduction_pct	12.033351	11.535063	12.5219266	310
+refine	640	av	319	one-no_transformer/lpips_reduction_pct	10.6896584	9.9185385	11.4487927	308
+refine	640	av	319	one-no_transformer/ms_sttd_reduction_pct	12.5807904	11.9316517	13.2145204	290
+refine	640	av	319	one-no_transformer/detail_db	0.186326913	0.158926921	0.213264133	209
+refine	640	av	319	one-no_transformer/motion_db	0.933246538	0.899192511	0.967286998	314
+refine	640	av	319	one-no_transformer/temporal_reduction_pct	13.4618297	13.0058447	13.9592715	319
+refine	640	av	319	one-no_local/psnr_db	0.688232074	0.6516826	0.725910632	319
+refine	640	av	319	one-no_local/picture_reduction_pct	12.2706591	11.6091364	12.9242649	318
+refine	640	av	319	one-no_local/lpips_reduction_pct	20.1715523	19.0065925	21.3432329	318
+refine	640	av	319	one-no_local/ms_sttd_reduction_pct	8.50132362	7.98132544	9.03084809	318
+refine	640	av	319	one-no_local/detail_db	0.307265626	0.270791651	0.345574262	261
+refine	640	av	319	one-no_local/motion_db	0.469624364	0.431279043	0.509394905	309
+refine	640	av	319	one-no_local/temporal_reduction_pct	5.33206526	4.76281912	5.93220917	300
+refine	640	av	319	two-no_blocks/psnr_db	0.786720837	0.719588678	0.852441879	294
+refine	640	av	319	two-no_blocks/picture_reduction_pct	17.2349299	16.5426391	17.9325033	308
+refine	640	av	319	two-no_blocks/lpips_reduction_pct	13.0423033	12.1896086	13.8900708	301
+refine	640	av	319	two-no_blocks/ms_sttd_reduction_pct	18.8823919	18.0326808	19.7120272	307
+refine	640	av	319	two-no_blocks/detail_db	0.415732596	0.36888263	0.464474219	250
+refine	640	av	319	two-no_blocks/motion_db	1.19830914	1.14537397	1.25092188	314
+refine	640	av	319	two-no_blocks/temporal_reduction_pct	18.0448757	17.3609955	18.8115753	319
+refine	640	av	319	two-one/psnr_db	-0.00214508837	-0.00637349577	0.00213541389	162
+refine	640	av	319	two-one/picture_reduction_pct	0.45106921	0.394878833	0.51290567	248
+refine	640	av	319	two-one/lpips_reduction_pct	-0.391128333	-0.524013905	-0.247492484	102
+refine	640	av	319	two-one/ms_sttd_reduction_pct	0.801616092	0.73514843	0.874916443	265
+refine	640	av	319	two-one/detail_db	0.0345597826	0.0288686371	0.0406854734	300
+refine	640	av	319	two-one/motion_db	0.029231888	0.024303372	0.0343654842	268
+refine	640	av	319	two-one/temporal_reduction_pct	0.984115933	0.914373154	1.06028125	308
+refine	640	image	512	one-projector/psnr_db	-0.148006417	-0.155606535	-0.141119998	10
+refine	640	image	512	one-projector/picture_reduction_pct	3.78411145	3.46607085	4.09445506	436
+refine	640	image	512	one-projector/lpips_reduction_pct	16.9551296	16.1690397	17.6981863	480
+refine	640	image	512	one-projector/ms_sttd_reduction_pct	-2.7922109	-3.00698083	-2.59556811	8
+refine	640	image	512	two-projector/psnr_db	-0.162057673	-0.170371952	-0.154452926	10
+refine	640	image	512	two-projector/picture_reduction_pct	4.01005602	3.68611252	4.33149598	438
+refine	640	image	512	two-projector/lpips_reduction_pct	17.8584179	17.0290607	18.6191516	481
+refine	640	image	512	two-projector/ms_sttd_reduction_pct	-2.90446557	-3.12416859	-2.70267102	8
+refine	640	image	512	one-no_blocks_one/psnr_db	-0.16453342	-0.172336486	-0.157576227	1
+refine	640	image	512	one-no_blocks_one/picture_reduction_pct	3.52480177	3.22208006	3.83156438	430
+refine	640	image	512	one-no_blocks_one/lpips_reduction_pct	15.5990847	14.8180124	16.3602533	471
+refine	640	image	512	one-no_blocks_one/ms_sttd_reduction_pct	-2.38346865	-2.5560178	-2.23009375	6
+refine	640	image	512	one-no_transformer/psnr_db	-0.0207804523	-0.0307430429	-0.010224037	182
+refine	640	image	512	one-no_transformer/picture_reduction_pct	4.45673203	4.16553364	4.76013541	461
+refine	640	image	512	one-no_transformer/lpips_reduction_pct	17.5557928	16.8394735	18.2592256	486
+refine	640	image	512	one-no_transformer/ms_sttd_reduction_pct	-2.08605515	-2.25326834	-1.93101113	20
+refine	640	image	512	one-no_local/psnr_db	0.124114219	0.116584709	0.132467402	510
+refine	640	image	512	one-no_local/picture_reduction_pct	2.09849768	1.86996587	2.33104334	467
+refine	640	image	512	one-no_local/lpips_reduction_pct	5.53051051	4.85182714	6.24785702	418
+refine	640	image	512	one-no_local/ms_sttd_reduction_pct	0.642453233	0.583518838	0.705688745	460
+refine	640	image	512	two-no_blocks/psnr_db	-0.196411874	-0.205447999	-0.188338244	1
+refine	640	image	512	two-no_blocks/picture_reduction_pct	3.51126131	3.2046831	3.83125007	430
+refine	640	image	512	two-no_blocks/lpips_reduction_pct	15.9096663	15.0702798	16.7046301	470
+refine	640	image	512	two-no_blocks/ms_sttd_reduction_pct	-2.51281519	-2.68557427	-2.35779192	6
+refine	640	image	512	two-one/psnr_db	-0.0140512564	-0.0151258644	-0.0131204533	27
+refine	640	image	512	two-one/picture_reduction_pct	0.234830821	0.207555124	0.264597846	401
+refine	640	image	512	two-one/lpips_reduction_pct	1.08771111	0.992671801	1.18601195	442
+refine	640	image	512	two-one/ms_sttd_reduction_pct	-0.109205418	-0.120362558	-0.0979039341	73
+refine	640	music	12	sound-slots/snr_db	5.28580365	4.3135626	5.58902998	11
+refine	640	silent	10	one-projector/psnr_db	-0.228010609	-0.401222595	-0.0228808633	4
+refine	640	silent	10	one-projector/picture_reduction_pct	3.60683077	-1.79518127	8.83809139	8
+refine	640	silent	10	one-projector/lpips_reduction_pct	14.5657741	9.83761188	18.9720119	10
+refine	640	silent	10	one-projector/ms_sttd_reduction_pct	-2.0246152	-8.61361276	3.96191949	4
+refine	640	silent	10	one-projector/detail_db	-1.62311611	-3.06090391	-0.995464158	0
+refine	640	silent	10	one-projector/motion_db	0.653151816	0.398566822	0.82060984	9
+refine	640	silent	10	one-projector/temporal_reduction_pct	33.9367205	29.7169765	39.9106907	10
+refine	640	silent	10	two-projector/psnr_db	-0.250481213	-0.429477425	-0.0353710827	4
+refine	640	silent	10	two-projector/picture_reduction_pct	3.94946596	-1.68046816	9.28844907	8
+refine	640	silent	10	two-projector/lpips_reduction_pct	15.3911703	10.3245656	20.0684585	10
+refine	640	silent	10	two-projector/ms_sttd_reduction_pct	-1.93005531	-8.76143668	4.13842203	4
+refine	640	silent	10	two-projector/detail_db	-0.767091851	-1.61443098	-0.436502019	0
+refine	640	silent	10	two-projector/motion_db	0.688942882	0.430100385	0.854799385	9
+refine	640	silent	10	two-projector/temporal_reduction_pct	35.4040231	30.7809125	41.8492778	10
+refine	640	silent	10	one-no_blocks_one/psnr_db	-0.394048343	-0.525446478	-0.23966873	0
+refine	640	silent	10	one-no_blocks_one/picture_reduction_pct	3.18854844	-1.00154649	7.13886499	8
+refine	640	silent	10	one-no_blocks_one/lpips_reduction_pct	16.3849905	13.2755976	19.6603846	10
+refine	640	silent	10	one-no_blocks_one/ms_sttd_reduction_pct	-3.86521395	-9.56839643	1.22515212	3
+refine	640	silent	10	one-no_blocks_one/detail_db	-1.1124238	-2.01801535	-0.689856187	0
+refine	640	silent	10	one-no_blocks_one/motion_db	0.359564922	0.130687719	0.485817645	8
+refine	640	silent	10	one-no_blocks_one/temporal_reduction_pct	26.2114809	22.6612505	31.3241808	10
+refine	640	silent	10	one-no_transformer/psnr_db	-0.230370815	-0.353422421	-0.074118521	3
+refine	640	silent	10	one-no_transformer/picture_reduction_pct	0.425717256	-2.87909719	3.68528239	5
+refine	640	silent	10	one-no_transformer/lpips_reduction_pct	15.6206184	13.1672354	17.9774862	10
+refine	640	silent	10	one-no_transformer/ms_sttd_reduction_pct	-7.93830672	-12.9910069	-3.1380988	1
+refine	640	silent	10	one-no_transformer/detail_db	-0.862161446	-1.50827229	-0.553833173	0
+refine	640	silent	10	one-no_transformer/motion_db	0.464642741	0.239582547	0.566397719	8
+refine	640	silent	10	one-no_transformer/temporal_reduction_pct	22.404559	19.3397174	26.8595864	10
+refine	640	silent	10	one-no_local/psnr_db	0.67117642	0.572338305	0.785653147	10
+refine	640	silent	10	one-no_local/picture_reduction_pct	12.8746802	10.8747596	15.1917277	10
+refine	640	silent	10	one-no_local/lpips_reduction_pct	19.8245055	17.6332107	22.0298301	10
+refine	640	silent	10	one-no_local/ms_sttd_reduction_pct	9.4989798	7.64409614	11.7409622	10
+refine	640	silent	10	one-no_local/detail_db	0.023733978	-0.0435615461	0.0656658564	7
+refine	640	silent	10	one-no_local/motion_db	0.0476417166	-0.047902003	0.0817258317	6
+refine	640	silent	10	one-no_local/temporal_reduction_pct	0.0375529348	-1.31359251	1.40447874	6
+refine	640	silent	10	two-no_blocks/psnr_db	-0.404219565	-0.546115927	-0.239324308	0
+refine	640	silent	10	two-no_blocks/picture_reduction_pct	3.45303355	-1.01107663	7.56806381	8
+refine	640	silent	10	two-no_blocks/lpips_reduction_pct	17.0271228	13.5917871	20.6926351	10
+refine	640	silent	10	two-no_blocks/ms_sttd_reduction_pct	-3.78953593	-9.71208374	1.46237002	3
+refine	640	silent	10	two-no_blocks/detail_db	-0.655071068	-1.36067599	-0.375253459	0
+refine	640	silent	10	two-no_blocks/motion_db	0.393562898	0.159004733	0.507638048	8
+refine	640	silent	10	two-no_blocks/temporal_reduction_pct	27.4351937	23.5910086	33.125306	10
+refine	640	silent	10	two-one/psnr_db	-0.0224706044	-0.0353769066	-0.0085288195	2
+refine	640	silent	10	two-one/picture_reduction_pct	0.355455877	-0.0154481628	0.804496359	7
+refine	640	silent	10	two-one/lpips_reduction_pct	0.966118834	0.366740616	1.62994637	8
+refine	640	silent	10	two-one/ms_sttd_reduction_pct	0.0926834101	-0.280810928	0.497569492	7
+refine	640	silent	10	two-one/detail_db	0.85602426	0.557381514	1.45345277	10
+refine	640	silent	10	two-one/motion_db	0.0357910657	0.00687003166	0.0434651808	6
+refine	640	silent	10	two-one/temporal_reduction_pct	2.22105625	1.49976574	3.5255875	10
+refine	1024	av	319	sound/snr	17.4807251			
+refine	1024	av	319	sound/slots_snr	16.7772252			
+refine	1024	av	319	sound/slots_codec_diff	0			
+refine	1024	av	319	sound/correction_rms_ratio	0.0644415377			
+refine	1024	av	319	sound/l1	0.00735215008			
+refine	1024	av	319	sound/slots_l1	0.00836678532			
+refine	1024	av	319	sound/codec_snr	16.7772252			
+refine	1024	av	319	codec/psnr	40.7043931			
+refine	1024	av	319	codec/motion_psnr	38.8078767			
+refine	1024	av	319	codec/detail_snr	21.4074236			
+refine	1024	av	319	codec/cos	0.996378266			
+refine	1024	av	319	two/psnr	24.105616			
+refine	1024	av	319	two/motion_psnr	19.2463603			
+refine	1024	av	319	two/detail_snr	4.00017943			
+refine	1024	av	319	two/cos	0.776624789			
+refine	1024	av	319	two/picture	0.0194460472			
+refine	1024	av	319	two/lpips	0.121683534			
+refine	1024	av	319	two/ms_sttd	0.0133618704			
+refine	1024	av	319	two/temporal	0.00208128604			
+refine	1024	av	319	no_blocks/psnr	22.8790791			
+refine	1024	av	319	no_blocks/motion_psnr	17.6521798			
+refine	1024	av	319	no_blocks/detail_snr	3.30138707			
+refine	1024	av	319	no_blocks/cos	0.731087384			
+refine	1024	av	319	no_blocks/picture	0.0251443907			
+refine	1024	av	319	no_blocks/lpips	0.148813575			
+refine	1024	av	319	no_blocks/ms_sttd	0.0177037118			
+refine	1024	av	319	no_blocks/temporal	0.00270798221			
+refine	1024	av	319	projector/psnr	22.4449387			
+refine	1024	av	319	projector/motion_psnr	17.2273922			
+refine	1024	av	319	projector/detail_snr	3.20880309			
+refine	1024	av	319	projector/cos	0.723992822			
+refine	1024	av	319	projector/picture	0.0270038277			
+refine	1024	av	319	projector/lpips	0.155489631			
+refine	1024	av	319	projector/ms_sttd	0.019229346			
+refine	1024	av	319	projector/temporal	0.00287580785			
+refine	1024	av	319	no_blocks_one/psnr	22.8763312			
+refine	1024	av	319	no_blocks_one/motion_psnr	17.6397846			
+refine	1024	av	319	no_blocks_one/detail_snr	3.28467037			
+refine	1024	av	319	no_blocks_one/cos	0.730005801			
+refine	1024	av	319	no_blocks_one/picture	0.025205204			
+refine	1024	av	319	no_blocks_one/lpips	0.149252957			
+refine	1024	av	319	no_blocks_one/ms_sttd	0.0177425559			
+refine	1024	av	319	no_blocks_one/temporal	0.00271513552			
+refine	1024	av	319	no_transformer/psnr	22.8905151			
+refine	1024	av	319	no_transformer/motion_psnr	17.8654274			
+refine	1024	av	319	no_transformer/detail_snr	3.49404367			
+refine	1024	av	319	no_transformer/cos	0.74702252			
+refine	1024	av	319	no_transformer/picture	0.0236366176			
+refine	1024	av	319	no_transformer/lpips	0.140920604			
+refine	1024	av	319	no_transformer/ms_sttd	0.0165905872			
+refine	1024	av	319	no_transformer/temporal	0.0025863428			
+refine	1024	av	319	no_local/psnr	23.26125			
+refine	1024	av	319	no_local/motion_psnr	18.6776826			
+refine	1024	av	319	no_local/detail_snr	3.56901751			
+refine	1024	av	319	no_local/cos	0.748674561			
+refine	1024	av	319	no_local/picture	0.0226522413			
+refine	1024	av	319	no_local/lpips	0.155097514			
+refine	1024	av	319	no_local/ms_sttd	0.0148973654			
+refine	1024	av	319	no_local/temporal	0.00223536226			
+refine	1024	av	319	no_state/psnr	24.0973201			
+refine	1024	av	319	no_state/motion_psnr	19.2876959			
+refine	1024	av	319	no_state/detail_snr	4.03551675			
+refine	1024	av	319	no_state/cos	0.778272374			
+refine	1024	av	319	no_state/picture	0.019478083			
+refine	1024	av	319	no_state/lpips	0.122711203			
+refine	1024	av	319	no_state/ms_sttd	0.0133425227			
+refine	1024	av	319	no_state/temporal	0.00206726685			
+refine	1024	av	319	one/psnr	24.0760546			
+refine	1024	av	319	one/motion_psnr	19.1971816			
+refine	1024	av	319	one/detail_snr	3.93152302			
+refine	1024	av	319	one/cos	0.772889153			
+refine	1024	av	319	one/picture	0.0196733746			
+refine	1024	av	319	one/lpips	0.122955036			
+refine	1024	av	319	one/ms_sttd	0.0135256226			
+refine	1024	av	319	one/temporal	0.00211296493			
+refine	1024	av	319	four/psnr	24.1051494			
+refine	1024	av	319	four/motion_psnr	19.242413			
+refine	1024	av	319	four/detail_snr	4.02268063			
+refine	1024	av	319	four/cos	0.77793138			
+refine	1024	av	319	four/picture	0.0194018537			
+refine	1024	av	319	four/lpips	0.121508181			
+refine	1024	av	319	four/ms_sttd	0.0133264445			
+refine	1024	av	319	four/temporal	0.00207373103			
+refine	1024	av	319	eight/psnr	24.090887			
+refine	1024	av	319	eight/motion_psnr	19.23684			
+refine	1024	av	319	eight/detail_snr	4.02628713			
+refine	1024	av	319	eight/cos	0.778192912			
+refine	1024	av	319	eight/picture	0.019436326			
+refine	1024	av	319	eight/lpips	0.122454334			
+refine	1024	av	319	eight/ms_sttd	0.0133136092			
+refine	1024	av	319	eight/temporal	0.00206847734			
+refine	1024	av	319	sixteen/psnr	24.0847477			
+refine	1024	av	319	sixteen/motion_psnr	19.2266291			
+refine	1024	av	319	sixteen/detail_snr	4.02602108			
+refine	1024	av	319	sixteen/cos	0.77821864			
+refine	1024	av	319	sixteen/picture	0.0194490806			
+refine	1024	av	319	sixteen/lpips	0.12259625			
+refine	1024	av	319	sixteen/ms_sttd	0.013319268			
+refine	1024	av	319	sixteen/temporal	0.00206882401			
+refine	1024	av	319	teacher_half/psnr	24.4241765			
+refine	1024	av	319	teacher_half/motion_psnr	19.5447979			
+refine	1024	av	319	teacher_half/detail_snr	4.26646741			
+refine	1024	av	319	teacher_half/cos	0.791256142			
+refine	1024	av	319	teacher_half/picture	0.0185590527			
+refine	1024	av	319	teacher_half/lpips	0.120010579			
+refine	1024	av	319	teacher_half/ms_sttd	0.0125585236			
+refine	1024	av	319	teacher_half/temporal	0.0019552588			
+refine	1024	av	319	teacher_late/psnr	24.6924162			
+refine	1024	av	319	teacher_late/motion_psnr	19.8034004			
+refine	1024	av	319	teacher_late/detail_snr	4.52858827			
+refine	1024	av	319	teacher_late/cos	0.804794306			
+refine	1024	av	319	teacher_late/picture	0.0178261297			
+refine	1024	av	319	teacher_late/lpips	0.118937145			
+refine	1024	av	319	teacher_late/ms_sttd	0.0118792723			
+refine	1024	av	319	teacher_late/temporal	0.00184324291			
+refine	1024	av	319	self_late/psnr	24.1013226			
+refine	1024	av	319	self_late/motion_psnr	19.2453684			
+refine	1024	av	319	self_late/detail_snr	4.02749676			
+refine	1024	av	319	self_late/cos	0.778213398			
+refine	1024	av	319	self_late/picture	0.0194180548			
+refine	1024	av	319	self_late/lpips	0.122187219			
+refine	1024	av	319	self_late/ms_sttd	0.0133086937			
+refine	1024	av	319	self_late/temporal	0.00206966335			
+refine	1024	image	512	codec/psnr	32.6665056			
+refine	1024	image	512	two/psnr	22.7113224			
+refine	1024	image	512	two/picture	0.0303451468			
+refine	1024	image	512	two/lpips	0.170984549			
+refine	1024	image	512	two/ms_sttd	0.0217959191			
+refine	1024	image	512	no_blocks/psnr	22.8775543			
+refine	1024	image	512	no_blocks/picture	0.0317941079			
+refine	1024	image	512	no_blocks/lpips	0.204562461			
+refine	1024	image	512	no_blocks/ms_sttd	0.0215659846			
+refine	1024	image	512	projector/psnr	22.8526173			
+refine	1024	image	512	projector/picture	0.03189031			
+refine	1024	image	512	projector/lpips	0.206436712			
+refine	1024	image	512	projector/ms_sttd	0.0215684742			
+refine	1024	image	512	no_blocks_one/psnr	22.8662726			
+refine	1024	image	512	no_blocks_one/picture	0.0318535142			
+refine	1024	image	512	no_blocks_one/lpips	0.205656077			
+refine	1024	image	512	no_blocks_one/ms_sttd	0.02157071			
+refine	1024	image	512	no_transformer/psnr	22.7007008			
+refine	1024	image	512	no_transformer/picture	0.0320957457			
+refine	1024	image	512	no_transformer/lpips	0.210460557			
+refine	1024	image	512	no_transformer/ms_sttd	0.0215727176			
+refine	1024	image	512	no_local/psnr	22.628657			
+refine	1024	image	512	no_local/picture	0.0311216574			
+refine	1024	image	512	no_local/lpips	0.183503179			
+refine	1024	image	512	no_local/ms_sttd	0.0219464983			
+refine	1024	image	512	no_state/psnr	22.6883834			
+refine	1024	image	512	no_state/picture	0.0303555622			
+refine	1024	image	512	no_state/lpips	0.170954913			
+refine	1024	image	512	no_state/ms_sttd	0.0218078163			
+refine	1024	image	512	one/psnr	22.7360003			
+refine	1024	image	512	one/picture	0.0304350467			
+refine	1024	image	512	one/lpips	0.173375551			
+refine	1024	image	512	one/ms_sttd	0.021766269			
+refine	1024	image	512	four/psnr	22.7065967			
+refine	1024	image	512	four/picture	0.0303245728			
+refine	1024	image	512	four/lpips	0.170442691			
+refine	1024	image	512	four/ms_sttd	0.021802438			
+refine	1024	image	512	eight/psnr	22.7065819			
+refine	1024	image	512	eight/picture	0.0303310038			
+refine	1024	image	512	eight/lpips	0.170509403			
+refine	1024	image	512	eight/ms_sttd	0.0218055333			
+refine	1024	image	512	sixteen/psnr	22.7072023			
+refine	1024	image	512	sixteen/picture	0.0303280952			
+refine	1024	image	512	sixteen/lpips	0.17044616			
+refine	1024	image	512	sixteen/ms_sttd	0.021805787			
+refine	1024	image	512	teacher_half/psnr	22.7156814			
+refine	1024	image	512	teacher_half/picture	0.0303263214			
+refine	1024	image	512	teacher_half/lpips	0.1709678			
+refine	1024	image	512	teacher_half/ms_sttd	0.0217779312			
+refine	1024	image	512	teacher_late/psnr	22.7154355			
+refine	1024	image	512	teacher_late/picture	0.0302977597			
+refine	1024	image	512	teacher_late/lpips	0.170515971			
+refine	1024	image	512	teacher_late/ms_sttd	0.0217719609			
+refine	1024	image	512	self_late/psnr	22.7067932			
+refine	1024	image	512	self_late/picture	0.0303307271			
+refine	1024	image	512	self_late/lpips	0.170503409			
+refine	1024	image	512	self_late/ms_sttd	0.0218055565			
+refine	1024	music	12	sound/snr	34.7761435			
+refine	1024	music	12	sound/slots_snr	33.9915019			
+refine	1024	music	12	sound/slots_codec_diff	0			
+refine	1024	music	12	sound/correction_rms_ratio	0.0156429926			
+refine	1024	music	12	sound/l1	0.000913962992			
+refine	1024	music	12	sound/slots_l1	0.000917836451			
+refine	1024	music	12	sound/codec_snr	33.9915019			
+refine	1024	silent	10	codec/psnr	36.6699134			
+refine	1024	silent	10	codec/motion_psnr	33.3868173			
+refine	1024	silent	10	codec/detail_snr	11.6598973			
+refine	1024	silent	10	codec/cos	0.965281918			
+refine	1024	silent	10	two/psnr	25.4225034			
+refine	1024	silent	10	two/motion_psnr	17.0454012			
+refine	1024	silent	10	two/detail_snr	-0.565686427			
+refine	1024	silent	10	two/cos	0.346855021			
+refine	1024	silent	10	two/picture	0.0104406643			
+refine	1024	silent	10	two/lpips	0.0637340132			
+refine	1024	silent	10	two/ms_sttd	0.00725396369			
+refine	1024	silent	10	two/temporal	0.000295629264			
+refine	1024	silent	10	no_blocks/psnr	25.0257455			
+refine	1024	silent	10	no_blocks/motion_psnr	16.6672424			
+refine	1024	silent	10	no_blocks/detail_snr	-0.437127222			
+refine	1024	silent	10	no_blocks/cos	0.345760816			
+refine	1024	silent	10	no_blocks/picture	0.0122801621			
+refine	1024	silent	10	no_blocks/lpips	0.0870662466			
+refine	1024	silent	10	no_blocks/ms_sttd	0.0079268496			
+refine	1024	silent	10	no_blocks/temporal	0.000383784321			
+refine	1024	silent	10	projector/psnr	24.7073649			
+refine	1024	silent	10	projector/motion_psnr	16.3251405			
+refine	1024	silent	10	projector/detail_snr	-0.486743076			
+refine	1024	silent	10	projector/cos	0.339030183			
+refine	1024	silent	10	projector/picture	0.0125870844			
+refine	1024	silent	10	projector/lpips	0.0881851435			
+refine	1024	silent	10	projector/ms_sttd	0.00817782711			
+refine	1024	silent	10	projector/temporal	0.000436359116			
+refine	1024	silent	10	no_blocks_one/psnr	25.0277681			
+refine	1024	silent	10	no_blocks_one/motion_psnr	16.6710133			
+refine	1024	silent	10	no_blocks_one/detail_snr	-0.776569502			
+refine	1024	silent	10	no_blocks_one/cos	0.32540984			
+refine	1024	silent	10	no_blocks_one/picture	0.0123014444			
+refine	1024	silent	10	no_blocks_one/lpips	0.0874005646			
+refine	1024	silent	10	no_blocks_one/ms_sttd	0.00793141611			
+refine	1024	silent	10	no_blocks_one/temporal	0.000386205019			
+refine	1024	silent	10	no_transformer/psnr	24.779133			
+refine	1024	silent	10	no_transformer/motion_psnr	16.5643477			
+refine	1024	silent	10	no_transformer/detail_snr	-1.02901659			
+refine	1024	silent	10	no_transformer/cos	0.318110766			
+refine	1024	silent	10	no_transformer/picture	0.0118735973			
+refine	1024	silent	10	no_transformer/lpips	0.0860554412			
+refine	1024	silent	10	no_transformer/ms_sttd	0.00757082514			
+refine	1024	silent	10	no_transformer/temporal	0.000367274048			
+refine	1024	silent	10	no_local/psnr	24.5274931			
+refine	1024	silent	10	no_local/motion_psnr	17.0380898			
+refine	1024	silent	10	no_local/detail_snr	-1.28460897			
+refine	1024	silent	10	no_local/cos	0.297664575			
+refine	1024	silent	10	no_local/picture	0.0126562526			
+refine	1024	silent	10	no_local/lpips	0.0859097704			
+refine	1024	silent	10	no_local/ms_sttd	0.0083607641			
+refine	1024	silent	10	no_local/temporal	0.000290684379			
+refine	1024	silent	10	no_state/psnr	25.3865158			
+refine	1024	silent	10	no_state/motion_psnr	17.0446646			
+refine	1024	silent	10	no_state/detail_snr	-0.0814600621			
+refine	1024	silent	10	no_state/cos	0.378670926			
+refine	1024	silent	10	no_state/picture	0.0104617404			
+refine	1024	silent	10	no_state/lpips	0.0636164337			
+refine	1024	silent	10	no_state/ms_sttd	0.00728091854			
+refine	1024	silent	10	no_state/temporal	0.000292293253			
+refine	1024	silent	10	one/psnr	25.412612			
+refine	1024	silent	10	one/motion_psnr	17.0320462			
+refine	1024	silent	10	one/detail_snr	-1.29361664			
+refine	1024	silent	10	one/cos	0.305556723			
+refine	1024	silent	10	one/picture	0.0105607056			
+refine	1024	silent	10	one/lpips	0.0649901018			
+refine	1024	silent	10	one/ms_sttd	0.0073112004			
+refine	1024	silent	10	one/temporal	0.000300671078			
+refine	1024	silent	10	four/psnr	25.4228332			
+refine	1024	silent	10	four/motion_psnr	17.0534754			
+refine	1024	silent	10	four/detail_snr	-0.250964361			
+refine	1024	silent	10	four/cos	0.368285273			
+refine	1024	silent	10	four/picture	0.0104194131			
+refine	1024	silent	10	four/lpips	0.0637904212			
+refine	1024	silent	10	four/ms_sttd	0.00722989175			
+refine	1024	silent	10	four/temporal	0.000294451722			
+refine	1024	silent	10	eight/psnr	25.407431			
+refine	1024	silent	10	eight/motion_psnr	17.0584194			
+refine	1024	silent	10	eight/detail_snr	-0.152555236			
+refine	1024	silent	10	eight/cos	0.375557893			
+refine	1024	silent	10	eight/picture	0.0104385681			
+refine	1024	silent	10	eight/lpips	0.0641092259			
+refine	1024	silent	10	eight/ms_sttd	0.00723310676			
+refine	1024	silent	10	eight/temporal	0.000293525239			
+refine	1024	silent	10	sixteen/psnr	25.3995487			
+refine	1024	silent	10	sixteen/motion_psnr	17.060637			
+refine	1024	silent	10	sixteen/detail_snr	-0.125255862			
+refine	1024	silent	10	sixteen/cos	0.377453464			
+refine	1024	silent	10	sixteen/picture	0.0104469076			
+refine	1024	silent	10	sixteen/lpips	0.0642745648			
+refine	1024	silent	10	sixteen/ms_sttd	0.00723317927			
+refine	1024	silent	10	sixteen/temporal	0.000293651322			
+refine	1024	silent	10	teacher_half/psnr	25.636349			
+refine	1024	silent	10	teacher_half/motion_psnr	17.1245175			
+refine	1024	silent	10	teacher_half/detail_snr	-0.475228116			
+refine	1024	silent	10	teacher_half/cos	0.355909891			
+refine	1024	silent	10	teacher_half/picture	0.0101220558			
+refine	1024	silent	10	teacher_half/lpips	0.062964981			
+refine	1024	silent	10	teacher_half/ms_sttd	0.00697380677			
+refine	1024	silent	10	teacher_half/temporal	0.000281671427			
+refine	1024	silent	10	teacher_late/psnr	25.8096019			
+refine	1024	silent	10	teacher_late/motion_psnr	17.2157773			
+refine	1024	silent	10	teacher_late/detail_snr	-0.00964275871			
+refine	1024	silent	10	teacher_late/cos	0.391944305			
+refine	1024	silent	10	teacher_late/picture	0.00987502979			
+refine	1024	silent	10	teacher_late/lpips	0.0626909267			
+refine	1024	silent	10	teacher_late/ms_sttd	0.00674048346			
+refine	1024	silent	10	teacher_late/temporal	0.000268858312			
+refine	1024	silent	10	self_late/psnr	25.4149048			
+refine	1024	silent	10	self_late/motion_psnr	17.0561739			
+refine	1024	silent	10	self_late/detail_snr	-0.165616574			
+refine	1024	silent	10	self_late/cos	0.374523158			
+refine	1024	silent	10	self_late/picture	0.0104345743			
+refine	1024	silent	10	self_late/lpips	0.0639959376			
+refine	1024	silent	10	self_late/ms_sttd	0.00723477737			
+refine	1024	silent	10	self_late/temporal	0.000293559155			
+refine	1024	av	319	sound-slots/snr_db	0.703499896	0.37147058	1.04768083	234
+refine	1024	av	319	one-projector/psnr_db	1.63111586	1.54422653	1.71619267	316
+refine	1024	av	319	one-projector/picture_reduction_pct	27.1459781	26.271934	28.0127325	317
+refine	1024	av	319	one-projector/lpips_reduction_pct	20.9239646	19.7091565	22.091253	308
+refine	1024	av	319	one-projector/ms_sttd_reduction_pct	29.6615568	28.7079878	30.6198975	317
+refine	1024	av	319	one-projector/detail_db	0.72271993	0.660991028	0.786495285	262
+refine	1024	av	319	one-projector/motion_db	1.96978942	1.89016939	2.05022678	316
+refine	1024	av	319	one-projector/temporal_reduction_pct	26.5262132	25.6884439	27.3948417	319
+refine	1024	av	319	two-projector/psnr_db	1.66067728	1.57234459	1.74691409	316
+refine	1024	av	319	two-projector/picture_reduction_pct	27.9878121	27.1168842	28.8516132	318
+refine	1024	av	319	two-projector/lpips_reduction_pct	21.741705	20.5473238	22.8948769	313
+refine	1024	av	319	two-projector/ms_sttd_reduction_pct	30.5131316	29.5440899	31.478674	317
+refine	1024	av	319	two-projector/detail_db	0.791376338	0.724640514	0.858397336	296
+refine	1024	av	319	two-projector/motion_db	2.01896806	1.93684016	2.10069886	316
+refine	1024	av	319	two-projector/temporal_reduction_pct	27.6277781	26.783079	28.5167894	319
+refine	1024	av	319	one-no_blocks_one/psnr_db	1.19972335	1.12396054	1.27372168	317
+refine	1024	av	319	one-no_blocks_one/picture_reduction_pct	21.9471716	21.1562413	22.7535032	314
+refine	1024	av	319	one-no_blocks_one/lpips_reduction_pct	17.6196985	16.6035693	18.5884398	309
+refine	1024	av	319	one-no_blocks_one/ms_sttd_reduction_pct	23.7673384	22.8087649	24.7158346	316
+refine	1024	av	319	one-no_blocks_one/detail_db	0.64685265	0.591184436	0.70351147	269
+refine	1024	av	319	one-no_blocks_one/motion_db	1.55739707	1.48774289	1.62660603	315
+refine	1024	av	319	one-no_blocks_one/temporal_reduction_pct	22.1782885	21.3662989	23.0114997	319
+refine	1024	av	319	one-no_transformer/psnr_db	1.18553942	1.11959115	1.24788799	317
+refine	1024	av	319	one-no_transformer/picture_reduction_pct	16.7673865	16.1629142	17.3583311	311
+refine	1024	av	319	one-no_transformer/lpips_reduction_pct	12.7487167	11.9493186	13.5607434	304
+refine	1024	av	319	one-no_transformer/ms_sttd_reduction_pct	18.4741176	17.6764205	19.2627663	315
+refine	1024	av	319	one-no_transformer/detail_db	0.437479351	0.39531305	0.477782251	269
+refine	1024	av	319	one-no_transformer/motion_db	1.33175424	1.27655821	1.3864478	315
+refine	1024	av	319	one-no_transformer/temporal_reduction_pct	18.3029824	17.7109324	18.9015955	319
+refine	1024	av	319	one-no_local/psnr_db	0.814804594	0.774941601	0.85412075	319
+refine	1024	av	319	one-no_local/picture_reduction_pct	13.150428	12.4703932	13.828864	318
+refine	1024	av	319	one-no_local/lpips_reduction_pct	20.7240447	19.62417	21.8427534	318
+refine	1024	av	319	one-no_local/ms_sttd_reduction_pct	9.20795575	8.67547442	9.76765484	318
+refine	1024	av	319	one-no_local/detail_db	0.362505516	0.32853905	0.397616874	283
+refine	1024	av	319	one-no_local/motion_db	0.51949906	0.480650448	0.560504786	305
+refine	1024	av	319	one-no_local/temporal_reduction_pct	5.4755029	4.85460559	6.11254821	256
+refine	1024	av	319	two-no_blocks/psnr_db	1.22653693	1.14933519	1.30156155	318
+refine	1024	av	319	two-no_blocks/picture_reduction_pct	22.6624841	21.8697031	23.4666694	316
+refine	1024	av	319	two-no_blocks/lpips_reduction_pct	18.2308913	17.2363661	19.1932319	310
+refine	1024	av	319	two-no_blocks/ms_sttd_reduction_pct	24.5250347	23.5720463	25.4879939	316
+refine	1024	av	319	two-no_blocks/detail_db	0.698792365	0.638425404	0.759585113	297
+refine	1024	av	319	two-no_blocks/motion_db	1.59418052	1.52381707	1.66342619	314
+refine	1024	av	319	two-no_blocks/temporal_reduction_pct	23.1425511	22.3271243	23.9951958	319
+refine	1024	av	319	two-one/psnr_db	0.0295614207	0.0249739622	0.034273256	251
+refine	1024	av	319	two-one/picture_reduction_pct	1.15550798	1.0791867	1.23507033	308
+refine	1024	av	319	two-one/lpips_reduction_pct	1.03411911	0.848326903	1.22458268	241
+refine	1024	av	319	two-one/ms_sttd_reduction_pct	1.21068183	1.13426592	1.29297427	299
+refine	1024	av	319	two-one/detail_db	0.068656408	0.060128218	0.0774222082	316
+refine	1024	av	319	two-one/motion_db	0.0491786472	0.0424441205	0.0560130187	285
+refine	1024	av	319	two-one/temporal_reduction_pct	1.4992625	1.41255409	1.59188348	306
+refine	1024	av	319	two-no_state/psnr_db	0.00829592865	0.00232264992	0.0137507607	218
+refine	1024	av	319	two-no_state/picture_reduction_pct	0.16447114	0.0763245999	0.258493098	187
+refine	1024	av	319	two-no_state/lpips_reduction_pct	0.837469165	0.62111323	1.05969484	211
+refine	1024	av	319	two-no_state/ms_sttd_reduction_pct	-0.145007558	-0.219039116	-0.0729514376	145
+refine	1024	av	319	two-no_state/detail_db	-0.0353373233	-0.0400699287	-0.0308183055	8
+refine	1024	av	319	two-no_state/motion_db	-0.0413356466	-0.046718438	-0.0359323098	46
+refine	1024	av	319	two-no_state/temporal_reduction_pct	-0.678151219	-0.763249379	-0.592684006	23
+refine	1024	av	319	eight-one/psnr_db	0.0148323845	0.00717637817	0.0227779874	195
+refine	1024	av	319	eight-one/picture_reduction_pct	1.20492066	1.07776949	1.33531696	279
+refine	1024	av	319	eight-one/lpips_reduction_pct	0.407223082	0.113769573	0.698330901	168
+refine	1024	av	319	eight-one/ms_sttd_reduction_pct	1.56749504	1.43267632	1.7100391	282
+refine	1024	av	319	eight-one/detail_db	0.0947641038	0.0811039353	0.108293096	314
+refine	1024	av	319	eight-one/motion_db	0.0396584146	0.0270330551	0.0524583626	252
+refine	1024	av	319	eight-one/temporal_reduction_pct	2.10545837	1.95120576	2.26254918	299
+refine	1024	av	319	sixteen-one/psnr_db	0.00869314817	0.000237622106	0.0174034878	183
+refine	1024	av	319	sixteen-one/picture_reduction_pct	1.14008898	0.999738559	1.28472134	266
+refine	1024	av	319	sixteen-one/lpips_reduction_pct	0.291802514	-0.0158054114	0.610951565	158
+refine	1024	av	319	sixteen-one/ms_sttd_reduction_pct	1.52565713	1.37763183	1.67910989	273
+refine	1024	av	319	sixteen-one/detail_db	0.0944980623	0.0803349817	0.108433334	314
+refine	1024	av	319	sixteen-one/motion_db	0.0294474972	0.015377801	0.0434398862	236
+refine	1024	av	319	sixteen-one/temporal_reduction_pct	2.08905129	1.92527245	2.25916097	294
+refine	1024	image	512	one-projector/psnr_db	-0.116617038	-0.123449617	-0.110232868	19
+refine	1024	image	512	one-projector/picture_reduction_pct	4.56334014	4.30906059	4.82342099	471
+refine	1024	image	512	one-projector/lpips_reduction_pct	16.015156	15.3423587	16.6771046	485
+refine	1024	image	512	one-projector/ms_sttd_reduction_pct	-0.917055035	-1.01100784	-0.821923595	58
+refine	1024	image	512	two-projector/psnr_db	-0.141294908	-0.149223286	-0.133966624	15
+refine	1024	image	512	two-projector/picture_reduction_pct	4.84524388	4.57714436	5.11623741	474
+refine	1024	image	512	two-projector/lpips_reduction_pct	17.173381	16.4635294	17.8771516	483
+refine	1024	image	512	two-projector/ms_sttd_reduction_pct	-1.05452476	-1.15008832	-0.959373546	47
+refine	1024	image	512	one-no_blocks_one/psnr_db	-0.130272299	-0.136877203	-0.124226756	3
+refine	1024	image	512	one-no_blocks_one/picture_reduction_pct	4.45309556	4.19349116	4.72220271	472
+refine	1024	image	512	one-no_blocks_one/lpips_reduction_pct	15.6963638	14.9840361	16.358556	485
+refine	1024	image	512	one-no_blocks_one/ms_sttd_reduction_pct	-0.906594919	-0.979898058	-0.832862405	30
+refine	1024	image	512	one-no_transformer/psnr_db	0.0352994151	0.0217781198	0.0495419764	271
+refine	1024	image	512	one-no_transformer/picture_reduction_pct	5.1742028	4.8993286	5.46503743	483
+refine	1024	image	512	one-no_transformer/lpips_reduction_pct	17.620882	16.9561013	18.2942704	493
+refine	1024	image	512	one-no_transformer/ms_sttd_reduction_pct	-0.897204482	-0.977734919	-0.820540328	49
+refine	1024	image	512	one-no_local/psnr_db	0.107343243	0.0996802439	0.11599631	505
+refine	1024	image	512	one-no_local/picture_reduction_pct	2.20621513	2.02898126	2.38507255	496
+refine	1024	image	512	one-no_local/lpips_reduction_pct	5.51904759	5.02676591	6.00950097	471
+refine	1024	image	512	one-no_local/ms_sttd_reduction_pct	0.821221388	0.741367711	0.907146391	466
+refine	1024	image	512	two-no_blocks/psnr_db	-0.1662319	-0.17448099	-0.158789369	1
+refine	1024	image	512	two-no_blocks/picture_reduction_pct	4.55732599	4.28288084	4.8338242	470
+refine	1024	image	512	two-no_blocks/lpips_reduction_pct	16.4145033	15.66519	17.1095605	485
+refine	1024	image	512	two-no_blocks/ms_sttd_reduction_pct	-1.0661907	-1.14257316	-0.993593018	21
+refine	1024	image	512	two-one/psnr_db	-0.0246778698	-0.0261170275	-0.0233574925	1
+refine	1024	image	512	two-one/picture_reduction_pct	0.295383075	0.267197557	0.324184147	430
+refine	1024	image	512	two-one/lpips_reduction_pct	1.37908819	1.28596147	1.47240072	462
+refine	1024	image	512	two-one/ms_sttd_reduction_pct	-0.136220508	-0.145102085	-0.127189546	33
+refine	1024	image	512	two-no_state/psnr_db	0.0229389937	0.0216496019	0.0243375419	506
+refine	1024	image	512	two-no_state/picture_reduction_pct	0.0343113832	0.0124445118	0.0563048987	281
+refine	1024	image	512	two-no_state/lpips_reduction_pct	-0.0173357658	-0.0909500676	0.0582138035	238
+refine	1024	image	512	two-no_state/ms_sttd_reduction_pct	0.0545549652	0.0468053335	0.0627105085	380
+refine	1024	image	512	eight-one/psnr_db	-0.0294183317	-0.0312685197	-0.0277723321	2
+refine	1024	image	512	eight-one/picture_reduction_pct	0.341852532	0.305072945	0.377565916	419
+refine	1024	image	512	eight-one/lpips_reduction_pct	1.65314393	1.52792466	1.77382422	448
+refine	1024	image	512	eight-one/ms_sttd_reduction_pct	-0.180390828	-0.192926409	-0.168308863	42
+refine	1024	image	512	sixteen-one/psnr_db	-0.0287979607	-0.0306678957	-0.0271320663	5
+refine	1024	image	512	sixteen-one/picture_reduction_pct	0.351409225	0.313055243	0.38925145	415
+refine	1024	image	512	sixteen-one/lpips_reduction_pct	1.6896217	1.56029577	1.81533338	451
+refine	1024	image	512	sixteen-one/ms_sttd_reduction_pct	-0.181556058	-0.194254139	-0.169124053	41
+refine	1024	music	12	sound-slots/snr_db	0.784641635	-0.912688492	1.6609385	3
+refine	1024	silent	10	one-projector/psnr_db	0.705247167	0.507502654	0.934711611	10
+refine	1024	silent	10	one-projector/picture_reduction_pct	16.0988737	11.9853849	20.2875039	10
+refine	1024	silent	10	one-projector/lpips_reduction_pct	26.3026637	20.2223722	32.1514116	10
+refine	1024	silent	10	one-projector/ms_sttd_reduction_pct	10.5972736	6.680986	14.3976864	10
+refine	1024	silent	10	one-projector/detail_db	-0.806873569	-1.49414514	-0.474464391	0
+refine	1024	silent	10	one-projector/motion_db	0.706905609	0.529482449	0.811686218	10
+refine	1024	silent	10	one-projector/temporal_reduction_pct	31.0954975	26.8422225	36.7333389	10
+refine	1024	silent	10	two-projector/psnr_db	0.715138572	0.513647261	0.949588179	10
+refine	1024	silent	10	two-projector/picture_reduction_pct	17.0525599	12.8437517	21.355763	10
+refine	1024	silent	10	two-projector/lpips_reduction_pct	27.7270403	21.5201086	33.7516771	10
+refine	1024	silent	10	two-projector/ms_sttd_reduction_pct	11.2971748	7.49056124	15.1186381	10
+refine	1024	silent	10	two-projector/detail_db	-0.0789433515	-0.286456292	0.00764493113	2
+refine	1024	silent	10	two-projector/motion_db	0.720260668	0.544802076	0.806023081	10
+refine	1024	silent	10	two-projector/temporal_reduction_pct	32.2509252	27.7354485	38.3361909	10
+refine	1024	silent	10	one-no_blocks_one/psnr_db	0.384843898	0.24480288	0.545346226	10
+refine	1024	silent	10	one-no_blocks_one/picture_reduction_pct	14.1506859	11.204022	17.3745381	10
+refine	1024	silent	10	one-no_blocks_one/lpips_reduction_pct	25.6410962	21.1952635	30.2724927	10
+refine	1024	silent	10	one-no_blocks_one/ms_sttd_reduction_pct	7.81973488	4.59457819	10.8089238	9
+refine	1024	silent	10	one-no_blocks_one/detail_db	-0.517047143	-0.945516317	-0.301591106	0
+refine	1024	silent	10	one-no_blocks_one/motion_db	0.361032837	0.189771788	0.420109325	9
+refine	1024	silent	10	one-no_blocks_one/temporal_reduction_pct	22.1472888	18.8955288	26.6887395	10
+refine	1024	silent	10	one-no_transformer/psnr_db	0.633478995	0.500089179	0.804702559	10
+refine	1024	silent	10	one-no_transformer/picture_reduction_pct	11.057236	8.64909473	13.8002482	10
+refine	1024	silent	10	one-no_transformer/lpips_reduction_pct	24.4788001	20.5183771	28.8266681	10
+refine	1024	silent	10	one-no_transformer/ms_sttd_reduction_pct	3.42927941	1.28561601	5.62741325	8
+refine	1024	silent	10	one-no_transformer/detail_db	-0.264600058	-0.486732794	-0.153530867	0
+refine	1024	silent	10	one-no_transformer/motion_db	0.467698498	0.253708258	0.52676161	9
+refine	1024	silent	10	one-no_transformer/temporal_reduction_pct	18.1344068	15.3816908	21.9988281	10
+refine	1024	silent	10	one-no_local/psnr_db	0.885118939	0.76877449	1.01644151	10
+refine	1024	silent	10	one-no_local/picture_reduction_pct	16.5574046	14.0789218	18.7395037	10
+refine	1024	silent	10	one-no_local/lpips_reduction_pct	24.3507445	20.9723615	27.6383211	10
+refine	1024	silent	10	one-no_local/ms_sttd_reduction_pct	12.5534424	10.1303058	14.7277527	10
+refine	1024	silent	10	one-no_local/detail_db	-0.00900767031	-0.0674916079	0.024138013	4
+refine	1024	silent	10	one-no_local/motion_db	-0.00604363953	-0.0789052537	0.0773091664	6
+refine	1024	silent	10	one-no_local/temporal_reduction_pct	-3.43558143	-5.21834857	-1.73587191	1
+refine	1024	silent	10	two-no_blocks/psnr_db	0.396757945	0.253509009	0.563463104	10
+refine	1024	silent	10	two-no_blocks/picture_reduction_pct	14.9794262	11.9335312	18.3670357	10
+refine	1024	silent	10	two-no_blocks/lpips_reduction_pct	26.7982534	22.1433854	31.7174267	10
+refine	1024	silent	10	two-no_blocks/ms_sttd_reduction_pct	8.48869285	5.40733156	11.4046352	10
+refine	1024	silent	10	two-no_blocks/detail_db	-0.128559205	-0.353273164	-0.0357631403	2
+refine	1024	silent	10	two-no_blocks/motion_db	0.378158813	0.170621808	0.426811263	8
+refine	1024	silent	10	two-no_blocks/temporal_reduction_pct	22.9699475	19.5531238	27.8420643	10
+refine	1024	silent	10	two-one/psnr_db	0.00989140547	0.00189522874	0.0176818515	8
+refine	1024	silent	10	two-one/picture_reduction_pct	1.13667866	0.778426643	1.5017368	10
+refine	1024	silent	10	two-one/lpips_reduction_pct	1.93273823	1.2093916	2.63287141	9
+refine	1024	silent	10	two-one/ms_sttd_reduction_pct	0.78286338	0.526938745	1.08740944	10
+refine	1024	silent	10	two-one/detail_db	0.727930218	0.48345569	1.20802192	10
+refine	1024	silent	10	two-one/motion_db	0.0133550584	-0.0160489979	0.0460150982	6
+refine	1024	silent	10	two-one/temporal_reduction_pct	1.67685381	1.12009016	2.69235553	10
+refine	1024	silent	10	two-no_state/psnr_db	0.0359875931	0.0258888648	0.0449182694	10
+refine	1024	silent	10	two-no_state/picture_reduction_pct	0.201458476	-0.0475354037	0.417882989	7
+refine	1024	silent	10	two-no_state/lpips_reduction_pct	-0.184825631	-0.686221044	0.384587129	3
+refine	1024	silent	10	two-no_state/ms_sttd_reduction_pct	0.37021222	0.0940116257	0.662744621	6
+refine	1024	silent	10	two-no_state/detail_db	-0.484226365	-0.90814119	-0.297128344	0
+refine	1024	silent	10	two-no_state/motion_db	0.000736650409	-0.0194178998	0.0291770056	4
+refine	1024	silent	10	two-no_state/temporal_reduction_pct	-1.14132315	-1.9280018	-0.695789796	0
+refine	1024	silent	10	eight-one/psnr_db	-0.00518104844	-0.0208598958	0.0111588421	5
+refine	1024	silent	10	eight-one/picture_reduction_pct	1.15652747	0.662184138	1.63019419	9
+refine	1024	silent	10	eight-one/lpips_reduction_pct	1.35539996	0.357383463	2.31685593	8
+refine	1024	silent	10	eight-one/ms_sttd_reduction_pct	1.06813695	0.583387673	1.64832289	9
+refine	1024	silent	10	eight-one/detail_db	1.14106141	0.741625908	1.96948774	10
+refine	1024	silent	10	eight-one/motion_db	0.0263732605	-0.0401393906	0.0867349873	6
+refine	1024	silent	10	eight-one/temporal_reduction_pct	2.37663015	1.47100986	3.91644693	10
+refine	1024	silent	10	sixteen-one/psnr_db	-0.0130633183	-0.0302010558	0.00516977089	5
+refine	1024	silent	10	sixteen-one/picture_reduction_pct	1.07756038	0.56345189	1.56226498	9
+refine	1024	silent	10	sixteen-one/lpips_reduction_pct	1.10099381	0.0390250977	2.11118829	8
+refine	1024	silent	10	sixteen-one/ms_sttd_reduction_pct	1.06714528	0.54075406	1.68930086	8
+refine	1024	silent	10	sixteen-one/detail_db	1.16836078	0.755884889	2.02807132	10
+refine	1024	silent	10	sixteen-one/motion_db	0.0285908887	-0.0439399898	0.093678822	6
+refine	1024	silent	10	sixteen-one/temporal_reduction_pct	2.33469608	1.36335626	3.9731097	9
+refine	1024	av	319	projector_reset/psnr_db	0.903805548	0.846190542	0.960839315	313
+refine	1024	av	319	projector_reset/picture_reduction_pct	15.4320783	14.9287855	15.9614112	316
+refine	1024	av	319	projector_reset/lpips_reduction_pct	12.5515763	11.745134	13.3824842	311
+refine	1024	av	319	projector_reset/ms_sttd_reduction_pct	16.6795394	15.9792479	17.3852082	317
+refine	1024	av	319	projector_reset/detail_db	0.220614114	0.186545639	0.254011168	217
+refine	1024	av	319	projector_reset/motion_db	1.07201264	1.01110866	1.13322152	314
+refine	1024	av	319	projector_reset/temporal_reduction_pct	14.5354588	13.884028	15.2051035	316
+refine	1024	image	512	projector_reset/psnr_db	-0.137829366	-0.145054168	-0.13095547	34
+refine	1024	image	512	projector_reset/picture_reduction_pct	9.37302595	9.06218008	9.6935766	503
+refine	1024	image	512	projector_reset/lpips_reduction_pct	25.511551	24.9582104	26.0321326	506
+refine	1024	image	512	projector_reset/ms_sttd_reduction_pct	0.814543116	0.644655478	0.999869967	372
+refine	1024	silent	10	projector_reset/psnr_db	0.157782895	0.0666014136	0.264003285	8
+refine	1024	silent	10	projector_reset/picture_reduction_pct	24.2882935	21.9693165	26.7338671	10
+refine	1024	silent	10	projector_reset/lpips_reduction_pct	42.0272431	39.5479201	44.3388355	10
+refine	1024	silent	10	projector_reset/ms_sttd_reduction_pct	12.3709127	9.73929737	15.3014325	10
+refine	1024	silent	10	projector_reset/detail_db	-1.36001859	-2.40282446	-0.856224852	0
+refine	1024	silent	10	projector_reset/motion_db	0.468160497	0.248678345	0.703625822	8
+refine	1024	silent	10	projector_reset/temporal_reduction_pct	12.3616732	9.67657629	16.4060901	10
+refine	1024	image	64	clear/spread	0.205863789			
+refine	1024	image	64	clear/psnr	22.7200476			
+refine	1024	image	64	blur/spread	0.213021321			
+refine	1024	image	64	blur/psnr	16.553597			
+refine_minus_direct	1024	image	512	one/psnr_db	-0.0262812254	-0.0300465442	-0.0226081438	87
+refine_minus_direct	1024	image	512	one/picture_reduction_pct	0.451809876	0.357418586	0.541580984	347
+refine_minus_direct	1024	image	512	one/lpips_reduction_pct	0.62785533	0.331084177	0.910701846	294
+refine_minus_direct	1024	image	512	one/ms_sttd_reduction_pct	0.381522912	0.297243126	0.472578093	342
+refine_minus_direct	1024	image	512	two/psnr_db	0.091420076	0.0835466913	0.0996790687	476
+refine_minus_direct	1024	image	512	two/picture_reduction_pct	1.50866978	1.34970804	1.679621	428
+refine_minus_direct	1024	image	512	two/lpips_reduction_pct	0.968578067	0.66312654	1.27047634	307
+refine_minus_direct	1024	image	512	two/ms_sttd_reduction_pct	1.7189101	1.54279654	1.89553644	461
+refine_minus_direct	1024	image	512	eight/psnr_db	0.392045907	0.374094577	0.411646986	507
+refine_minus_direct	1024	image	512	eight/picture_reduction_pct	5.3534106	5.03468329	5.67189345	498
+refine_minus_direct	1024	image	512	eight/lpips_reduction_pct	7.54316468	6.95981454	8.15203715	454
+refine_minus_direct	1024	image	512	eight/ms_sttd_reduction_pct	4.46879802	4.21512868	4.74319325	503
+refine_minus_direct	1024	av	319	one/psnr_db	0.912169775	0.859376814	0.961281739	317
+refine_minus_direct	1024	av	319	one/picture_reduction_pct	12.3381858	11.742915	12.9483416	304
+refine_minus_direct	1024	av	319	one/lpips_reduction_pct	0.606072342	-0.404994372	1.59962864	176
+refine_minus_direct	1024	av	319	one/ms_sttd_reduction_pct	16.8018268	16.0984403	17.5238221	318
+refine_minus_direct	1024	av	319	one/detail_db	0.610004959	0.558037466	0.661762228	309
+refine_minus_direct	1024	av	319	one/motion_db	1.11572778	1.05825639	1.1712884	316
+refine_minus_direct	1024	av	319	one/temporal_reduction_pct	16.2166446	15.4261962	17.0252257	318
+refine_minus_direct	1024	av	319	two/psnr_db	1.15360721	1.09962562	1.20495144	318
+refine_minus_direct	1024	av	319	two/picture_reduction_pct	16.3589865	15.7004384	17.0560152	314
+refine_minus_direct	1024	av	319	two/lpips_reduction_pct	9.66456999	8.6880621	10.5801522	286
+refine_minus_direct	1024	av	319	two/ms_sttd_reduction_pct	19.0891943	18.3382334	19.905105	318
+refine_minus_direct	1024	av	319	two/detail_db	1.04734772	0.968022016	1.12500611	315
+refine_minus_direct	1024	av	319	two/motion_db	1.19427932	1.12395596	1.26500032	316
+refine_minus_direct	1024	av	319	two/temporal_reduction_pct	19.1222949	18.1678194	20.1252927	317
+refine_minus_direct	1024	av	319	eight/psnr_db	1.9234771	1.84215487	2.00686595	318
+refine_minus_direct	1024	av	319	eight/picture_reduction_pct	27.7609878	26.8158894	28.6997489	317
+refine_minus_direct	1024	av	319	eight/lpips_reduction_pct	21.9304957	20.8713468	22.9583375	311
+refine_minus_direct	1024	av	319	eight/ms_sttd_reduction_pct	30.1597008	29.0512842	31.3164573	318
+refine_minus_direct	1024	av	319	eight/detail_db	1.57368425	1.45700489	1.69101194	316
+refine_minus_direct	1024	av	319	eight/motion_db	1.81509013	1.7010777	1.93202272	317
+refine_minus_direct	1024	av	319	eight/temporal_reduction_pct	27.0536204	25.6877283	28.5136461	319
+refine_minus_direct	1024	av	319	sound/snr_db	0.912705513	0.564964955	1.27622572	273
+refine_minus_direct	1024	silent	10	one/psnr_db	0.180752513	0.105636984	0.244404221	8
+refine_minus_direct	1024	silent	10	one/picture_reduction_pct	2.23310938	-0.0289905123	4.09259581	7
+refine_minus_direct	1024	silent	10	one/lpips_reduction_pct	-2.91150589	-6.21809726	0.122018787	4
+refine_minus_direct	1024	silent	10	one/ms_sttd_reduction_pct	4.358141	2.09305627	5.94350459	7
+refine_minus_direct	1024	silent	10	one/detail_db	0.812661937	0.518724891	1.30689049	10
+refine_minus_direct	1024	silent	10	one/motion_db	0.410883803	0.280219421	0.566664879	9
+refine_minus_direct	1024	silent	10	one/temporal_reduction_pct	7.07090001	5.06141341	9.18335667	9
+refine_minus_direct	1024	silent	10	two/psnr_db	0.43279059	0.312339095	0.528659592	10
+refine_minus_direct	1024	silent	10	two/picture_reduction_pct	9.1067271	6.35265828	11.7656164	10
+refine_minus_direct	1024	silent	10	two/lpips_reduction_pct	5.08315063	2.99783891	7.02931359	8
+refine_minus_direct	1024	silent	10	two/ms_sttd_reduction_pct	10.7684283	7.22847069	14.1693269	10
+refine_minus_direct	1024	silent	10	two/detail_db	3.67225181	2.49133971	5.35161047	10
+refine_minus_direct	1024	silent	10	two/motion_db	0.35765148	0.216609256	0.551957429	10
+refine_minus_direct	1024	silent	10	two/temporal_reduction_pct	22.752951	15.121612	33.2234672	10
+refine_minus_direct	1024	silent	10	eight/psnr_db	0.881100579	0.61545489	1.08417129	10
+refine_minus_direct	1024	silent	10	eight/picture_reduction_pct	20.2198906	13.8452712	26.0372207	10
+refine_minus_direct	1024	silent	10	eight/lpips_reduction_pct	15.15508	13.131104	17.2593836	10
+refine_minus_direct	1024	silent	10	eight/ms_sttd_reduction_pct	22.2760575	14.1351114	29.7469878	10
+refine_minus_direct	1024	silent	10	eight/detail_db	4.19766815	2.65301589	6.40735445	10
+refine_minus_direct	1024	silent	10	eight/motion_db	0.499710356	0.33696334	0.810776974	10
+refine_minus_direct	1024	silent	10	eight/temporal_reduction_pct	37.0439863	23.8931965	51.1085392	10
+refine_minus_direct	1024	music	12	sound/snr_db	0.526990383	-1.49860222	1.56798864	3
+fixed_wave	128	music	12	slots_snr	34.2400399			
+fixed_wave	128	music	12	err_snr	34.4974387			
+fixed_wave	128	music	12	l1_reduction	0.0188704585			
+fixed_wave	128	av	319	slots_snr	16.5686773			
+fixed_wave	128	av	319	err_snr	16.6801901			
+fixed_wave	128	av	319	l1_reduction	0.0168911245			
+fixed_wave	256	music	12	slots_snr	34.2400399			
+fixed_wave	256	music	12	err_snr	34.6348179			
+fixed_wave	256	music	12	l1_reduction	0.0311245733			
+fixed_wave	256	av	319	slots_snr	16.5686773			
+fixed_wave	256	av	319	err_snr	16.7071238			
+fixed_wave	256	av	319	l1_reduction	0.0238750727			
+fixed_wave	384	music	12	slots_snr	34.2400399			
+fixed_wave	384	music	12	err_snr	34.7902156			
+fixed_wave	384	music	12	l1_reduction	0.0552948729			
+fixed_wave	384	av	319	slots_snr	16.5686773			
+fixed_wave	384	av	319	err_snr	16.7191727			
+fixed_wave	384	av	319	l1_reduction	0.0270446449			
+fixed_wave	512	music	12	slots_snr	34.2400399			
+fixed_wave	512	music	12	err_snr	34.9312812			
+fixed_wave	512	music	12	l1_reduction	0.0807114273			
+fixed_wave	512	av	319	slots_snr	16.5686773			
+fixed_wave	512	av	319	err_snr	16.7265748			
+fixed_wave	512	av	319	l1_reduction	0.0286358775			
+fixed_wave	640	music	12	slots_snr	34.2400399			
+fixed_wave	640	music	12	err_snr	35.0098154			
+fixed_wave	640	music	12	l1_reduction	0.0947921746			
+fixed_wave	640	av	319	slots_snr	16.5686773			
+fixed_wave	640	av	319	err_snr	16.7291865			
+fixed_wave	640	av	319	l1_reduction	0.0303451186			
+fixed_wave	768	music	12	slots_snr	34.2400399			
+fixed_wave	768	music	12	err_snr	35.0073913			
+fixed_wave	768	music	12	l1_reduction	0.0915929332			
+fixed_wave	768	av	319	slots_snr	16.5686773			
+fixed_wave	768	av	319	err_snr	16.7321249			
+fixed_wave	768	av	319	l1_reduction	0.0306888786			
+fixed_wave	896	music	12	slots_snr	34.2400399			
+fixed_wave	896	music	12	err_snr	35.0602003			
+fixed_wave	896	music	12	l1_reduction	0.102439408			
+fixed_wave	896	av	319	slots_snr	16.5686773			
+fixed_wave	896	av	319	err_snr	16.7334433			
+fixed_wave	896	av	319	l1_reduction	0.03139341			
+fixed_wave	1024	music	12	slots_snr	34.2400399			
+fixed_wave	1024	music	12	err_snr	35.0824963			
+fixed_wave	1024	music	12	l1_reduction	0.103145955			
+fixed_wave	1024	av	319	slots_snr	16.5686773			
+fixed_wave	1024	av	319	err_snr	16.7316684			
+fixed_wave	1024	av	319	l1_reduction	0.0314668512			
+fixed_pair	128	music	12	codec_snr	34.2400399			
+fixed_pair	128	music	12	slots_snr	34.2266517			
+fixed_pair	128	music	12	err_snr	34.4013219			
+fixed_pair	128	music	12	l1_reduction	0.0028712017			
+fixed_pair	128	av	319	codec_snr	16.5686773			
+fixed_pair	128	av	319	slots_snr	16.6211848			
+fixed_pair	128	av	319	err_snr	16.7534049			
+fixed_pair	128	av	319	l1_reduction	0.0229058535			
+fixed_pair	256	music	12	codec_snr	34.2400399			
+fixed_pair	256	music	12	slots_snr	34.1286417			
+fixed_pair	256	music	12	err_snr	34.5163812			
+fixed_pair	256	music	12	l1_reduction	0.00128433659			
+fixed_pair	256	av	319	codec_snr	16.5686773			
+fixed_pair	256	av	319	slots_snr	16.6462547			
+fixed_pair	256	av	319	err_snr	16.8784278			
+fixed_pair	256	av	319	l1_reduction	0.0399650761			
+fixed_pair	384	music	12	codec_snr	34.2400399			
+fixed_pair	384	music	12	slots_snr	34.2133025			
+fixed_pair	384	music	12	err_snr	34.5245042			
+fixed_pair	384	music	12	l1_reduction	-0.000271841232			
+fixed_pair	384	av	319	codec_snr	16.5686773			
+fixed_pair	384	av	319	slots_snr	16.6530692			
+fixed_pair	384	av	319	err_snr	16.9369736			
+fixed_pair	384	av	319	l1_reduction	0.0452436124			
+fixed_pair	512	music	12	codec_snr	34.2400399			
+fixed_pair	512	music	12	slots_snr	34.3161087			
+fixed_pair	512	music	12	err_snr	35.0311037			
+fixed_pair	512	music	12	l1_reduction	0.0914437487			
+fixed_pair	512	av	319	codec_snr	16.5686773			
+fixed_pair	512	av	319	slots_snr	16.637886			
+fixed_pair	512	av	319	err_snr	16.9823771			
+fixed_pair	512	av	319	l1_reduction	0.053665028			
+fixed_pair	640	music	12	codec_snr	34.2400399			
+fixed_pair	640	music	12	slots_snr	34.3052058			
+fixed_pair	640	music	12	err_snr	35.1775934			
+fixed_pair	640	music	12	l1_reduction	0.116899217			
+fixed_pair	640	av	319	codec_snr	16.5686773			
+fixed_pair	640	av	319	slots_snr	16.6223514			
+fixed_pair	640	av	319	err_snr	17.0113764			
+fixed_pair	640	av	319	l1_reduction	0.0583875056			
+fixed_pair	768	music	12	codec_snr	34.2400399			
+fixed_pair	768	music	12	slots_snr	34.3049519			
+fixed_pair	768	music	12	err_snr	35.2246217			
+fixed_pair	768	music	12	l1_reduction	0.124403551			
+fixed_pair	768	av	319	codec_snr	16.5686773			
+fixed_pair	768	av	319	slots_snr	16.6084069			
+fixed_pair	768	av	319	err_snr	17.0299724			
+fixed_pair	768	av	319	l1_reduction	0.0606497967			
+fixed_pair	896	music	12	codec_snr	34.2400399			
+fixed_pair	896	music	12	slots_snr	34.3169094			
+fixed_pair	896	music	12	err_snr	35.2744009			
+fixed_pair	896	music	12	l1_reduction	0.131574391			
+fixed_pair	896	av	319	codec_snr	16.5686773			
+fixed_pair	896	av	319	slots_snr	16.6036667			
+fixed_pair	896	av	319	err_snr	17.0383792			
+fixed_pair	896	av	319	l1_reduction	0.0618038293			
+fixed_pair	1024	music	12	codec_snr	34.2400399			
+fixed_pair	1024	music	12	slots_snr	34.3127406			
+fixed_pair	1024	music	12	err_snr	35.3127404			
+fixed_pair	1024	music	12	l1_reduction	0.136592778			
+fixed_pair	1024	av	319	codec_snr	16.5686773			
+fixed_pair	1024	av	319	slots_snr	16.601257			
+fixed_pair	1024	av	319	err_snr	17.0452218			
+fixed_pair	1024	av	319	l1_reduction	0.0629075509			
+initial	0	av	319	hold/psnr	19.9855913			
+initial	0	av	319	hold/motion_psnr	12.8585675			
+initial	0	av	319	hold/detail_snr	2.40310019e-9			
+initial	0	av	319	hold/picture	0.0273325505			
+initial	0	av	319	no_condition/psnr	20.1794609			
+initial	0	av	319	no_condition/motion_psnr	13.202461			
+initial	0	av	319	no_condition/detail_snr	0.00924821997			
+initial	0	av	319	no_condition/picture	0.0255992826			
+initial	0	av	319	projector/psnr	19.9607347			
+initial	0	av	319	projector/motion_psnr	12.8753007			
+initial	0	av	319	projector/detail_snr	-0.0583763647			
+initial	0	av	319	projector/picture	0.0279520867			
+initial	0	av	319	forecast/psnr	20.1592657			
+initial	0	av	319	forecast/motion_psnr	13.200649			
+initial	0	av	319	forecast/detail_snr	-0.0447525479			
+initial	0	av	319	forecast/picture	0.0258429068			
+initial	0	av	319	free/psnr	17.1757076			
+initial	0	av	319	free/motion_psnr	12.1386464			
+initial	0	av	319	free/detail_snr	-0.0463846375			
+initial	0	av	319	free/picture	0.0350188975			
+initial	0	av	319	previous/snr	-2.96636791			
+initial	0	av	319	previous/rms_ratio	0.992102214			
+initial	0	av	319	previous/l1	0.109721736			
+initial	0	av	319	previous/audio	0.123617586			
+initial	0	av	319	slots/snr	-0.010555157			
+initial	0	av	319	slots/rms_ratio	0.0487780511			
+initial	0	av	319	slots/l1	0.0759511009			
+initial	0	av	319	slots/audio	0.0953973028			
+initial	0	av	319	prediction/snr	-0.0100169856			
+initial	0	av	319	prediction/rms_ratio	0.0473932544			
+initial	0	av	319	prediction/l1	0.0759098261			
+initial	0	av	319	prediction/audio	0.0948121987			
+initial	0	av	319	zero/snr	0			
+initial	0	av	319	zero/rms_ratio	0			
+initial	0	av	319	zero/l1	0.0748566511			
+initial	0	av	319	zero/audio	0.0950352142			
+initial	0	av	319	generated/snr	-0.00792900985			
+initial	0	av	319	generated/rms_ratio	0.04273489			
+initial	0	av	319	generated/l1	0.0757928841			
+initial	0	av	319	generated/audio	0.0956750951			
+initial	0	silent	10	hold/psnr	36.5521636			
+initial	0	silent	10	hold/motion_psnr	12.9204515			
+initial	0	silent	10	hold/detail_snr	1.39986916e-7			
+initial	0	silent	10	hold/picture	0.00281927528			
+initial	0	silent	10	no_condition/psnr	30.5246565			
+initial	0	silent	10	no_condition/motion_psnr	13.5652524			
+initial	0	silent	10	no_condition/detail_snr	-0.70749188			
+initial	0	silent	10	no_condition/picture	0.00452922662			
+initial	0	silent	10	projector/psnr	32.7026555			
+initial	0	silent	10	projector/motion_psnr	13.0027406			
+initial	0	silent	10	projector/detail_snr	-3.82751254			
+initial	0	silent	10	projector/picture	0.00429485636			
+initial	0	silent	10	forecast/psnr	30.071564			
+initial	0	silent	10	forecast/motion_psnr	13.5710744			
+initial	0	silent	10	forecast/detail_snr	-3.78546627			
+initial	0	silent	10	forecast/picture	0.00501811637			
+initial	0	silent	10	free/psnr	25.658847			
+initial	0	silent	10	free/motion_psnr	12.1992369			
+initial	0	silent	10	free/detail_snr	-3.7923022			
+initial	0	silent	10	free/picture	0.0112274057			
+initial	0	music	12	previous/snr	-2.29343455			
+initial	0	music	12	previous/rms_ratio	0.906477628			
+initial	0	music	12	previous/l1	0.0780463124			
+initial	0	music	12	previous/audio	0.0838469899			
+initial	0	music	12	slots/snr	-0.0017458203			
+initial	0	music	12	slots/rms_ratio	0.0212879942			
+initial	0	music	12	slots/l1	0.0574479579			
+initial	0	music	12	slots/audio	0.0689642167			
+initial	0	music	12	prediction/snr	-0.00159695497			
+initial	0	music	12	prediction/rms_ratio	0.0206467469			
+initial	0	music	12	prediction/l1	0.0574473244			
+initial	0	music	12	prediction/audio	0.0686185333			
+initial	0	music	12	zero/snr	0			
+initial	0	music	12	zero/rms_ratio	0			
+initial	0	music	12	zero/l1	0.0574400045			
+initial	0	music	12	zero/audio	0.0690528157			
+initial	0	music	12	generated/snr	-0.000555830312			
+initial	0	music	12	generated/rms_ratio	0.0118189229			
+initial	0	music	12	generated/l1	0.0574450662			
+initial	0	music	12	generated/audio	0.0689097695			
